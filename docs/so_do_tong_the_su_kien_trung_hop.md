@@ -1,11 +1,11 @@
 # BẢN ĐỒ TOÀN BỘ MA TRẬN TỔNG ĐẶC BIỆT & SƠ ĐỒ TỔNG THỂ SỰ KIỆN TRÙNG HỢP
-### *Cơ sở dữ liệu: 36 tuần (23/03 – 25/11/2026) | 325 kỳ quay 2026 & 4.638 kỳ quay lịch sử 13 năm (2014 – 2026)*
+### *Cơ sở dữ liệu: 37 tuần (23/03 – 01/12/2026) | 331 kỳ quay 2026 & 4.644 kỳ quay lịch sử 13 năm (2014 – 2026)*
 
 ---
 
-## 1. TOÀN BỘ MA TRẬN 36 TUẦN TỔNG ĐẶC BIỆT (2026)
+## 1. TOÀN BỘ MA TRẬN 37 TUẦN TỔNG ĐẶC BIỆT (2026)
 
-Bảng dưới đây thống kê **chữ số Tổng Đề (hàng chục + hàng đơn vị của Giải Đặc Biệt mod 10)** qua 36 tuần liên tục:
+Bảng dưới đây thống kê **chữ số Tổng Đề (hàng chục + hàng đơn vị của Giải Đặc Biệt mod 10)** qua 37 tuần liên tục:
 
 | Tuần | Khoảng thời gian | T2 | T3 | T4 | T5 | T6 | T7 | CN | Ghi chú hình thế Tổng |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -44,7 +44,8 @@ Bảng dưới đây thống kê **chữ số Tổng Đề (hàng chục + hàng
 | **33** | 02/11 – 08/11 | **1** | **0** | **0** | 2 | 4 | 5 | 8 | **Kép Tổng [0 - 0] (Đề 46-46 bệt đúp)** |
 | **34** | 09/11 – 15/11 | **9** | **1** | **1** | **9** | **6** | **2** | **7** | Xả Tổng 6 (`25d`) & Tổng 7 (`42d` via Đề `25`) |
 | **35** | 16/11 – 22/11 | **3** | **1** | **6** | **5** | **6** | **4** | **4** | Bệt Tổng `[4 - 4]` cuối tuần (`04 -> 86` xả đại gan `299d`) |
-| **36** | 23/11 – 29/11 | **4** | **7** | **2** | **[ ? ]** | | | | **T2 bệt Tổng 4 (`95`), T3 Tổng 7 (`89`), T4 Tổng 2 (`02`); Hôm nay: T5 — Hà Nội** |
+| **36** | 23/11 – 29/11 | **4** | **7** | **2** | **3** | **7** | **0** | **3** | T7 xả Tổng 0 `23d` (`24191`), CN lặp Tổng 3 (`62612`) |
+| **37** | 30/11 – 06/12 | **5** | **2** | **[ ? ]** | | | | | **T2 Tổng 5 (`69`), T3 Tổng 2 (`35839`, Đề `39`); Hôm nay: T4 — Bắc Ninh** |
 
 ---
 
@@ -57,15 +58,15 @@ flowchart TD
         B --> C["23/11: ĐB 94495 (Tổng 4 ngày thứ 3, Càng 4)"]
     end
 
-    subgraph G2["GIAI ĐOẠN 2: ĐẢO NHỊP TỔNG 7 -> TỔNG 2 (24/11 - 25/11/2026)"]
-        D["24/11: ĐB 17489 (Đề 89, Tổng 7, bệt Càng 4)"] --> E["25/11: ĐB 05302 (Đề 02, Tổng 2, xả Càng 3 15d; G1 31891)"]
+    subgraph G2["GIAI ĐOẠN 2: ĐẢO NHỊP ĐẦU TUẦN (30/11 - 01/12/2026)"]
+        D["30/11: ĐB 41369 (Đề 69, Tổng 5, Càng 3)"] --> E["01/12: ĐB 35839 (Đề 39, Tổng 2, Càng 8; G1 23761)"]
     end
 
-    subgraph G3["GIAI ĐOẠN 3: HỘI TỤ THỨ NĂM HÀ NỘI (26/11/2026)"]
-        F["Tổng 5 (Top 2 T5 8/46 + cầu Tổng 4d duy nhất) & Tổng 2 (Vua T5 9/46 + 2 cầu 3d)"]
-        G["Tổng 0 (Top 1 Gan 21d + 2 cầu 3d 39/324) & Tổng 8 (Top 2 Gan 17d + cầu 3d)"]
-        H["Chạm mạnh: Chạm 1 (cầu 6d & 5d), Chạm 0 (cầu 5d 77/324 & 4d), Chạm 2 (cầu 4d 76/324)"]
-        F --> I["Khung đối chiếu T5 Hà Nội: Tổng 5 - 0 - 2 - 8 | Càng 6 - 0 - 5 - 1 - 8"]
+    subgraph G3["GIAI ĐOẠN 3: HỘI TỤ THỨ TƯ BẮC NINH (02/12/2026)"]
+        F["Tổng 8 (Top 1 Gan 23d + Top 2 T4 6/46 + cầu 3d 40/330) & Tổng 6 (Vua T4 8/46 + 2 cầu 3d + sau 39)"]
+        G["Tổng 9 (Gan Top 2 19d + cầu 3d) & Tổng 4 (Top 2 T4 6/46 + Vua sau 39)"]
+        H["Chạm mạnh: Chạm 9 (3 cầu >=4d), Chạm 4 (cầu 5d + 4d), Chạm 2 (2 cầu 4d + 2 cầu 1-pos), Chạm 7 (cầu 5d)"]
+        F --> I["Khung đối chiếu T4 Bắc Ninh: Tổng 8 - 6 - 9 - 4 | Càng 1 - 2 - 5 - 6"]
         G --> I
         H --> I
     end
@@ -76,33 +77,32 @@ flowchart TD
 
 ---
 
-## 3. BẢNG THỐNG KÊ GAN TỔNG HIỆN TẠI (TÍNH ĐẾN 25/11/2026)
+## 3. BẢNG THỐNG KÊ GAN TỔNG HIỆN TẠI (TÍNH ĐẾN 01/12/2026)
 
 | Thứ hạng | Chữ số Tổng Đề | Số ngày chưa về (Mức Gan) | Kỷ lục Max 13 năm | Lần gần nhất xuất hiện | Trạng thái kỹ thuật |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| 🥇 **TOP 1** | **Tổng 0** | **21 ngày** | 67 ngày (2025) | Ngày 04/11/2026 (ĐB `53046`) | **Gan cao nhất hiện tại + Sở hữu `2` cầu Tổng `3d` (`39/324`)** |
-| 🥈 **TOP 2** | **Tổng 8** | **17 ngày** | 59 ngày (2016) | Ngày 08/11/2026 (ĐB `38926`) | **Gan Top 2 + Có cầu Tổng `3d` (`32/324`) + `5/46` Thứ Năm** |
-| 🥉 **TOP 3** | **Tổng 9** | **13 ngày** | 53 ngày (2023) | Ngày 12/11/2026 (ĐB `43454`) | Đồng Top 3 Thứ Năm Hà Nội (`6/46`) |
-| 4 | **Tổng 3** | **9 ngày** | 67 ngày (2021) | Ngày 16/11/2026 (ĐB `97403`) | Nhịp trung bình Thứ Năm (`4/46`) |
-| 5 | **Tổng 1** | **8 ngày** | 63 ngày (2021) | Ngày 17/11/2026 (ĐB `29865`) | Nhịp nhẹ Thứ Năm (`3/46`) |
-| 6 | **Tổng 5** | **6 ngày** | 58 ngày (2018) | Ngày 19/11/2026 (ĐB `15178`) | **Top 2 Thứ Năm (`8/46`) + Cầu Tổng thông `4d` duy nhất `(G2.1[4]+ĐB[1])%10`** |
-| 7 | **Tổng 6** | **5 ngày** | 66 ngày (2015) | Ngày 20/11/2026 (ĐB `10760`) | Ít về Thứ Năm (`2/46`) |
-| 8 | **Tổng 4** | **2 ngày** | 56 ngày (2016) | Ngày 23/11/2026 (ĐB `94495`) | Đồng Top 3 Thứ Năm (`6/46`), vừa bệt 3 ngày (`21–23/11`) |
-| 9 | **Tổng 7** | **1 ngày** | 58 ngày (2025) | Ngày 24/11/2026 (ĐB `17489`) | Nhịp nhẹ Thứ Năm (`3/46`) |
-| 10 | **Tổng 2** | **0 ngày** | 64 ngày (2014–2015) | Ngày 25/11/2026 (ĐB `05302`) | Vừa nổ Thứ Tư (`25/11`: Đề `02`), nhưng là **Vua Tổng Thứ Năm (`9/46`) + `2` cầu `3d`** |
+| 🥇 **TOP 1** | **Tổng 8** | **23 ngày** | 59 ngày (2016) | Ngày 08/11/2026 (ĐB `38926`) | **Gan cao nhất hiện tại + Đồng Top 2 Thứ Tư (`6/46`) + Cầu `3d` đỉnh `(G1[3]+G5.6[3])%10` (`40/330`) + Top sau `39`** |
+| 🥈 **TOP 2** | **Tổng 9** | **19 ngày** | 53 ngày (2023) | Ngày 12/11/2026 (ĐB `43454`) | **Gan Top 2 + Có cầu `3d` `(G4.2[3]+G4.3[3])%10`**, `4/46` Thứ Tư |
+| 🥉 **TOP 3** | **Tổng 1** | **14 ngày** | 63 ngày (2021) | Ngày 17/11/2026 (ĐB `29865`) | **Vua Tổng sau Đề `39` (`9x` 13y, `4x` 23+)**, `4/46` Thứ Tư |
+| 4 | **Tổng 6** | **11 ngày** | 66 ngày (2015) | Ngày 20/11/2026 (ĐB `10760`) | **VUA TỔNG THỨ TƯ BẮC NINH (`8/46`, `17.4%`) + Có `2` cầu `3d` (`36/330`) + Top sau `39` (`9x`)** |
+| 5 | **Tổng 4** | **8 ngày** | 56 ngày (2016) | Ngày 23/11/2026 (ĐB `94495`) | **Đồng Top 2 Thứ Tư (`6/46`) + Vua Tổng sau Đề `39` (`10x` 13y, `3x` 23+)** |
+| 6 | **Tổng 7** | **4 ngày** | 58 ngày (2025) | Ngày 27/11/2026 (ĐB `75334`) | **Có cầu `3d` `(G5.2[3]+G5.3[1])%10` (`7/30d`, `30/330`)**, `4/46` Thứ Tư |
+| 7 | **Tổng 0** | **3 ngày** | 67 ngày (2025) | Ngày 28/11/2026 (ĐB `24191`) | Nhịp nhẹ Thứ Tư (`3/46`) |
+| 8 | **Tổng 3** | **2 ngày** | 67 ngày (2021) | Ngày 29/11/2026 (ĐB `62612`) | Ít về nhất Thứ Tư (`2/46`) |
+| 9 | **Tổng 5** | **1 ngày** | 58 ngày (2018) | Ngày 30/11/2026 (ĐB `41369`) | Nhịp đều Thứ Tư (`5/46`) |
+| 10 | **Tổng 2** | **0 ngày** | 64 ngày (2014–2015) | Ngày 01/12/2026 (ĐB `35839`) | Vừa nổ Thứ Ba (`01/12`: Đề `39`), `4/46` Thứ Tư |
 
 ---
 
-## 4. GIẢI MÃ TRỤC TỔNG CHO THỨ NĂM (26/11/2026 — ĐÀI HÀ NỘI)
+## 4. GIẢI MÃ TRỤC TỔNG CHO THỨ TƯ (02/12/2026 — ĐÀI BẮC NINH)
 
-Sau khi Thứ Tư Bắc Ninh (`25/11`) nổ Đề **`02`** (Tổng `2`, Càng `3`), mạch tuần `48` chuyển sang đài Hà Nội Thứ Năm:
-$$\text{T2 (T4: 95)}\ \longrightarrow\ \text{T3 (T7: 89)}\ \longrightarrow\ \text{T4 (T2: 02)}\ \longrightarrow\ \text{T5 Tuần 48 (Hà Nội [ ? ])}$$
+Sau khi Thứ Ba Quảng Ninh (`01/12`) nổ Đề **`39`** (Tổng `2`, Càng `8`), mạch tuần `49` chuyển sang đài Bắc Ninh Thứ Tư:
+$$\text{T2 (T5: 69)}\ \longrightarrow\ \text{T3 (T2: 39)}\ \longrightarrow\ \text{T4 Tuần 49 (Bắc Ninh [ ? ])}$$
 
-### 🎯 Trục #1: Cầu Thông Dài Nhất & Nhóm Vua Đài Thứ Năm $\rightarrow$ **TỔNG 5** (`8/46`, cầu `4d`) & **TỔNG 2** (`9/46`, `2` cầu `3d`)
-* **Tổng `5`** giữ Top 2 tần suất Thứ Năm Hà Nội (`8/46`, `17.4%`) và sở hữu **cầu Tổng thông `4d` duy nhất** `(G2.1[4]+ĐB[1])%10` (`33/324`).
-* **Tổng `2`** vừa nổ ngày `25/11` (`02`) nhưng vẫn là **Vua Tổng Thứ Năm (`9/46`, `19.6%`)** kèm **2 cầu Tổng `3d`** (`37/324` & `34/324`), cần lưu ý kịch bản bệt Tổng.
+### 🎯 Trục #1: Hội Tụ Tam Trụ (Gan Đỉnh + Đài Thứ Tư + Cầu `3d`) $\rightarrow$ **TỔNG 8** (`23d`, `40/330`) & **TỔNG 6** (`8/46`, `2` cầu `3d`)
+* **Tổng `8`** đứng **Top 1 Gan (`23d`)**, đồng Top 2 Thứ Tư (`6/46`), sở hữu cầu `3d` hiệu suất cao nhất bảng `(G1[3]+G5.6[3])%10` (`40/330`) và `3x` sau Đề `39` (`23+`).
+* **Tổng `6`** dẫn đầu tần suất Thứ Tư Bắc Ninh (**`8/46`**, `17.4%`), có tới **`2` cầu `3d`** (`36/330`) và đứng Top sau `39` (`9/61` khung 13 năm).
 
-### 🎯 Trục #2: Nhóm Tổng Gan Sâu Có Cầu Hỗ Trợ $\rightarrow$ **TỔNG 0** (`21d`, `2` cầu `3d`) & **TỔNG 8** (`17d`, cầu `3d`)
-* **Tổng `0`** gan cao nhất toàn bảng (`21` ngày) và hội tụ **2 cầu Tổng `3d`** cùng đạt hiệu suất cao nhất nhóm (`39/324`, `12.0%`).
-* **Tổng `8`** đang gan Top 2 (`17` ngày), có `5/46` kỳ Thứ Năm và 1 cầu `3d` hỗ trợ `(G2.2[2]+G3.4[4])%10`.
-* **Lưu ý Chạm:** Cầu Chạm nổi bật nhất sau `25/11` là **Chạm `1`** (cầu thông `6d` `(G2.2[2]+G7.4[0])%10` + cầu `5d`), **Chạm `0`** (cầu `5d` `77/324` + cầu `4d`) và **Chạm `2`** (cầu `4d` `76/324` + cầu 1 vị trí `G3.5[4]` `11/30d`); cùng lúc **Đầu `3` (`32d`)**, **Đầu `4` (`21d`)** và **Đuôi `7` (`19d`)** tiếp tục là 3 trục Đầu/Đuôi gan lâu nhất.
+### 🎯 Trục #2: Nhóm Bạc Nhớ Sau `39` & Gan Top 2 $\rightarrow$ **TỔNG 4** (`6/46`), **TỔNG 1** (`14d`) & **TỔNG 9** (`19d`)
+* **Tổng `4`** đồng Top 2 Thứ Tư (`6/46`) và dẫn đầu sau `39` 13 năm (`10/61`); **Tổng `1`** gan `14d` + Vua sau `39` (`23+`: `4/19`); **Tổng `9`** gan Top 2 (`19d`) + cầu `3d`.
+* **Lưu ý Chạm:** Cầu Chạm nổi bật nhất sau `01/12` là **Chạm `9`** (`3` cầu `>=4d`, đỉnh `5d` `11/30d`), **Chạm `4`** (`5d` `11/30d` + `4d`), **Chạm `2`** (`2` cầu `4d` + `2` cầu 1-pos `11/30d`) và **Chạm `7`** (`5d`); cùng lúc **Đầu `4` (`27d`)**, **Đuôi `7` (`25d`)** và **Đầu `5` (`18d`)** vẫn giữ top Đầu/Đuôi gan lâu nhất.
