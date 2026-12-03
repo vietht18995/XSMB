@@ -1,5 +1,5 @@
 # BẢNG MA TRẬN CÀNG 3 ĐẶC BIỆT LỊCH SỬ (NĂM 2026)
-### *Cơ sở dữ liệu: 331 kỳ quay năm 2026 & 4.644 kỳ quay lịch sử 13 năm (2014 – 2026) — Cập nhật đến 01/12/2026*
+### *Cơ sở dữ liệu: 332 kỳ quay năm 2026 & 4.645 kỳ quay lịch sử 13 năm (2014 – 2026) — Cập nhật đến 02/12/2026*
 
 ---
 
@@ -57,34 +57,34 @@ Bảng dưới đây thống kê **chữ số Càng Đề (hàng trăm của Gi�
 | **46** | 09/11 – 15/11 | **3** | **6** | **1** | **4** | **4** | **8** | **2** | Bệt Càng 4, nổ Càng 8 & Càng 2 cuối tuần |
 | **47** | 16/11 – 22/11 | **4** | **8** | **9** | **1** | **7** | **8** | **2** | Xả Càng 7 (`34d`), Càng 8 T7 lần `10`, bệt Tổng 4 cuối tuần |
 | **48** | 23/11 – 29/11 | **4** | **4** | **3** | **6** | **3** | **1** | **6** | T7 Càng 1 (`24191`), CN lặp Càng 6 (`62612`) |
-| **49** | 30/11 – 06/12 | **3** | **8** | **[ ? ]** | | | | | **T2 Càng 3 (`41369`), T3 nổ Càng 8 (`35839`); Hôm nay: T4 — Bắc Ninh** |
+| **49** | 30/11 – 06/12 | **3** | **8** | **3** | **[ ? ]** | | | | **T2 Càng 3 (`41369`), T3 Càng 8 (`35839`), T4 lặp Càng 3 (`87304`); Hôm nay: T5 — Hà Nội** |
 
 ---
 
-## 2. BẢNG THỐNG KÊ GAN CÀNG ĐỀ (TÍNH ĐẾN 01/12/2026)
+## 2. BẢNG THỐNG KÊ GAN CÀNG ĐỀ (TÍNH ĐẾN 02/12/2026)
 
 | Thứ hạng | Chữ số Càng | Số ngày chưa về (Mức Gan) | Kỷ lục Max 13 năm | Lần gần nhất xuất hiện | Đánh giá áp lực thực tế |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| 🥇 **Top 1** | **Càng 5** | **26 ngày** | 62 ngày (2021–2022) | Ngày 05/11/2026 (ĐB `24502`) | **Gan nhất hiện tại + Top 3 Thứ Tư Bắc Ninh (`6/46`)** |
-| 🥈 **Top 2** | **Càng 0** | **24 ngày** | 59 ngày (2024) | Ngày 07/11/2026 (ĐB `95014`) | Gan Top 2, ít về nhất Thứ Tư (`2/46`) |
-| 🥉 **Top 3** | **Càng 9** | **13 ngày** | 69 ngày (2024) | Ngày 18/11/2026 (ĐB `21915`) | Nhịp trung bình Thứ Tư (`4/46`) |
-| 4 | **Càng 7** | **11 ngày** | 63 ngày (2018) | Ngày 20/11/2026 (ĐB `10760`) | Nhịp nhẹ Thứ Tư (`3/46`) |
-| 5 | **Càng 2** | **9 ngày** | 78 ngày (2021) | Ngày 22/11/2026 (ĐB `92286`) | **Có cầu `3d` đỉnh bảng `(G3.6[3]+G5.5[0])%10` (`9/30d`, `42/330`) + `5/46` Thứ Tư + Top 3 sau `39`** |
-| 6 | **Càng 4** | **7 ngày** | 80 ngày (2015–2016) | Ngày 24/11/2026 (ĐB `17489`) | **Có cầu `3d` `(G4.2[1]+G4.4[2])%10` (`37/330`) + Top sau Đề `39` (`9x` 13y)** |
-| 7 | **Càng 1** | **3 ngày** | 50 ngày (2017) | Ngày 28/11/2026 (ĐB `24191`) | **VUA CÀNG THỨ TƯ BẮC NINH (`9/46`, `19.6%`) + Vua Càng sau Đề `39` (`9x` 13y, `3x` 23+)** |
-| 8 | **Càng 6** | **2 ngày** | 63 ngày (2023) | Ngày 29/11/2026 (ĐB `62612`) | **Vua Càng sau Đề `39` 13 năm (`11/61`) + `5/46` Thứ Tư** |
-| 9 | **Càng 3** | **1 ngày** | 56 ngày (2026) | Ngày 30/11/2026 (ĐB `41369`) | **Top 2 Thứ Tư Bắc Ninh (`7/46`, `15.2%`)** |
-| 10 | **Càng 8** | **0 ngày** | 48 ngày (2025) | Ngày 01/12/2026 (ĐB `35839`) | Vừa nổ Thứ Ba (`01/12`: `35839`), có cầu `3d` (`31/330`), ít về nhất Thứ Tư (`2/46`) |
+| 🥇 **Top 1** | **Càng 5** | **27 ngày** | 62 ngày (2021–2022) | Ngày 05/11/2026 (ĐB `24502`) | **Gan nhất hiện tại + Top 2 Thứ Năm Hà Nội (`6/47`) + cầu `3d` `(G3.1[0]+G4.2[3])%10` (`25/331`)** |
+| 🥈 **Top 2** | **Càng 0** | **25 ngày** | 59 ngày (2024) | Ngày 07/11/2026 (ĐB `95014`) | **Gan Top 2 + VUA CÀNG SAU ĐỀ `04` 13 NĂM (`13/49`) + Top 2 Thứ Năm (`6/47`) + cầu `3d` (`39/331`)** |
+| 🥉 **Top 3** | **Càng 9** | **14 ngày** | 69 ngày (2024) | Ngày 18/11/2026 (ĐB `21915`) | Nhịp nhẹ Thứ Năm (`3/47`) + `2x` sau Đề `04` (`23+`) |
+| 4 | **Càng 7** | **12 ngày** | 63 ngày (2018) | Ngày 20/11/2026 (ĐB `10760`) | **Cầu `3d` `(G1[0]+G5.1[0])%10` (`7/30d`, `30/331`)**, ít về Thứ Năm (`2/47`) |
+| 5 | **Càng 2** | **10 ngày** | 78 ngày (2021) | Ngày 22/11/2026 (ĐB `92286`) | **VUA CÀNG SAU ĐỀ `04` `23+` (`4/17`) + Top 2 `13` năm (`6/49`) + `5/47` Thứ Năm** |
+| 6 | **Càng 4** | **8 ngày** | 80 ngày (2015–2016) | Ngày 24/11/2026 (ĐB `17489`) | Nhịp trung bình Thứ Năm (`5/47`) |
+| 7 | **Càng 1** | **4 ngày** | 50 ngày (2017) | Ngày 28/11/2026 (ĐB `24191`) | **ĐỒNG VUA CÀNG THỨ NĂM HÀ NỘI (`7/47`, `14.9%`) + cầu `3d` (`6/30d`, `28/331`)** |
+| 8 | **Càng 6** | **3 ngày** | 63 ngày (2023) | Ngày 29/11/2026 (ĐB `62612`) | **ĐỒNG VUA CÀNG THỨ NĂM HÀ NỘI (`7/47`, `14.9%`) + cầu `3d` (`27/331`) + Top sau `04` (`5x`)** |
+| 9 | **Càng 8** | **1 ngày** | 48 ngày (2025) | Ngày 01/12/2026 (ĐB `35839`) | **2 cầu `3d` (`36/331` & `32/331`) + `4/47` Thứ Năm + Top sau `04` (`5x` 13y, `3x` 23+)** |
+| 10 | **Càng 3** | **0 ngày** | 56 ngày (2026) | Ngày 02/12/2026 (ĐB `87304`) | Vừa nổ Thứ Tư (`02/12`: `87304`), có cầu `3d` (`8/30d`, `31/331`), ít về nhất Thứ Năm (`2/47`) |
 
 ---
 
-## 3. THỐNG KÊ TẦN SUẤT CÀNG THEO TỪNG THỨ TRONG TUẦN (NĂM 2026 — 331 KỲ)
+## 3. THỐNG KÊ TẦN SUẤT CÀNG THEO TỪNG THỨ TRONG TUẦN (NĂM 2026 — 332 KỲ)
 
 | Thứ trong tuần | Nhà đài phụ trách | Top 1 Càng hay về | Top 2 Càng hay về | Top 3 Càng hay về | Càng ít về nhất |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Thứ Hai** (`N=47`) | **Hà Nội** | 👑 **CÀNG 2** (**8 lần**) | **Càng 4** (**7 lần**) | **Càng 5, 9, 1** (6 lần) | Càng 8, 0 (1 lần) |
 | **Thứ Ba** (`N=47`) | **Quảng Ninh** | 👑 **CÀNG 0** (**7 lần**) | **Càng 4, 8, 6** (**6 lần**) | **Càng 3, 5, 1** (5 lần) | Càng 9, 7 (2 lần) |
-| **Thứ Tư** (`N=46`) | **Bắc Ninh** | 👑 **CÀNG 1** (**9 lần**) | **Càng 3** (**7 lần**) | **Càng 5** (6 lần) | Càng 8, 0 (2 lần) |
+| **Thứ Tư** (`N=47`) | **Bắc Ninh** | 👑 **CÀNG 1** (**9 lần**) | **Càng 3** (**8 lần**) | **Càng 5** (6 lần) | Càng 8, 0 (2 lần) |
 | **Thứ Năm** (`N=47`) | **Hà Nội** | 👑 **CÀNG 1, 6** (**7 lần**) | **Càng 0, 5** (**6 lần**) | **Càng 2, 4** (5 lần) | Càng 7, 3 (2 lần) |
 | **Thứ Sáu** (`N=48`) | **Hải Phòng** | 👑 **CÀNG 1** (**9 lần**) | **Càng 7** (**8 lần**) | **Càng 4** (7 lần) | Càng 5, 6 (2 lần) |
 | **Thứ Bảy** (`N=48`) | **Nam Định** | 👑 **CÀNG 8** (**10 lần**) | **Càng 4** (**7 lần**) | **Càng 7, 2** (6 lần) | Càng 3, 6 (1 lần) |
@@ -92,14 +92,14 @@ Bảng dưới đây thống kê **chữ số Càng Đề (hàng trăm của Gi�
 
 ---
 
-## 4. GIẢI MÃ THẾ CỜ CÀNG CHO THỨ TƯ (02/12/2026 — ĐÀI BẮC NINH)
+## 4. GIẢI MÃ THẾ CỜ CÀNG CHO THỨ NĂM (03/12/2026 — ĐÀI HÀ NỘI)
 
-Sau 2 ngày đầu tuần nổ **Càng `3`** (`41369`) và **Càng `8`** (`35839`), tuần `49` sang Thứ Tư Bắc Ninh:
-$$\text{T2 (C3: } 41369)\ -\ \text{T3 (C8: } 35839)\ \longrightarrow\ \text{T4 Tuần 49 (Bắc Ninh [ ? ])}$$
+Sau 3 ngày đầu tuần nổ cặp đối xứng **Càng `3` – `8` – `3`** (`41369` $\rightarrow$ `35839` $\rightarrow$ `87304`), tuần `49` chuyển sang Thứ Năm Hà Nội:
+$$\text{T2 (C3: } 41369)\ -\ \text{T3 (C8: } 35839)\ -\ \text{T4 (C3: } 87304)\ \longrightarrow\ \text{T5 Tuần 49 (Hà Nội [ ? ])}$$
 
-### 🌟 Thế cờ #1: Vua Đài Thứ Tư + Bạc Nhớ Sau Đề `39` $\rightarrow$ **CÀNG 1** (`9/46`) & **CÀNG 2** (cầu `3d` `9/30d`)
-* **Càng `1`** giữ ngôi **Vua Càng Thứ Tư Bắc Ninh (`9/46`, `19.6%`)** và đứng đầu bạc nhớ sau Đề `39` (`9x` 13y, `3x` 23+).
-* **Càng `2`** sở hữu cầu Càng `3d` hiệu suất cao nhất bảng `(G3.6[3]+G5.5[0])%10` (`9/30d`, `42/330`), cộng hưởng `5/46` Thứ Tư & `3x` sau `39` (`23+`).
+### 🌟 Thế cờ #1: Vua Sau Đề `04` + Áp Lực Gan + Đài Thứ Năm $\rightarrow$ **CÀNG 0** (`13/49`, `25d`) & **CÀNG 2** (`4/17`, `6/49`)
+* **Càng `0`** đứng đầu áp đảo bạc nhớ sau Đề `04` khung 13 năm (**`13/49` = `26.5%`**), đang **gan Top 2 (`25d/59d`)**, đồng Top 2 Thứ Năm Hà Nội (`6/47`) và có cầu `3d` `(G2.2[1]+ĐB[1])%10` (`39/331`).
+* **Càng `2`** dẫn đầu sau Đề `04` giai đoạn `2023–2026` (`4/17`) và Top 2 khung 13 năm (`6/49`), kết hợp `5/47` Thứ Năm.
 
-### 🌟 Thế cờ #2: Nhóm Áp Lực Gan Sâu & Bạc Nhớ `13` Năm $\rightarrow$ **CÀNG 5** (`26d`, `6/46`), **CÀNG 6** (`11x` sau `39`) & **CÀNG 4** (cầu `3d`)
-* **Càng `5`** đứng **Top 1 Gan (`26d`)** và Top 3 Thứ Tư (`6/46`); **Càng `6`** dẫn đầu bạc nhớ sau `39` khung 13 năm (`11/61`); **Càng `4`** có cầu `3d` (`37/330`).
+### 🌟 Thế cờ #2: Đồng Vua Thứ Năm Hà Nội + Gan Top 1 $\rightarrow$ **CÀNG 1** (`7/47`), **CÀNG 6** (`7/47`) & **CÀNG 5** (`27d`, `6/47`)
+* **Càng `1`** và **Càng `6`** đồng giữ ngôi **Vua Càng Thứ Năm Hà Nội (`7/47`, `14.9%`)** và đều có cầu `3d` đang thông; **Càng `5`** đứng **Top 1 Gan (`27d/62d`)** + Top 2 Thứ Năm (`6/47`).
