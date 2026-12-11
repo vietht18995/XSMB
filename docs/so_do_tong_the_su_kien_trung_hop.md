@@ -1,5 +1,5 @@
 # BẢN ĐỒ TOÀN BỘ MA TRẬN TỔNG ĐẶC BIỆT & SƠ ĐỒ TỔNG THỂ SỰ KIỆN TRÙNG HỢP
-### *Cơ sở dữ liệu: 38 tuần (23/03 – 10/12/2026) | 340 kỳ quay 2026 & 4.653 kỳ quay lịch sử 13 năm (2014 – 2026)*
+### *Cơ sở dữ liệu: 38 tuần (23/03 – 11/12/2026) | 341 kỳ quay 2026 & 4.654 kỳ quay lịch sử 13 năm (2014 – 2026)*
 
 ---
 
@@ -46,7 +46,7 @@ Bảng dưới đây thống kê **chữ số Tổng Đề (hàng chục + hàng
 | **35** | 16/11 – 22/11 | **3** | **1** | **6** | **5** | **6** | **4** | **4** | Bệt Tổng `[4 - 4]` cuối tuần (`04 -> 86` xả đại gan `299d`) |
 | **36** | 23/11 – 29/11 | **4** | **7** | **2** | **3** | **7** | **0** | **3** | T7 xả Tổng 0 `23d` (`24191`), CN lặp Tổng 3 (`62612`) |
 | **37** | 30/11 – 06/12 | **5** | **2** | **4** | **4** | **2** | **7** | **3** | **T7 xả Đề `16` Càng `0`, CN nổ T3 (`28649`, xả Đề `49` `274d`)** |
-| **38** | 07/12 – 13/12 | **5** | **3** | **4** | **6** | **[ ? ]** | | | **T2 T5 (`43923`), T3 T3 (`72985`), T4 T4 (`42177`), T5 xả Tổng 6 `19d` & Đầu 5 `26d` (`79951`, Đề `51`); Hôm nay: T6 — Hải Phòng** |
+| **38** | 07/12 – 13/12 | **5** | **3** | **4** | **6** | **8** | **[ ? ]** | | **T2–T5: 5–3–4–6, T6 xả Tổng 8 `32d` (`15871`, Đề `71`, Càng `8`); Hôm nay: T7 — Nam Định** |
 
 ---
 
@@ -54,24 +54,23 @@ Bảng dưới đây thống kê **chữ số Tổng Đề (hàng chục + hàng
 
 ```mermaid
 flowchart TD
-    subgraph G1["GIAI ĐOẠN 1: NHỊP ĐẦU TUẦN 38 (07/12 - 09/12/2026)"]
-        A["07/12: ĐB 43923 (Đề 23, T5, C9)"] --> B["08/12: ĐB 72985 (Đề 85, T3, C9)"]
-        B --> C["09/12: ĐB 42177 (Đề 77, T4, C1, xả Đuôi 7 32d)"]
+    subgraph G1["GIAI ĐOẠN 1: XẢ TỔNG 6 & ĐẦU 5 HÀ NỘI (09/12 - 10/12/2026)"]
+        A["09/12: ĐB 42177 (Đề 77, T4, C1, xả Đuôi 7 32d)"] --> B["10/12: ĐB 79951 (Đề 51, T6 xả 19d, Đầu 5 xả 26d, C9)"]
     end
 
-    subgraph G2["GIAI ĐOẠN 2: XẢ TỔNG 6 & ĐẦU 5 HÀ NỘI (10/12/2026)"]
-        D["10/12: ĐB 79951 (Đề 51, Tổng 6 xả 19d, Đầu 5 xả 26d, Càng 9 lần 3; G1 47105)"]
+    subgraph G2["GIAI ĐOẠN 2: XẢ TỔNG 8 GAN TOP 1 HẢI PHÒNG (11/12/2026)"]
+        C["11/12: ĐB 15871 (Đề 71, Tổng 8 xả 32d, Càng 8 9d; G1 12368)"]
     end
 
-    subgraph G3["GIAI ĐOẠN 3: HỘI TỤ THỨ SÁU HẢI PHÒNG (11/12/2026)"]
-        E["Tổng 1 (Vua T6 8/49 + Gan Top 3 23d/63d)"]
-        F["Tổng 8 (Gan Top 1 32d/59d + Vua sau 51 13y 7/46)"]
-        G["Tổng 4 (Á quân T6 7/49) & Tổng 9 (Gan Top 2 28d/53d + 3/19 sau 51)"]
-        H["Tổng 5 (Cầu 4d 43/339) & Tổng 7 (Cầu 4d + 3d); Chạm 4 (5d), 8 (5d), 5 (4d + 12/30d)"]
-        E --> I["Khung đối chiếu T6 Hải Phòng: Tổng 1 - 8 - 4 - 9 | Càng 7 - 1 - 4 - 5"]
-        F --> I
-        G --> I
-        H --> I
+    subgraph G3["GIAI ĐOẠN 3: HỘI TỤ THỨ BẢY NAM ĐỊNH (12/12/2026)"]
+        D["Tổng 9 (Gan Top 1 29d/53d + Vua sau 71 13y 6/47)"]
+        E["Tổng 0 (Gan Top 3 13d + Top 3 T7 6/49 + Vua sau 71 2 khung)"]
+        F["Tổng 2 (Cầu 3d 41/340 + 5/47 & 2/12 sau 71) & Tổng 3 (Cầu 3d + Top 3 T7 6/49)"]
+        G["Tổng 5 (Vua T7 8/49) & Chạm 3 (2 cầu 4-5d), Chạm 8 (2 cầu 4d), Chạm 4 (4d)"]
+        D --> H["Khung đối chiếu T7 Nam Định: Tổng 9 - 0 - 2 - 3 | Càng 4 - 8 - 0 - 9"]
+        E --> H
+        F --> H
+        G --> H
     end
 
     G1 --> G2
@@ -80,33 +79,32 @@ flowchart TD
 
 ---
 
-## 3. BẢNG THỐNG KÊ GAN TỔNG HIỆN TẠI (TÍNH ĐẾN 10/12/2026)
+## 3. BẢNG THỐNG KÊ GAN TỔNG HIỆN TẠI (TÍNH ĐẾN 11/12/2026)
 
 | Thứ hạng | Chữ số Tổng Đề | Số ngày chưa về (Mức Gan) | Kỷ lục Max 13 năm | Lần gần nhất xuất hiện | Trạng thái kỹ thuật |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| 🥇 **TOP 1** | **Tổng 8** | **32 ngày** | 59 ngày (2016) | Ngày 08/11/2026 (ĐB `38926`) | **Gan Top 1 (`32d/59d`) + Vua sau Đề `51` 13y (`7/46`)**, ít về Thứ Sáu (`2/49`) |
-| 🥈 **TOP 2** | **Tổng 9** | **28 ngày** | 53 ngày (2023) | Ngày 12/11/2026 (ĐB `43454`) | **Gan Top 2 (`28d/53d`) + Top 2 sau Đề `51` (`6/46` 13y & `3/19` `23+`) + `4/49` Thứ Sáu** |
-| 🥉 **TOP 3** | **Tổng 1** | **23 ngày** | 63 ngày (2021) | Ngày 17/11/2026 (ĐB `29865`) | **SONG TRỤ ĐỈNH: VUA TỔNG THỨ SÁU (`8/49`, `16.3%`) + Gan Top 3 (`23d/63d`)** |
-| 4 | **Tổng 0** | **12 ngày** | 67 ngày (2025) | Ngày 28/11/2026 (ĐB `24191`) | `4/49` Thứ Sáu |
-| 5 | **Tổng 2** | **6 ngày** | 64 ngày (2014–2015) | Ngày 04/12/2026 (ĐB `33320`) | **Top 3 Thứ Sáu (`6/49`) + Top 2 sau `51` 13y (`6/46`)** |
-| 6 | **Tổng 7** | **5 ngày** | 58 ngày (2025) | Ngày 05/12/2026 (ĐB `90016`) | **Cầu `4d` (`43/339`) + Cầu `3d` (`35/339`) + `5/46` sau `51`** |
-| 7 | **Tổng 5** | **3 ngày** | 58 ngày (2018) | Ngày 07/12/2026 (ĐB `43923`) | **Cầu `4d` `(G3.3[1]+G3.6[2])%10` (`9/30d`, `43/339`) + Cầu `3d` (`38/339`)** |
-| 8 | **Tổng 3** | **2 ngày** | 67 ngày (2021) | Ngày 08/12/2026 (ĐB `72985`) | **Top 3 Thứ Sáu (`6/49`) + Top 2 sau `51` `23+` (`3/19`)** |
-| 9 | **Tổng 4** | **1 ngày** | 56 ngày (2016) | Ngày 09/12/2026 (ĐB `42177`) | **Á quân Thứ Sáu Hải Phòng (`7/49`, `14.3%`)** |
-| 10 | **Tổng 6** | **0 ngày** | 66 ngày (2015) | Ngày 10/12/2026 (ĐB `79951`) | Vừa xả gan `19d` Thứ Năm (`10/12`: Đề `51`), **Top 3 Thứ Sáu (`6/49`) + Vua sau `51` `23+` (`4/19`)** |
+| 🥇 **TOP 1** | **Tổng 9** | **29 ngày** | 53 ngày (2023) | Ngày 12/11/2026 (ĐB `43454`) | **Gan Top 1 (`29d/53d`) + Vua sau Đề `71` 13y (`6/47`)**, ít về Thứ Bảy (`2/49`) |
+| 🥈 **TOP 2** | **Tổng 1** | **24 ngày** | 63 ngày (2021) | Ngày 17/11/2026 (ĐB `29865`) | **Gan Top 2 (`24d/63d`) + `5/47` sau Đề `71`**, `4/49` Thứ Bảy |
+| 🥉 **TOP 3** | **Tổng 0** | **13 ngày** | 67 ngày (2025) | Ngày 28/11/2026 (ĐB `24191`) | **TAM TRỤ: Vua sau `71` cả 2 khung (`6/47` 13y & `3/12` `23+`) + Top 3 Thứ Bảy (`6/49`) + Gan `13d`** |
+| 4 | **Tổng 2** | **7 ngày** | 64 ngày (2014–2015) | Ngày 04/12/2026 (ĐB `33320`) | **Cầu `3d` `(G5.3[3]+ĐB[3])%10` (`7/30d`, `41/340`) + `5/47` & `2/12` sau `71`** |
+| 5 | **Tổng 7** | **6 ngày** | 58 ngày (2025) | Ngày 05/12/2026 (ĐB `90016`) | Cầu `3d` (`38/340`) + `5/47` sau `71`, `4/49` Thứ Bảy |
+| 6 | **Tổng 5** | **4 ngày** | 58 ngày (2018) | Ngày 07/12/2026 (ĐB `43923`) | **VUA TỔNG THỨ BẢY NAM ĐỊNH (`8/49`, `16.3%`)** |
+| 7 | **Tổng 3** | **3 ngày** | 67 ngày (2021) | Ngày 08/12/2026 (ĐB `72985`) | **Top 3 Thứ Bảy (`6/49`) + Cầu `3d` (`35/340`)** |
+| 8 | **Tổng 4** | **2 ngày** | 56 ngày (2016) | Ngày 09/12/2026 (ĐB `42177`) | **Á quân Thứ Bảy Nam Định (`7/49`, `14.3%`)** |
+| 9 | **Tổng 6** | **1 ngày** | 66 ngày (2015) | Ngày 10/12/2026 (ĐB `79951`) | **Vua sau `71` `23+` (`3/12`)**, `4/49` Thứ Bảy |
+| 10 | **Tổng 8** | **0 ngày** | 59 ngày (2016) | Ngày 11/12/2026 (ĐB `15871`) | **Vừa xả gan Top 1 `32d` Thứ Sáu (`11/12`: Đề `71`)**, `4/49` Thứ Bảy |
 
 ---
 
-## 4. GIẢI MÃ TRỤC TỔNG CHO THỨ SÁU (11/12/2026 — ĐÀI HẢI PHÒNG)
+## 4. GIẢI MÃ TRỤC TỔNG CHO THỨ BẢY (12/12/2026 — ĐÀI NAM ĐỊNH)
 
-Tuần `38` đang đi chuỗi `5 – 3 – 4 – 6` (`10/12` vừa xả Tổng `6` `19d` và Đầu `5` `26d`), bước sang Thứ Sáu Hải Phòng:
-$$\text{T5 (T6: 51)}\ \longrightarrow\ \text{T6 Tuần 38 (Hải Phòng [ ? ])}$$
+Tuần `38` đang đi chuỗi `5 – 3 – 4 – 6 – 8` (`11/12` vừa xả **Tổng `8`** `32d` và Càng `8` `9d`), bước sang Thứ Bảy Nam Định:
+$$\text{T6 (T8: 71)}\ \longrightarrow\ \text{T7 Tuần 38 (Nam Định [ ? ])}$$
 
-### 🎯 Trục #1: Vua Đài & Gan Đỉnh $\rightarrow$ **TỔNG 1** (`8/49`, `23d`) & **TỔNG 9** (`28d`, `3/19`)
-* **Tổng `1`** giữ ngôi **Vua Tổng Thứ Sáu Hải Phòng (`8/49 = 16.3%`)** kết hợp gan Top 3 (`23d/63d`).
-* **Tổng `9`** đứng Top 2 gan (`28d/53d`) và mạnh sau Đề `51` ở cả 2 khung (`6/46` `13y` & `3/19` `23+`).
+### 🎯 Trục #1: Tam Trụ Hội Tụ & Gan Top 1 $\rightarrow$ **TỔNG 0** (`6/49`, `6/47`, `3/12`, `13d`) & **TỔNG 9** (`29d`, `6/47`)
+* **Tổng `0`** hội tụ **Vua sau Đề `71` cả 2 khung (`6/47` `13y` & `3/12` `23+`)**, **Top 3 Thứ Bảy (`6/49`)** và gan `13d`.
+* **Tổng `9`** lên ngôi **Gan Top 1 (`29d/53d`)** kèm Vua sau `71` `13y` (`6/47`), dù ít về Thứ Bảy (`2/49`).
 
-### 🎯 Trục #2: Gan Top 1 & Cầu `4d` $\rightarrow$ **TỔNG 8** (`32d`, `7/46`) & **TỔNG 5 / TỔNG 7** (`4d`)
-* **Tổng `8`** đang dẫn đầu gan (`32d/59d`) và là **Vua sau Đề `51` 13 năm (`7/46`)** (lưu ý ít về Thứ Sáu `2/49`).
-* **Tổng `5`** (`9/30d`, `43/339`) và **Tổng `7`** (`43/339`) đều có cầu `4d` thông ổn định.
-* **Lưu ý Chạm & Đầu/Đuôi:** Cầu Chạm thông nổi bật sau `10/12` là **Chạm `4` (`5d`)**, **Chạm `8` (`5d`)**, **Chạm `5` (`4d`, `12/30d`, Đầu `5` `8/49` T6)**; cùng lúc **Đầu `9` (`12d`)**, **Đuôi `2` (`11d`)**, **Đầu `3` (`9d`, Đầu `3` Vua T6 `9/49`)** đang dẫn đầu bảng gan Đầu/Đuôi.
+### 🎯 Trục #2: Cầu `3d` & Đài Nam Định $\rightarrow$ **TỔNG 2** (`3d`, `7/30d`), **TỔNG 3** (`6/49`, `3d`) & **TỔNG 5** (`8/49`)
+* **Tổng `2`** và **Tổng `3`** đều sở hữu cầu `3d` thông ổn định; riêng **Tổng `5`** giữ ngôi **Vua Thứ Bảy (`8/49`)**.
+* **Lưu ý Chạm & Đầu/Đuôi:** Cầu Chạm thông nổi bật sau `11/12` là **Chạm `3` (`2` cầu `4–5d`, Đầu `3` Vua T7 `8/49`, Đuôi `3` Vua T7 `9/49`)**, **Chạm `8` (`2` cầu `4d`)**, **Chạm `4` (`4d`)**, cùng `1`-pos nóng `9` (`12/30d`) và `2` (`12/30d`). Đầu/Đuôi gan lâu nhất: **Đầu `9` (`13d`)**, **Đuôi `2` (`12d`)**, **Đầu `3` (`10d`)**.
