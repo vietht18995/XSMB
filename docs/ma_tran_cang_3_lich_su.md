@@ -1,11 +1,11 @@
 # BẢNG MA TRẬN CÀNG 3 ĐẶC BIỆT LỊCH SỬ (NĂM 2026)
-### *Cơ sở dữ liệu: 342 kỳ quay năm 2026 & 4.655 kỳ quay lịch sử 13 năm (2014 – 2026) — Cập nhật đến 12/12/2026*
+### *Cơ sở dữ liệu: 343 kỳ quay năm 2026 & 4.656 kỳ quay lịch sử 13 năm (2014 – 2026) — Cập nhật đến 13/12/2026*
 
 ---
 
-## 1. TOÀN BỘ MA TRẬN 50 TUẦN CÀNG 3 ĐỀ NĂM 2026
+## 1. TOÀN BỘ MA TRẬN 51 TUẦN CÀNG 3 ĐỀ NĂM 2026
 
-Bảng dưới đây thống kê **chữ số Càng Đề (hàng trăm của Giải Đặc Biệt)** theo từng ngày trong tuần từ **Thứ Hai đến Chủ Nhật** qua 50 tuần năm 2026:
+Bảng dưới đây thống kê **chữ số Càng Đề (hàng trăm của Giải Đặc Biệt)** theo từng ngày trong tuần từ **Thứ Hai đến Chủ Nhật** qua 51 tuần năm 2026:
 
 | Tuần | Khoảng thời gian | T2 (HN) | T3 (QN) | T4 (BN) | T5 (HN) | T6 (HP) | T7 (NĐ) | CN (TB) | Ghi chú hình thế Càng |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -58,28 +58,29 @@ Bảng dưới đây thống kê **chữ số Càng Đề (hàng trăm của Gi�
 | **47** | 16/11 – 22/11 | **4** | **8** | **9** | **1** | **7** | **8** | **2** | Xả Càng 7 (`34d`), Càng 8 T7 lần `10`, bệt Tổng 4 cuối tuần |
 | **48** | 23/11 – 29/11 | **4** | **4** | **3** | **6** | **3** | **1** | **6** | T7 Càng 1 (`24191`), CN lặp Càng 6 (`62612`) |
 | **49** | 30/11 – 06/12 | **3** | **8** | **3** | **7** | **3** | **0** | **6** | **CN Càng 6 (`28649`, xả Đề `49` `274d`), chốt tuần 49 xen 3–8–3–7–3–0–6** |
-| **50** | 07/12 – 13/12 | **9** | **9** | **1** | **9** | **8** | **2** | **[ ? ]** | **T2–T6: 9–9–1–9–8, T7 xả Càng 2 `19d` (`86211`, Đề `11`); Hôm nay: CN — Thái Bình** |
+| **50** | 07/12 – 13/12 | **9** | **9** | **1** | **9** | **8** | **2** | **0** | Chốt tuần 50: CN nổ Càng 0 (`56008`, Đề `08`), 3 lần Càng `9` đầu tuần |
+| **51** | 14/12 – 20/12 | **[ ? ]** | | | | | | | **Mở tuần mới: Thứ Hai — Hà Nội (`14/12/2026`)** |
 
 ---
 
-## 2. BẢNG THỐNG KÊ GAN CÀNG ĐỀ (TÍNH ĐẾN 12/12/2026)
+## 2. BẢNG THỐNG KÊ GAN CÀNG ĐỀ (TÍNH ĐẾN 13/12/2026)
 
 | Thứ hạng | Chữ số Càng | Số ngày chưa về (Mức Gan) | Kỷ lục Max 13 năm | Lần gần nhất xuất hiện | Đánh giá áp lực thực tế |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| 🥇 **Top 1** | **Càng 5** | **37 ngày** | 62 ngày (2021–2022) | Ngày 05/11/2026 (ĐB `24502`) | **Gan Top 1 (`37d/62d`) + `5/46` sau Đề `11`**, ít về Chủ Nhật (`2/49`) |
-| 🥈 **Top 2** | **Càng 4** | **18 ngày** | 80 ngày (2015–2016) | Ngày 24/11/2026 (ĐB `17489`) | **Top 3 Chủ Nhật Thái Bình (`6/49`)**, gan `18d` |
-| 🥉 **Top 3** | **Càng 7** | **9 ngày** | 63 ngày (2026) | Ngày 03/12/2026 (ĐB `10768`) | **Cầu `3d` `(G5.1[3]+ĐB[0])%10` (`41/341`) + `5/49` Chủ Nhật** |
-| 4 | **Càng 3** | **8 ngày** | 56 ngày (2026) | Ngày 04/12/2026 (ĐB `33320`) | **TAM TRỤ: `3` cầu `3d` (`6/30d`, `5/30d`, `4/30d`) + Top 3 Chủ Nhật (`6/49`) + Top 3 sau `11` (`6/46`)** |
-| 5 | **Càng 0** | **7 ngày** | 59 ngày (2024) | Ngày 05/12/2026 (ĐB `90016`) | **Cầu `3d` (`39/341`) + Á quân sau `11` (`7/46` 13y & `2/9` `23+`)** |
-| 6 | **Càng 6** | **6 ngày** | 63 ngày (2026) | Ngày 06/12/2026 (ĐB `28649`) | **Á quân Chủ Nhật (`7/49`, `14.3%`) + Vua sau `11` `23+` (`3/9`)** |
-| 7 | **Càng 1** | **3 ngày** | 50 ngày (2017) | Ngày 09/12/2026 (ĐB `42177`) | `4/49` Chủ Nhật |
-| 8 | **Càng 9** | **2 ngày** | 69 ngày (2024) | Ngày 10/12/2026 (ĐB `79951`) | **VUA CHỦ NHẬT THÁI BÌNH (`8/49`, `16.3%`) + `2` cầu `3d` (`7/30d` `43/341`, `3/30d`)** |
-| 9 | **Càng 8** | **1 ngày** | 48 ngày (2025) | Ngày 11/12/2026 (ĐB `15871`) | **Vua sau Đề `11` 13y (`8/46`)**, ít về nhất Chủ Nhật (`1/49`) |
-| 10 | **Càng 2** | **0 ngày** | 78 ngày (2021) | Ngày 12/12/2026 (ĐB `86211`) | Vừa xả `19d` Thứ Bảy (`12/12`: `86211`), **Top 3 Chủ Nhật (`6/49`) + Á quân sau `11` (`7/46`)** |
+| 🥇 **Top 1** | **Càng 5** | **38 ngày** | 62 ngày (2021–2022) | Ngày 05/11/2026 (ĐB `24502`) | **Gan Top 1 (`38d/62d`) + `6/48` Thứ Hai + `1/13` sau Đề `08` `23+`** |
+| 🥈 **Top 2** | **Càng 4** | **19 ngày** | 80 ngày (2015–2016) | Ngày 24/11/2026 (ĐB `17489`) | **TAM TRỤ: Á quân Thứ Hai (`7/48`) + Vua sau Đề `08` (`7/50` 13y & `4/13` `23+`) + Gan `19d`** |
+| 🥉 **Top 3** | **Càng 7** | **10 ngày** | 63 ngày (2026) | Ngày 03/12/2026 (ĐB `10768`) | `6/50` sau Đề `08` 13y, ít về Thứ Hai (`2/48`) |
+| 4 | **Càng 3** | **9 ngày** | 56 ngày (2026) | Ngày 04/12/2026 (ĐB `33320`) | **Cầu `4d` duy nhất `(G3.2[4]+G3.5[1])%10` (`5/30d`, `40/342`) + `5/48` Thứ Hai** |
+| 5 | **Càng 6** | **7 ngày** | 63 ngày (2026) | Ngày 06/12/2026 (ĐB `28649`) | `6/50` sau Đề `08` 13y, `5/48` Thứ Hai |
+| 6 | **Càng 1** | **4 ngày** | 50 ngày (2017) | Ngày 09/12/2026 (ĐB `42177`) | `6/48` Thứ Hai |
+| 7 | **Càng 9** | **3 ngày** | 69 ngày (2024) | Ngày 10/12/2026 (ĐB `79951`) | **Á quân Thứ Hai (`7/48`, `14.6%`) + Vua sau `08` 13y (`7/50`)** |
+| 8 | **Càng 8** | **2 ngày** | 48 ngày (2025) | Ngày 11/12/2026 (ĐB `15871`) | Ít về nhất Thứ Hai (`1/48`) |
+| 9 | **Càng 2** | **1 ngày** | 78 ngày (2021) | Ngày 12/12/2026 (ĐB `86211`) | **VUA THỨ HAI HÀ NỘI (`8/48`, `16.7%`) + Đồng Vua sau `08` (`7/50` 13y & `2/13` `23+`)** |
+| 10 | **Càng 0** | **0 ngày** | 59 ngày (2024) | Ngày 13/12/2026 (ĐB `56008`) | Vừa nổ Chủ Nhật (`13/12`: `56008`), ít về nhất Thứ Hai (`1/48`) |
 
 ---
 
-## 3. THỐNG KÊ TẦN SUẤT CÀNG THEO TỪNG THỨ TRONG TUẦN (NĂM 2026 — 342 KỲ)
+## 3. THỐNG KÊ TẦN SUẤT CÀNG THEO TỪNG THỨ TRONG TUẦN (NĂM 2026 — 343 KỲ)
 
 | Thứ trong tuần | Nhà đài phụ trách | Top 1 Càng hay về | Top 2 Càng hay về | Top 3 Càng hay về | Càng ít về nhất |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -89,18 +90,18 @@ Bảng dưới đây thống kê **chữ số Càng Đề (hàng trăm của Gi�
 | **Thứ Năm** (`N=49`) | **Hà Nội** | 👑 **CÀNG 1, 6** (**7 lần**) | **Càng 0, 5** (**6 lần**) | **Càng 2, 4** (5 lần) | Càng 3 (2 lần) |
 | **Thứ Sáu** (`N=50`) | **Hải Phòng** | 👑 **CÀNG 1** (**9 lần**) | **Càng 7** (**8 lần**) | **Càng 4** (7 lần) | Càng 5, 6 (2 lần) |
 | **Thứ Bảy** (`N=50`) | **Nam Định** | 👑 **CÀNG 8** (**10 lần**) | **Càng 4, 2** (**7 lần**) | **Càng 7, 0** (6 lần) | Càng 3, 6 (1 lần) |
-| **Chủ Nhật** (`N=49`) | **Thái Bình** | 👑 **CÀNG 9** (**8 lần**) | **Càng 6** (**7 lần**) | **Càng 3, 4, 2** (6 lần) | Càng 8 (1 lần) |
+| **Chủ Nhật** (`N=50`) | **Thái Bình** | 👑 **CÀNG 9** (**8 lần**) | **Càng 6** (**7 lần**) | **Càng 3, 4, 2** (6 lần) | Càng 8 (1 lần) |
 
 ---
 
-## 4. GIẢI MÃ THẾ CỜ CÀNG CHO CHỦ NHẬT (13/12/2026 — ĐÀI THÁI BÌNH)
+## 4. GIẢI MÃ THẾ CỜ CÀNG CHO THỨ HAI (14/12/2026 — ĐÀI HÀ NỘI)
 
-Tuần `50` đi qua nhịp `9 – 9 – 1 – 9 – 8 – 2`, bước sang ngày chốt tuần Chủ Nhật Thái Bình:
-$$\text{T7 (C2: } 86211)\ \longrightarrow\ \text{CN Tuần 50 (Thái Bình [ ? ])}$$
+Tuần `50` khép lại bằng **Càng `0`** (`56008`), bước sang tuần `51` mở màn Thứ Hai Hà Nội:
+$$\text{CN T50 (C0: } 56008)\ \longrightarrow\ \text{T2 Tuần 51 (Hà Nội [ ? ])}$$
 
-### 🌟 Thế cờ #1: Vua Đài & Tam Trụ Cầu `3d` $\rightarrow$ **CÀNG 9** (`8/49`, `2` cầu `3d`) & **CÀNG 3** (`3` cầu `3d`, `6/49`, `6/46`)
-* **Càng `9`** giữ ngôi **Vua Chủ Nhật Thái Bình (`8/49 = 16.3%`)** và sở hữu `2` cầu `3d` (`7/30d` `43/341`, `3/30d`).
-* **Càng `3`** sở hữu tới **`3` cầu `3d`** (`6/30d`, `5/30d`, `4/30d`), đồng Top 3 Chủ Nhật (`6/49`) và Top 3 sau Đề `11` (`6/46`).
+### 🌟 Thế cờ #1: Tam Trụ Hội Tụ Đài + Bạc Nhớ Sau `08` + Gan $\rightarrow$ **CÀNG 4** (`7/48`, `4/13`, `19d`) & **CÀNG 2** (`8/48`, `7/50`)
+* **Càng `4`** hội tụ cả **Á quân Thứ Hai (`7/48 = 14.6%`)**, **Vua sau Đề `08` cả 2 khung (`7/50` `13y` & `4/13` `23+`)** và gan Top 2 (`19d/80d`).
+* **Càng `2`** giữ ngôi **Vua Thứ Hai Hà Nội (`8/48 = 16.7%`)** và đồng Vua sau `08` (`7/50` `13y` & `2/13` `23+`).
 
-### 🌟 Thế cờ #2: Á Quân Đài + Bạc Nhớ Sau `11` & Gan Đỉnh $\rightarrow$ **CÀNG 6** (`7/49`, `3/9`), **CÀNG 0** (`3d`, `7/46`, `2/9`) & **CÀNG 5** (`37d`)
-* **Càng `6`** giữ **Á quân Chủ Nhật (`7/49`)** và **Vua sau Đề `11` `23+` (`3/9`)**; **Càng `0`** có cầu `3d` (`39/341`) và mạnh sau `11` (`7/46` `13y` & `2/9` `23+`); **Càng `5`** dẫn đầu gan (`37d/62d`).
+### 🌟 Thế cờ #2: Cầu `4d` Duy Nhất, Á Quân Đài & Gan Đỉnh $\rightarrow$ **CÀNG 3** (`4d`), **CÀNG 9** (`7/48`, `7/50`) & **CÀNG 5** (`38d`, `6/48`)
+* **Càng `3`** sở hữu cầu **`4d` duy nhất** sau kỳ `13/12` (`5/30d`, `40/342`); **Càng `9`** (`7/48` T2, `7/50` sau `08`) và **Càng `5`** (`38d/62d`, `6/48` T2) là bộ lót trọng tâm.
