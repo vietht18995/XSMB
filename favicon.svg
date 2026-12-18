@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="2"/>
+
+  <!-- Subtle analytical trend line rising toward the golden sphere -->
+  <path d="M14 31 L26 22 L37 24 L47 18.5" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Ascending analytics bars -->
+  <rect x="11" y="38" width="8.5" height="14" rx="2.5" fill="url(#b1)"/>
+  <rect x="22.5" y="29" width="8.5" height="23" rx="2.5" fill="url(#b2)"/>
+  <rect x="34" y="22" width="8.5" height="30" rx="2.5" fill="url(#b3)"/>
+
+  <!-- 4th golden-accent bar or crisp baseline -->
+  <rect x="45.5" y="33" width="7.5" height="19" rx="2.5" fill="#f59e0b" fill-opacity="0.88"/>
+  <rect x="11" y="54.5" width="42" height="2" rx="1" fill="#38bdf8" fill-opacity="0.3"/>
+
+  <!-- Golden lottery sphere -->
+  <circle cx="47" cy="18.5" r="9.5" fill="url(#ball)" stroke="#0b1120" stroke-width="2"/>
+  <circle cx="43.8" cy="15.3" r="2.4" fill="#ffffff" fill-opacity="0.72"/>
+</svg>
