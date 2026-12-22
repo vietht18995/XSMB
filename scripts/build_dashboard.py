@@ -481,6 +481,7 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
             "year_draws": n_yr,
             "latest_date": last["date"],
             "target_date": target_date.strftime("%d/%m/%Y"),
+            "target_date_iso": target_date.isoformat(),
             "target_weekday": wd_name,
             "target_station": station_name,
             "baseline_btl": round(p_btl * 100, 2),
@@ -577,7 +578,20 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
         "weekday_matrix": weekday_matrix,
         "weekly_matrix": weekly_matrix,
         "recent_30": recent_30,
+        "daily_state": _load_daily_state(cache_path),
     }
+
+
+def _load_daily_state(cache_path: str) -> dict:
+    state_path = os.path.join(os.path.dirname(os.path.abspath(cache_path)), "daily_state.json")
+    if not os.path.exists(state_path):
+        return {}
+    try:
+        with open(state_path, "r", encoding="utf-8") as sf:
+            data = json.load(sf)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -867,6 +881,61 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 700;
     color: #86efac;
   }
+  .sched-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sched-item {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .sched-item.done { border-color: rgba(34,197,94,0.5); }
+  .sched-time { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+  .sched-skill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #fcd34d; }
+  .sched-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .rep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .rep-box {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .rep-lbl { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin-bottom: 6px; }
+  .rep-val { font-size: 1.05rem; font-weight: 800; color: var(--text); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .dan26-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .dan26-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88rem;
+    background: rgba(56,189,248,0.14);
+    border: 1px solid rgba(56,189,248,0.35);
+    color: #e0f2fe;
+  }
+  .dan26-num.core {
+    background: rgba(34,197,94,0.2);
+    border-color: rgba(34,197,94,0.55);
+    color: #bbf7d0;
+  }
+  .dan26-num.ev { box-shadow: 0 0 0 1px #f59e0b inset; }
   footer {
     max-width: 1320px;
     margin: 0 auto 30px;
@@ -909,6 +978,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>
   <nav class="tabs">
     <button class="tab-btn active" data-tab="overview">🎯 Tổng Quan & Chấm Điểm</button>
+    <button class="tab-btn" data-tab="daily">📋 Lịch 4 Giờ & Chốt 8 Hạng Mục</button>
     <button class="tab-btn" data-tab="matrix">🗓️ Ma Trận Tổng & Càng</button>
     <button class="tab-btn" data-tab="bridges">🔗 Cầu 107 Vị Trí & Bạc Nhớ</button>
     <button class="tab-btn" data-tab="gan">📉 Ma Trận Gan & 7 Nhà Đài</button>
@@ -1196,6 +1266,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <thead><tr><th>Ngày</th><th>Thứ / Đài</th><th>ĐB</th><th>Đề</th><th>Càng</th><th>Tổng</th><th>G1</th><th>27 Số Lô Tô</th></tr></thead>
           <tbody id="tbl-history"></tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 4-SLOT AUTOMATED PIPELINE & 8-ITEM FINAL REPORT -->
+  <section id="tab-daily" class="tab-panel">
+    <div class="card">
+      <h2>⏰ Lịch Chạy Tự Động 4 Khung Giờ (GitHub Actions — UTC+7)</h2>
+      <div class="sched-grid" id="daily-schedule-grid"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="justify-content:space-between">
+        <span>🏆 Bảng Chốt Cuối Cùng 8 Hạng Mục <span class="pill green" id="daily-rep-badge"></span></span>
+        <button class="btn" id="btn-copy-dan26" style="padding:6px 12px;font-size:0.8rem">📋 Copy 26 số đề</button>
+      </h2>
+      <div id="daily-report-8"></div>
+    </div>
+
+    <div class="grid g-2" style="margin-top:16px">
+      <div class="card">
+        <h2>📰 Dòng Sự Kiện Hôm Nay & Đối Chiếu Số (16:00) <span class="pill amber" id="daily-ev-badge"></span></h2>
+        <div id="daily-events-box"></div>
+      </div>
+      <div class="card">
+        <h2>📡 Cập Nhật 19:00 & Đối Soát Tự Động <span class="pill accent" id="daily-upd-badge"></span></h2>
+        <div id="daily-update-box"></div>
       </div>
     </div>
   </section>
@@ -1749,7 +1846,127 @@ function renderHistory(q) {
 }
 $("hist-filter").addEventListener("input", (e) => renderHistory(e.target.value));
 
+function renderDailyPipeline() {
+  const ds = DATA.daily_state || {};
+  const steps = ds.steps || {};
+  const slots = ds.schedule || [
+    { id: "analysisnewxs", time_vn: "07:00", skill: "/analysisnewxs", label: "Phân tích dữ liệu số (6 trụ cột v2)" },
+    { id: "analysisnewevent", time_vn: "16:00", skill: "/analysisnewevent", label: "Tổng hợp sự kiện & đối chiếu số" },
+    { id: "reportallxs", time_vn: "16:45", skill: "/reportallxs", label: "Chốt cuối cùng 8 hạng mục + 26 số đề" },
+    { id: "updatenewxs", time_vn: "19:00", skill: "/updatenewxs", label: "Lấy KQ mới nhất & đối soát tự động" },
+  ];
+
+  $("daily-schedule-grid").innerHTML = slots.map((s) => {
+    const info = steps[s.id];
+    const done = Boolean(info && info.last_run);
+    return `
+      <div class="sched-item ${done ? "done" : ""}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="sched-time">${esc(s.time_vn)} UTC+7</span>
+          <span class="sched-skill">${esc(s.skill)}</span>
+        </div>
+        <div style="font-size:0.84rem;margin-top:4px">${esc(s.label)}</div>
+        <div class="sched-meta">${done ? `✅ Chạy gần nhất: ${esc(info.last_run)}` : "⏳ Chờ lịch GitHub Actions"}</div>
+      </div>
+    `;
+  }).join("");
+
+  const rep = ds.report_all;
+  if (rep) {
+    $("daily-rep-badge").textContent = `${rep.target_weekday} ${rep.target_date} — ${rep.target_station}`;
+    const btlHtml = (rep.btl || []).map((x) => `<span class="num-badge top">${esc(x.num)}</span> <span style="font-size:0.78rem;color:var(--muted)">(${esc(x.score)}đ · ${esc(x.gan)}d)</span>`).join(" ");
+    const stlHtml = (rep.stl || []).map((x) => `<span class="pill ${x.is_event ? "amber" : "accent"}">${esc(x.pair)}${x.is_event ? " ★" : ""}</span>`).join(" ");
+    const stdHtml = (rep.std || []).map((x) => `<span class="num-badge top">${esc(x.num)}</span>`).join(" – ");
+    const tongHtml = (rep.tong_de || []).map((x) => `<span class="pill green">T${esc(x.digit)} (${esc(x.cur)}d)</span>`).join(" ");
+    const dauHtml = (rep.dau_de || []).map((d) => `<span class="pill accent">${esc(d)}</span>`).join(" ");
+    const duoiHtml = (rep.duoi_de || []).map((d) => `<span class="pill amber">${esc(d)}</span>`).join(" ");
+    const cangTopHtml = (rep.cang_top || []).map((x) => `<span class="pill green">C${esc(x.digit)}</span>`).join(" ");
+    const cang3Html = (rep.cang_3_combos || []).map((x) => `<span class="mono" style="background:var(--panel);padding:2px 6px;border-radius:5px;border:1px solid var(--border);font-size:0.82rem">${esc(x)}</span>`).join(" ");
+    const coreSet = new Set(rep.core_10_de || []);
+    const dan26Html = (rep.dan_26_detail || []).map((x) => {
+      const cls = `dan26-num ${coreSet.has(x.num) ? "core" : ""} ${x.is_event ? "ev" : ""}`;
+      const title = `Đề ${x.num}: ${x.score}đ · T${x.tong} · Bộ ${x.bo} · gan ${x.gan}d${x.is_event ? " · Trùng sự kiện" : ""}`;
+      return `<span class="${cls}" title="${esc(title)}">${esc(x.num)}</span>`;
+    }).join("");
+
+    $("daily-report-8").innerHTML = `
+      <div class="rep-grid">
+        <div class="rep-box"><div class="rep-lbl">1. BTL (Bạch thủ Lô)</div><div class="rep-val">${btlHtml}</div></div>
+        <div class="rep-box"><div class="rep-lbl">2. STL (Song thủ Lô)</div><div class="rep-val">${stlHtml}</div></div>
+        <div class="rep-box"><div class="rep-lbl">3. BTĐ (Bạch thủ Đề)</div><div class="rep-val"><span class="num-badge top">${esc(rep.btd.num)}</span> <span style="font-size:0.78rem;color:var(--muted)">(${esc(rep.btd.score)}đ · T${esc(rep.btd.tong)} · gan ${esc(rep.btd.gan)}d)</span></div></div>
+        <div class="rep-box"><div class="rep-lbl">4. STĐ (Song thủ Đề)</div><div class="rep-val">${stdHtml}</div></div>
+        <div class="rep-box"><div class="rep-lbl">5. Tổng đề trọng tâm</div><div class="rep-val">${tongHtml}</div></div>
+        <div class="rep-box"><div class="rep-lbl">6. Đầu – Đít (Đuôi) Đề</div><div class="rep-val">Đầu: ${dauHtml}</div><div class="rep-val" style="margin-top:6px">Đít: ${duoiHtml}</div></div>
+        <div class="rep-box" style="grid-column:1/-1"><div class="rep-lbl">7. 3 Càng (Trục Càng & Dàn 10 số ghép)</div><div class="rep-val" style="margin-bottom:6px">${cangTopHtml}</div><div class="rep-val">${cang3Html}</div></div>
+        <div class="rep-box" style="grid-column:1/-1">
+          <div class="rep-lbl">8. Dàn 26 Số Đề Nhịp Ấm (&lt;280d) — Xanh lá: 10 số cối · Xanh dương: 16 số lót · Viền vàng: Trùng sự kiện</div>
+          <div class="dan26-wrap">${dan26Html}</div>
+          <div style="margin-top:8px;font-size:0.76rem;color:var(--muted)">Chốt lúc ${esc(rep.generated_at)} · Xác suất nền: BTL ${esc(rep.baseline_btl)}% · STL ${esc(rep.baseline_stl)}% · 26 số đề 26.0% · 3 Càng 1 số 0.1%</div>
+        </div>
+      </div>
+    `;
+    $("btn-copy-dan26").onclick = () => {
+      const txt = (rep.dan_26_de || []).join(", ");
+      navigator.clipboard.writeText(txt).then(() => {
+        $("btn-copy-dan26").textContent = "✅ Đã copy 26 số!";
+        setTimeout(() => { $("btn-copy-dan26").textContent = "📋 Copy 26 số đề"; }, 1800);
+      });
+    };
+  } else {
+    $("daily-rep-badge").textContent = "Chưa có dữ liệu";
+    $("daily-report-8").innerHTML = `<div style="color:var(--muted);font-size:0.86rem">Chưa chạy bước <code>/reportallxs</code> (16:45 UTC+7).</div>`;
+  }
+
+  const ev = ds.analysis_event;
+  if (ev) {
+    $("daily-ev-badge").textContent = ev.generated_at || "";
+    const hopHtml = (ev.hop_cau || []).length
+      ? ev.hop_cau.map((x) => `<div style="margin-bottom:6px;font-size:0.83rem"><span class="num-badge top">${esc(x.num)}</span> <strong>${esc(x.verdict)}</strong> · Lô ${esc(x.lo_score)}đ (${esc(x.lo_gan)}d) · Đề ${esc(x.de_score)}đ (${esc(x.de_gan)}d)<div style="color:var(--muted);font-size:0.76rem">${esc((x.sources || [])[0] || "")}</div></div>`).join("")
+      : `<div style="color:var(--muted);font-size:0.82rem">Chưa có số sự kiện hợp cầu mạnh.</div>`;
+    const trapHtml = (ev.bay_gan || []).map((x) => `<span class="pill red">${esc(x.num)} (${esc(x.verdict)})</span>`).join(" ");
+    const artHtml = (ev.articles || []).slice(0, 6).map((a) => `
+      <li style="margin-bottom:5px;font-size:0.8rem">
+        <span style="color:var(--accent)">[${esc(a.source)} ${esc(a.time_vn)}]</span>
+        ${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="color:var(--text)">${esc(a.title)}</a>` : esc(a.title)}
+      </li>
+    `).join("");
+    $("daily-events-box").innerHTML = `
+      <div style="margin-bottom:10px"><strong style="font-size:0.84rem;color:#86efac">Số sự kiện hợp cầu (Tie-breaker):</strong><div style="margin-top:6px">${hopHtml}</div></div>
+      ${trapHtml ? `<div style="margin-bottom:10px"><strong style="font-size:0.82rem;color:#fca5a5">Bẫy gan từ tin (CẤM ép):</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${trapHtml}</div></div>` : ""}
+      <div><strong style="font-size:0.84rem">Tin nổi bật đúng ngày ${esc(ev.target_date)}:</strong><ul style="padding-left:18px;margin:6px 0 0">${artHtml}</ul></div>
+    `;
+  } else {
+    $("daily-events-box").innerHTML = `<div style="color:var(--muted);font-size:0.84rem">Chưa chạy bước <code>/analysisnewevent</code> (16:00 UTC+7).</div>`;
+  }
+
+  const upd = ds.latest_update;
+  if (upd) {
+    $("daily-upd-badge").textContent = `${upd.date} — ${upd.station}`;
+    const aud = upd.audit;
+    const audHtml = aud ? `
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:0.82rem">
+        <strong>Đối soát tự động dàn chốt ngày ${esc(aud.date)}:</strong>
+        <div style="margin-top:4px">• BTL: Trúng <span style="color:#86efac">${esc((aud.btl_hits || []).join(", ") || "Không")}</span> | Trượt <span style="color:#fca5a5">${esc((aud.btl_miss || []).join(", ") || "Không")}</span></div>
+        <div>• STL: Trúng <span style="color:#86efac">${esc((aud.stl_hits || []).join("; ") || "Không")}</span> | Trượt <span style="color:#fca5a5">${esc((aud.stl_miss || []).join(", ") || "Không")}</span></div>
+        <div>• BTĐ: ${aud.hit_btd ? "✅ TRÚNG" : "❌ Trượt"} · STĐ: ${aud.hit_std ? "✅ TRÚNG" : "❌ Trượt"} · 26 số đề: ${aud.hit_dan_26 ? "✅ TRÚNG" : "❌ Trượt"} · Tổng: ${aud.hit_tong ? "✅" : "❌"} · 3 Càng: ${aud.hit_3cang ? "✅" : "❌"}</div>
+      </div>
+    ` : `<div style="margin-top:8px;font-size:0.78rem;color:var(--muted)">Chưa có dàn chốt lưu trước đó cho ngày ${esc(upd.date)} để đối soát tự động (sẽ tự đối soát từ kỳ kế tiếp sau 19:00).</div>`;
+    $("daily-update-box").innerHTML = `
+      <div style="font-size:0.86rem">
+        <div>Giải ĐB: <strong class="mono" style="color:#f87171;font-size:1.05rem">${esc(upd.db)}</strong> · Đề <strong>${esc(upd.de)}</strong> · Càng <strong>${esc(upd.cang)}</strong> · Tổng <strong>${esc(upd.tong)}</strong> · Bộ <strong>${esc(upd.bo)}</strong></div>
+        <div style="margin-top:4px;color:var(--muted)">Giải Nhất: <span class="mono">${esc(upd.p1)}</span> · Nhiều nháy: <strong>${esc((upd.multi_hits || []).join(", ") || "Không")}</strong></div>
+        <div style="margin-top:4px;color:var(--muted)">Đầu câm: ${esc((upd.cam_dau || []).join(", ") || "Không")} · Đuôi câm: ${esc((upd.cam_duoi || []).join(", ") || "Không")}</div>
+        <div style="margin-top:4px;font-size:0.76rem;color:var(--muted)">Đồng bộ lúc ${esc(upd.generated_at)} · Kho ${Number(upd.total_draws || 0).toLocaleString("vi-VN")} kỳ</div>
+      </div>
+      ${audHtml}
+    `;
+  } else {
+    $("daily-update-box").innerHTML = `<div style="color:var(--muted);font-size:0.84rem">Chưa chạy bước <code>/updatenewxs</code> (19:00 UTC+7).</div>`;
+  }
+}
+
 renderAll();
+renderDailyPipeline();
 </script>
 </body>
 </html>

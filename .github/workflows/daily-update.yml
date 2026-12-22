@@ -1,23 +1,41 @@
-name: Daily XSMB Auto Update
+name: XSMB Daily 4-Slot Automation
 
 on:
   schedule:
-    # 18:45 UTC+7 (11:45 UTC) — ngay sau giờ quay thưởng XSMB (18:30)
-    - cron: '45 11 * * *'
-    # 19:15 UTC+7 (12:15 UTC) — chạy dự phòng nếu xoso.com.vn cập nhật chậm
-    - cron: '15 12 * * *'
+    # 07:00 UTC+7 (00:00 UTC) — /analysisnewxs (Phân tích thuần thống kê 6 trụ cột v2)
+    - cron: '0 0 * * *'
+    # 16:00 UTC+7 (09:00 UTC) — /analysisnewevent (Quét RSS thời sự hôm nay & lọc số)
+    - cron: '0 9 * * *'
+    # 16:45 UTC+7 (09:45 UTC) — /reportallxs (Chốt cuối cùng 8 hạng mục + 26 số đề)
+    - cron: '45 9 * * *'
+    # 19:00 UTC+7 (12:00 UTC) — /updatenewxs (Lấy KQ mới nhất, đối soát & rebuild web)
+    - cron: '0 12 * * *'
+    # 19:20 UTC+7 (12:20 UTC) — Dự phòng /updatenewxs nếu xoso.com.vn cập nhật chậm
+    - cron: '20 12 * * *'
   workflow_dispatch:
+    inputs:
+      step:
+        description: 'Chọn bước muốn chạy ngay'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - analysisnewxs
+          - analysisnewevent
+          - reportallxs
+          - updatenewxs
 
 permissions:
   contents: write
   pages: write
 
 concurrency:
-  group: xsmb-daily-update
+  group: xsmb-daily-automation
   cancel-in-progress: false
 
 jobs:
-  update-xsmb:
+  run-scheduled-step:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,34 +48,66 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Sync XSMB data and rebuild index.html
-        run: python3 scripts/auto_update_xsmb.py --no-excel
+      - name: Resolve scheduled step
+        id: resolve
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            STEP="${{ inputs.step }}"
+          else
+            case "${{ github.event.schedule }}" in
+              "0 0 * * *")   STEP="analysisnewxs" ;;
+              "0 9 * * *")   STEP="analysisnewevent" ;;
+              "45 9 * * *")  STEP="reportallxs" ;;
+              "0 12 * * *")  STEP="updatenewxs" ;;
+              "20 12 * * *") STEP="updatenewxs" ;;
+              *)             STEP="updatenewxs" ;;
+            esac
+          fi
+          echo "step=${STEP}" >> "$GITHUB_OUTPUT"
+          echo "[*] Scheduled step: ${STEP}"
 
-      - name: Commit and push if updated
+      - name: Run XSMB daily pipeline (${{ steps.resolve.outputs.step }})
+        run: python3 scripts/daily_pipeline.py --step "${{ steps.resolve.outputs.step }}"
+
+      - name: Publish Markdown report to Job Summary
+        run: |
+          STEP="${{ steps.resolve.outputs.step }}"
+          case "$STEP" in
+            analysisnewxs)    FILE="docs/daily/analysis_xs.md" ;;
+            analysisnewevent) FILE="docs/daily/analysis_event.md" ;;
+            reportallxs)      FILE="docs/daily/report_all.md" ;;
+            updatenewxs)      FILE="docs/daily/latest_update.md" ;;
+            all)              FILE="docs/daily/report_all.md" ;;
+          esac
+          if [ -f "$FILE" ]; then
+            cat "$FILE" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and push updated data, reports & dashboard
         id: commit
         run: |
-          # Khi chạy theo lịch (schedule), chỉ commit nếu có kỳ quay mới trong JSON cache
-          # Khi chạy tay (workflow_dispatch), commit nếu JSON cache hoặc index.html thay đổi
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          STEP="${{ steps.resolve.outputs.step }}"
+          # Với lịch dự phòng 19:20, bỏ qua nếu JSON kết quả không có kỳ mới
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "20 12 * * *" ]; then
             if git diff --quiet data/xsmb_2014_2026_cache.json; then
-              echo "Không có kỳ quay mới — bỏ qua commit."
+              echo "Kỳ quay đã được cập nhật lúc 19:00 — bỏ qua commit dự phòng."
               echo "pushed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-          else
-            if git diff --quiet data/xsmb_2014_2026_cache.json index.html; then
-              echo "Không có thay đổi — bỏ qua commit."
-              echo "pushed=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
+          fi
+
+          git add data/xsmb_2014_2026_cache.json data/daily_state.json docs/daily/ index.html
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi mới — bỏ qua commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           TODAY_VN=$(TZ="Asia/Ho_Chi_Minh" date +"%d/%m/%Y %H:%M")
-          git add data/xsmb_2014_2026_cache.json index.html
-          git commit -m "Auto update XSMB data & dashboard (${TODAY_VN} UTC+7)"
+          git commit -m "chore(auto): /${STEP} (${TODAY_VN} UTC+7)"
           git push origin main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
