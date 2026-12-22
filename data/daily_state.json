@@ -1,9 +1,9 @@
 {
   "steps": {
     "updatenewxs": {
-      "last_run": "22/12/2026 09:44 UTC+7",
-      "latest_date": "21/12/2026",
-      "latest_date_iso": "2026-12-21",
+      "last_run": "23/12/2026 01:35 UTC+7",
+      "latest_date": "22/12/2026",
+      "latest_date_iso": "2026-12-22",
       "status": "ok"
     },
     "analysisnewxs": {
@@ -526,30 +526,91 @@
       ]
     }
   },
-  "history_audits": {},
+  "history_audits": {
+    "2026-12-22": {
+      "date": "22/12/2026",
+      "date_iso": "2026-12-22",
+      "db": "47422",
+      "de": "22",
+      "cang": "4",
+      "tong": "4",
+      "btl_hits": [],
+      "btl_miss": [
+        "71",
+        "62"
+      ],
+      "stl_hits": [
+        "04-40 (04×1)"
+      ],
+      "stl_miss": [
+        "17-71",
+        "26-62",
+        "13-31"
+      ],
+      "hit_btd": false,
+      "hit_std": false,
+      "hit_tong": false,
+      "hit_dau": true,
+      "hit_duoi": true,
+      "hit_cang_digit": false,
+      "hit_3cang": false,
+      "hit_dan_26": false,
+      "hit_core_10": false
+    }
+  },
   "latest_update": {
-    "generated_at": "22/12/2026 09:44 UTC+7",
-    "date": "21/12/2026",
-    "date_iso": "2026-12-21",
-    "weekday": "Thứ Hai",
-    "station": "Hà Nội",
-    "db": "13735",
-    "de": "35",
-    "cang": "7",
-    "tong": "8",
-    "bo": "03",
-    "p1": "68232",
+    "generated_at": "23/12/2026 01:35 UTC+7",
+    "date": "22/12/2026",
+    "date_iso": "2026-12-22",
+    "weekday": "Thứ Ba",
+    "station": "Quảng Ninh",
+    "db": "47422",
+    "de": "22",
+    "cang": "4",
+    "tong": "4",
+    "bo": "22",
+    "p1": "24804",
     "code": "",
     "multi_hits": [
-      "11×2",
-      "24×2",
-      "54×2",
-      "60×2"
+      "14×2",
+      "38×2",
+      "46×2"
     ],
     "cam_dau": [],
-    "cam_duoi": [],
-    "total_draws": 4664,
-    "audit": null
+    "cam_duoi": [
+      "9"
+    ],
+    "total_draws": 4665,
+    "audit": {
+      "date": "22/12/2026",
+      "date_iso": "2026-12-22",
+      "db": "47422",
+      "de": "22",
+      "cang": "4",
+      "tong": "4",
+      "btl_hits": [],
+      "btl_miss": [
+        "71",
+        "62"
+      ],
+      "stl_hits": [
+        "04-40 (04×1)"
+      ],
+      "stl_miss": [
+        "17-71",
+        "26-62",
+        "13-31"
+      ],
+      "hit_btd": false,
+      "hit_std": false,
+      "hit_tong": false,
+      "hit_dau": true,
+      "hit_duoi": true,
+      "hit_cang_digit": false,
+      "hit_3cang": false,
+      "hit_dan_26": false,
+      "hit_core_10": false
+    }
   },
   "analysis_xs": {
     "generated_at": "22/12/2026 09:43 UTC+7",
