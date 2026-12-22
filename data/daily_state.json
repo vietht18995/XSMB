@@ -13,7 +13,7 @@
       "status": "ok"
     },
     "analysisnewevent": {
-      "last_run": "22/12/2026 09:43 UTC+7",
+      "last_run": "22/12/2026 23:32 UTC+7",
       "target_date": "22/12/2026",
       "target_date_iso": "2026-12-22",
       "status": "ok"
@@ -1064,7 +1064,7 @@
     }
   },
   "analysis_event": {
-    "generated_at": "22/12/2026 09:43 UTC+7",
+    "generated_at": "22/12/2026 23:32 UTC+7",
     "target_date": "22/12/2026",
     "target_date_iso": "2026-12-22",
     "target_weekday": "Thứ Ba",
@@ -1073,22 +1073,22 @@
       {
         "source": "VnExpress",
         "ok": true,
-        "count": 0
+        "count": 12
       },
       {
         "source": "VnExpress Thời sự",
         "ok": true,
-        "count": 5
+        "count": 12
       },
       {
         "source": "VnExpress Kinh doanh",
         "ok": true,
-        "count": 7
+        "count": 12
       },
       {
         "source": "VnExpress Thể thao",
         "ok": true,
-        "count": 6
+        "count": 12
       },
       {
         "source": "Tuổi Trẻ",
@@ -1098,7 +1098,7 @@
       {
         "source": "VietNamNet",
         "ok": true,
-        "count": 8
+        "count": 12
       },
       {
         "source": "Dân Trí",
@@ -1122,168 +1122,187 @@
       },
       {
         "source": "VietNamNet",
-        "time_vn": "09:36",
+        "time_vn": "23:03",
         "date_vn": "22/12/2026",
-        "title": "Transerco đưa 57 xe buýt điện vào hoạt động trên 6 tuyến ở Hà Nội",
-        "link": "https://vietnamnet.vn/transerco-dua-57-xe-buyt-dien-vao-hoat-dong-tren-6-tuyen-o-ha-noi-2587356.html",
+        "title": "Công an TPHCM tiếp nhận 26 công dân bị Mỹ trục xuất",
+        "link": "https://vietnamnet.vn/cong-an-tphcm-tiep-nhan-26-cong-dan-bi-my-truc-xuat-2587658.html",
         "numbers": [
-          "57",
-          "19",
+          "26"
+        ]
+      },
+      {
+        "source": "Dân Trí",
+        "time_vn": "22:44",
+        "date_vn": "22/12/2026",
+        "title": "Cuộc sống ở nơi lạnh nhất thế giới",
+        "link": "https://dantri.com.vn/the-gioi/cuoc-song-o-noi-lanh-nhat-the-gioi-20261222212513721.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "22:29",
+        "date_vn": "22/12/2026",
+        "title": "Phu nhân Ngô Phương Ly tham dự các hoạt động ngoại giao văn hóa tại Thái Lan",
+        "link": "https://tuoitre.vn/phu-nhan-ngo-phuong-ly-tham-du-cac-hoat-dong-ngoai-giao-van-hoa-tai-thai-lan-100261222210640362.htm",
+        "numbers": [
+          "22",
           "12",
-          "13",
-          "23",
-          "97",
-          "04",
-          "05",
-          "06"
+          "50"
         ]
       },
       {
-        "source": "VietNamNet",
-        "time_vn": "09:35",
+        "source": "Tuổi Trẻ",
+        "time_vn": "22:08",
         "date_vn": "22/12/2026",
-        "title": "Hà Nội: Mercedes mất lái tông vào cửa cuốn, tài xế và 2 phụ nữ bị thương",
-        "link": "https://vietnamnet.vn/ha-noi-mercedes-c300-mat-lai-lao-len-via-he-dam-goc-cay-3-nguoi-bi-thuong-2587322.html",
+        "title": "Cựu Thủ tướng Netanyahu từng muốn tấn công Iran ngay trước khi mất quyền",
+        "link": "https://tuoitre.vn/cuu-thu-tuong-netanyahu-tung-muon-tan-cong-iran-ngay-truoc-khi-mat-quyen-100261222215447058.htm",
         "numbers": []
       },
       {
         "source": "Dân Trí",
-        "time_vn": "09:25",
+        "time_vn": "22:07",
         "date_vn": "22/12/2026",
-        "title": "Công an Hải Phòng tìm bị hại vụ lừa đảo góp tiền đáo hạn thẻ tín dụng",
-        "link": "https://dantri.com.vn/phap-luat/cong-an-hai-phong-tim-bi-hai-vu-lua-dao-gop-tien-dao-han-the-tin-dung-20261222090040693.htm",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "09:23",
-        "date_vn": "22/12/2026",
-        "title": "Ngân hàng giảm 2% lãi vay cho công ty làm bền vững, liệu có đến tay SME?",
-        "link": "https://dantri.com.vn/kinh-doanh/ngan-hang-giam-2-lai-vay-cho-cong-ty-lam-ben-vung-lieu-co-den-tay-sme-20261216100014414.htm",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "09:23",
-        "date_vn": "22/12/2026",
-        "title": "Công ty quản lý và phát triển nhà Hà Nội để nợ khó đòi gần 88 tỷ đồng",
-        "link": "https://dantri.com.vn/thoi-su/cong-ty-quan-ly-va-phat-trien-nha-ha-noi-de-no-kho-doi-gan-88-ty-dong-20261222085532572.htm",
+        "title": "Bộ trưởng Ukraine sắp từ chức, thông báo sẽ gia nhập quân đội",
+        "link": "https://dantri.com.vn/the-gioi/bo-truong-ukraine-sap-tu-chuc-thong-bao-se-gia-nhap-quan-doi-20261222215713194.htm",
         "numbers": [
-          "88",
-          "61",
-          "73"
-        ]
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "09:18",
-        "date_vn": "22/12/2026",
-        "title": "Từ Hà Nội đến Cà Mau bằng máy bay chỉ hơn 2 giờ",
-        "link": "https://dantri.com.vn/thoi-su/tu-ha-noi-den-ca-mau-bang-may-bay-chi-hon-2-gio-20261221182904794.htm",
-        "numbers": [
+          "22",
           "12"
         ]
       },
       {
-        "source": "Dân Trí",
-        "time_vn": "09:17",
+        "source": "Tuổi Trẻ",
+        "time_vn": "22:05",
         "date_vn": "22/12/2026",
-        "title": "Streamer bắt dàn tác nhân AI làm việc đến mức muốn bỏ trốn",
-        "link": "https://dantri.com.vn/kinh-doanh/streamer-bat-dan-tac-nhan-ai-lam-viec-den-muc-muon-bo-tron-20261222085407330.htm",
+        "title": "Tổng thống Zelensky cải tổ ngoại giao quy mô lớn, chọn đại sứ mới tại Mỹ",
+        "link": "https://tuoitre.vn/tong-thong-zelensky-cai-to-ngoai-giao-quy-mo-lon-chon-dai-su-moi-tai-my-100261222195542508.htm",
+        "numbers": []
+      },
+      {
+        "source": "Dân Trí",
+        "time_vn": "22:02",
+        "date_vn": "22/12/2026",
+        "title": "3 đối tượng phá két sắt trộm tiền công đức ở Phú Thọ",
+        "link": "https://dantri.com.vn/phap-luat/3-doi-tuong-pha-ket-sat-trom-tien-cong-duc-o-phu-tho-20261222215721528.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "21:53",
+        "date_vn": "22/12/2026",
+        "title": "Để du lịch Việt Nam tăng tốc, doanh nghiệp phải xanh hơn, số hóa sâu hơn",
+        "link": "https://tuoitre.vn/de-du-lich-viet-nam-tang-toc-doanh-nghiep-phai-xanh-hon-so-hoa-sau-hon-100261222212643087.htm",
         "numbers": [
-          "53"
+          "45",
+          "50"
         ]
       },
       {
         "source": "Dân Trí",
-        "time_vn": "09:15",
+        "time_vn": "21:52",
         "date_vn": "22/12/2026",
-        "title": "Lừa cho thuê nhà trên mạng xã hội để chiếm đoạt tiền đặt cọc",
-        "link": "https://dantri.com.vn/phap-luat/lua-cho-thue-nha-tren-mang-xa-hoi-de-chiem-doat-tien-dat-coc-20261222085504507.htm",
+        "title": "Thông điệp xúc động của thẩm phán Mỹ với người ngồi tù oan 20 năm",
+        "link": "https://dantri.com.vn/the-gioi/thong-diep-xuc-dong-cua-tham-phan-my-voi-nguoi-ngoi-tu-oan-20-nam-20261222214611003.htm",
         "numbers": [
-          "23",
-          "85"
+          "20"
         ]
       },
       {
-        "source": "Dân Trí",
-        "time_vn": "09:10",
+        "source": "Tuổi Trẻ",
+        "time_vn": "21:49",
         "date_vn": "22/12/2026",
-        "title": "Từ \"Người phán xử\", Giám đốc VFC nói về nguyên tắc làm phim giang hồ",
-        "link": "https://dantri.com.vn/giai-tri/tu-nguoi-phan-xu-giam-doc-vfc-noi-ve-nguyen-tac-lam-phim-giang-ho-20261222004647224.htm",
+        "title": "'Hoàng tử ballad' Shayne Ward ăn nem, đeo túi bún đậu mắm tôm sau Sao nhập ngũ concert day 3",
+        "link": "https://tuoitre.vn/hoang-tu-ballad-shayne-ward-an-nem-deo-tui-bun-dau-mam-tom-sau-sao-nhap-ngu-concert-day-3-10026122221342289.htm",
         "numbers": []
       },
       {
-        "source": "VietNamNet",
-        "time_vn": "09:09",
+        "source": "Tuổi Trẻ",
+        "time_vn": "21:46",
         "date_vn": "22/12/2026",
-        "title": "Thực nghiệm điều tra vụ người phụ nữ bị sát hại, hiếp dâm",
-        "link": "https://vietnamnet.vn/thuc-nghiem-dieu-tra-vu-nguoi-phu-nu-bi-sat-hai-hiep-dam-o-an-giang-2587336.html",
-        "numbers": []
-      },
-      {
-        "source": "VnExpress Thời sự",
-        "time_vn": "09:08",
-        "date_vn": "22/12/2026",
-        "title": "Người nhà bệnh nhân ngủ ngoài trời trong đêm rét buốt",
-        "link": "https://vnexpress.net/nguoi-nha-benh-nhan-ngu-ngoai-troi-trong-dem-ret-buot-5158673.html",
+        "title": "TP.HCM sẵn sàng tăng 2-3 lần lượng hàng phục vụ Tết, siết chất lượng hàng siêu thị, chợ...",
+        "link": "https://tuoitre.vn/tphcm-san-sang-tang-2-3-lan-luong-hang-phuc-vu-tet-siet-chat-luong-hang-sieu-thi-cho-10026122221111505.htm",
         "numbers": [
-          "11"
+          "30",
+          "10"
         ]
       }
     ],
     "hop_cau": [
       {
-        "num": "14",
+        "num": "91",
         "sources": [
-          "[Dân Trí 09:08] Bé gái 14 tháng tuổi người Nga nuốt nhầm viên pin khi ăn bánh mì"
+          "[VnExpress Thể thao 18:25] Cuộc đua 91 m kéo dài hơn 160 năm ở Anh"
         ],
         "lo_score": 2.0,
         "lo_gan": 1,
         "lo_tags": [
-          "Thứ Ba tốt (28.6%)",
+          "Thứ Ba tốt (34.7%)",
           "gan 1d"
         ],
-        "de_score": 12.5,
-        "de_gan": 44,
-        "de_tong": "5",
+        "de_score": 13.0,
+        "de_gan": 23,
+        "de_tong": "0",
         "de_tags": [
-          "Chạm 4 (cầu 5d)",
-          "1-pos Chạm 4",
           "Chạm 1 (cầu 5d)",
           "1-pos Chạm 1",
-          "Đuôi 4 gan 19d",
-          "Tổng 5 Thứ Ba (6)",
+          "Chạm 9 (cầu 5d)",
+          "Đuôi 1 Thứ Ba (8)",
+          "Tổng 0 (3 cầu 3d)",
+          "Tổng 0 Thứ Ba (8)",
           "Bộ 14 Thứ Ba (6)"
         ],
         "verdict": "Hợp cầu Đề"
       },
       {
-        "num": "62",
+        "num": "19",
         "sources": [
-          "[Dân Trí 09:05] Bà nội trợ lấy bằng bác sĩ ở tuổi 62, hành nghề tới năm 86 tuổi"
+          "[VnExpress 17:16] Bà chủ TH True Milk và người nhà nắm gần 19% vốn Ngân hàng Bắc Á"
         ],
-        "lo_score": 7.5,
-        "lo_gan": 1,
+        "lo_score": 4.0,
+        "lo_gan": 3,
         "lo_tags": [
-          "Vua Thứ Ba 18/49 (36.7%)",
-          "STL cầu 9d",
-          "Sau 35 13y (35.7%)",
-          "gan 1d"
+          "Thứ Ba tốt (28.6%)",
+          "Nhịp chín (3d)",
+          "Nóng 30d (14x)"
         ],
-        "de_score": 8.5,
-        "de_gan": 327,
+        "de_score": 13.0,
+        "de_gan": 159,
+        "de_tong": "0",
+        "de_tags": [
+          "Chạm 1 (cầu 5d)",
+          "1-pos Chạm 1",
+          "Chạm 9 (cầu 5d)",
+          "Đuôi 9 Thứ Ba (7)",
+          "Tổng 0 (3 cầu 3d)",
+          "Tổng 0 Thứ Ba (8)",
+          "Bộ 14 Thứ Ba (6)"
+        ],
+        "verdict": "Hợp cầu Đề"
+      },
+      {
+        "num": "17",
+        "sources": [
+          "[VnExpress 17:14] Điểm tin 17h: Hà Nội cấm xe ôm công nghệ chạy xăng vào vùng phát thải thấp | TP HCM dự kiến không bắt buộc đổi xe xăng đạt chuẩn"
+        ],
+        "lo_score": 3.5,
+        "lo_gan": 3,
+        "lo_tags": [
+          "STL cầu 8d",
+          "Nhịp chín (3d)"
+        ],
+        "de_score": 12.5,
+        "de_gan": 50,
         "de_tong": "8",
         "de_tags": [
-          "Chạm 2 (cầu 5d)",
-          "Đầu 6 gan 18d",
-          "Đuôi 2 gan 22d",
+          "Chạm 7 (2 cầu 4d)",
+          "1-pos Chạm 7",
+          "Chạm 1 (cầu 5d)",
+          "1-pos Chạm 1",
+          "Đuôi 7 Thứ Ba (6)",
           "Tổng 8 (1 cầu 3d)",
           "Tổng 8 sau 35",
-          "Bộ 12 sau 35",
-          "Bẫy Đại Gan (327d)"
+          "Bộ 12 sau 35"
         ],
-        "verdict": "Hợp cầu Lô (CẤM Đề đại gan)"
+        "verdict": "Hợp cầu Đề"
       },
       {
         "num": "82",
@@ -1311,8 +1330,7 @@
       {
         "num": "44",
         "sources": [
-          "Năm 1944 — Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944)",
-          "[Tuổi Trẻ 08:10] Sinh viên Trường đại học Luật TP.HCM nghỉ Tết Nguyên đán 2027 kỷ lục 44 ngày"
+          "Năm 1944 — Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944)"
         ],
         "lo_score": 1.5,
         "lo_gan": 8,
@@ -1333,10 +1351,33 @@
         "verdict": "Hợp cầu Đề"
       },
       {
+        "num": "26",
+        "sources": [
+          "[VietNamNet 23:03] Công an TPHCM tiếp nhận 26 công dân bị Mỹ trục xuất"
+        ],
+        "lo_score": 2.0,
+        "lo_gan": 9,
+        "lo_tags": [
+          "STL cầu 9d"
+        ],
+        "de_score": 10.0,
+        "de_gan": 43,
+        "de_tong": "8",
+        "de_tags": [
+          "Chạm 2 (cầu 5d)",
+          "Đuôi 6 gan 16d",
+          "Đầu 2 Thứ Ba (7)",
+          "Tổng 8 (1 cầu 3d)",
+          "Tổng 8 sau 35",
+          "Bộ 12 sau 35"
+        ],
+        "verdict": "Hợp cầu Đề"
+      },
+      {
         "num": "12",
         "sources": [
           "Tháng 12",
-          "[VietNamNet 08:37] Dự báo thời tiết 22/12/2026: Không khí lạnh suy yếu, miền Bắc vẫn rét"
+          "[Dân Trí 21:30] Tối 22/12, giá vàng lại rơi khỏi mốc 3.600 USD/ounce sau nửa tháng"
         ],
         "lo_score": -2.0,
         "lo_gan": 16,
@@ -1347,13 +1388,37 @@
         "de_gan": 22,
         "de_tong": "3",
         "de_tags": [
-          "Chạm 2 (cầu 5d)",
           "Chạm 1 (cầu 5d)",
           "1-pos Chạm 1",
+          "Chạm 2 (cầu 5d)",
           "Đuôi 2 gan 22d",
           "Bộ 12 sau 35"
         ],
         "verdict": "Hợp cầu Đề (CẤM Lô gan)"
+      },
+      {
+        "num": "31",
+        "sources": [
+          "[VnExpress Kinh doanh 13:23] Vinatex lãi cao nhất trong 31 năm"
+        ],
+        "lo_score": 6.0,
+        "lo_gan": 6,
+        "lo_tags": [
+          "Thứ Ba tốt (28.6%)",
+          "STL cầu 7d",
+          "Nhịp chín (6d)",
+          "Nóng 30d (10x)"
+        ],
+        "de_score": 3.5,
+        "de_gan": 463,
+        "de_tong": "4",
+        "de_tags": [
+          "Chạm 1 (cầu 5d)",
+          "1-pos Chạm 1",
+          "Đuôi 1 Thứ Ba (8)",
+          "Bẫy Đại Gan (463d)"
+        ],
+        "verdict": "Hợp cầu Lô (CẤM Đề đại gan)"
       },
       {
         "num": "40",
@@ -1383,32 +1448,53 @@
     ],
     "tham_khao": [
       {
-        "num": "10",
+        "num": "15",
         "sources": [
-          "[Dân Trí 09:06] Chợ đầu mối ở TPHCM có thể được hỗ trợ 10 tỷ đồng nâng cấp khu sơ chế",
-          "[VnExpress Kinh doanh 02:54] Chợ đầu mối TP HCM có thể được hỗ trợ đến 10 tỷ đồng kiểm soát thực phẩm"
+          "[VnExpress Thể thao 11:44] Man City có thể biết số phận vụ 115 cáo buộc vào ngày 20/1"
         ],
-        "lo_score": 3.0,
-        "lo_gan": 3,
+        "lo_score": 2.5,
+        "lo_gan": 1,
         "lo_tags": [
-          "Thứ Ba tốt (32.7%)",
-          "Nhịp chín (3d)"
+          "STL cầu 7d",
+          "gan 1d"
         ],
-        "de_score": 7.5,
-        "de_gan": 143,
-        "de_tong": "1",
+        "de_score": 8.5,
+        "de_gan": 33,
+        "de_tong": "6",
         "de_tags": [
+          "1-pos Chạm 5",
           "Chạm 1 (cầu 5d)",
           "1-pos Chạm 1",
-          "Đuôi 0 gan 17d",
-          "Tổng 1 Thứ Ba (7)"
+          "Tổng 6 (1 cầu 3d)",
+          "Tổng 6 sau 35"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "23",
+        "sources": [
+          "[VietNamNet 20:25] Xác minh ngôi mộ tập thể nghi chôn cất 23 liệt sĩ"
+        ],
+        "lo_score": 1.0,
+        "lo_gan": 0,
+        "lo_tags": [
+          "Nóng 30d (11x)"
+        ],
+        "de_score": 7.5,
+        "de_gan": 14,
+        "de_tong": "5",
+        "de_tags": [
+          "Chạm 2 (cầu 5d)",
+          "Đầu 2 Thứ Ba (7)",
+          "Tổng 5 Thứ Ba (6)",
+          "Bộ 23 Thứ Ba (7)"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
       {
         "num": "60",
         "sources": [
-          "[Dân Trí 09:03] Thành phố lạnh nhất thế giới cảnh báo nhiệt độ xuống -60°C"
+          "[VnExpress Thể thao 18:25] Cuộc đua 91 m kéo dài hơn 160 năm ở Anh"
         ],
         "lo_score": 2.5,
         "lo_gan": 0,
@@ -1430,7 +1516,7 @@
         "num": "22",
         "sources": [
           "Ngày 22/12/2026",
-          "[VietNamNet 08:37] Dự báo thời tiết 22/12/2026: Không khí lạnh suy yếu, miền Bắc vẫn rét"
+          "[Dân Trí 21:30] Tối 22/12, giá vàng lại rơi khỏi mốc 3.600 USD/ounce sau nửa tháng"
         ],
         "lo_score": 0.0,
         "lo_gan": 0,
@@ -1446,31 +1532,10 @@
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
       {
-        "num": "57",
-        "sources": [
-          "[VietNamNet 09:36] Transerco đưa 57 xe buýt điện vào hoạt động trên 6 tuyến ở Hà Nội"
-        ],
-        "lo_score": 3.5,
-        "lo_gan": 6,
-        "lo_tags": [
-          "Sau 35 23+ (41.2%)",
-          "Nhịp chín (6d)"
-        ],
-        "de_score": 6.0,
-        "de_gan": 51,
-        "de_tong": "2",
-        "de_tags": [
-          "1-pos Chạm 5",
-          "Chạm 7 (2 cầu 4d)",
-          "1-pos Chạm 7",
-          "Đuôi 7 Thứ Ba (6)"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
         "num": "20",
         "sources": [
-          "[VnExpress Thể thao 00:00] 'Man Utd đứng trước hai trận quan trọng nhất trong 20 năm'"
+          "[Dân Trí 21:52] Thông điệp xúc động của thẩm phán Mỹ với người ngồi tù oan 20 năm",
+          "[VnExpress Thể thao 11:44] Man City có thể biết số phận vụ 115 cáo buộc vào ngày 20/1"
         ],
         "lo_score": 1.5,
         "lo_gan": 6,
@@ -1488,43 +1553,60 @@
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
       {
-        "num": "88",
+        "num": "77",
         "sources": [
-          "[Dân Trí 09:23] Công ty quản lý và phát triển nhà Hà Nội để nợ khó đòi gần 88 tỷ đồng"
+          "[Tuổi Trẻ 21:27] Đối thủ chính trị lớn nhất của Tổng thống Thổ Nhĩ Kỳ đối mặt án tù đến... 377 năm"
         ],
-        "lo_score": 2.5,
-        "lo_gan": 1,
+        "lo_score": 1.5,
+        "lo_gan": 0,
         "lo_tags": [
-          "Sau 35 23+ (41.2%)",
-          "gan 1d"
+          "Thứ Ba tốt (30.6%)"
         ],
         "de_score": 5.0,
-        "de_gan": 75,
-        "de_tong": "6",
+        "de_gan": 12,
+        "de_tong": "4",
         "de_tags": [
-          "Đầu 8 Thứ Ba (9)",
-          "Tổng 6 (1 cầu 3d)",
-          "Tổng 6 sau 35"
+          "Chạm 7 (2 cầu 4d)",
+          "1-pos Chạm 7",
+          "Đuôi 7 Thứ Ba (6)"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
       {
-        "num": "86",
+        "num": "02",
         "sources": [
-          "[Dân Trí 09:05] Bà nội trợ lấy bằng bác sĩ ở tuổi 62, hành nghề tới năm 86 tuổi"
+          "[Dân Trí 21:08] Lãnh đạo Lâm Đồng yêu cầu tập trung thi công 2 cao tốc trọng điểm"
         ],
-        "lo_score": 3.0,
-        "lo_gan": 2,
+        "lo_score": 0.5,
+        "lo_gan": 1,
         "lo_tags": [
-          "Thứ Ba tốt (30.6%)",
-          "Nhịp chín (2d)"
+          "gan 1d"
         ],
-        "de_score": 3.5,
-        "de_gan": 29,
+        "de_score": 5.0,
+        "de_gan": 26,
+        "de_tong": "2",
+        "de_tags": [
+          "Chạm 2 (cầu 5d)",
+          "Đuôi 2 gan 22d"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "13",
+        "sources": [
+          "[Tuổi Trẻ 21:14] Bảng xếp hạng V-League sau vòng 13: Nam Định xây chắc ngôi đầu"
+        ],
+        "lo_score": 2.0,
+        "lo_gan": 9,
+        "lo_tags": [
+          "STL cầu 7d"
+        ],
+        "de_score": 4.5,
+        "de_gan": 121,
         "de_tong": "4",
         "de_tags": [
-          "Đuôi 6 gan 16d",
-          "Đầu 8 Thứ Ba (9)"
+          "Chạm 1 (cầu 5d)",
+          "1-pos Chạm 1"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       }
