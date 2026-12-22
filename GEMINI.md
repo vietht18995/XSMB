@@ -3,8 +3,12 @@
 Tài liệu này tự động kích hoạt trên mọi phiên hội thoại trong dự án. Tuân thủ nghiêm ngặt toàn bộ quy tắc dữ liệu, phương pháp luận v2 và kỷ luật đối soát bên dưới.
 
 ## Lệnh Nhanh Trong Chat
-- **`/updatexs`** (hoặc *"cập nhật xs"*, *"cập nhật kết quả"*): Chạy ngay `python scripts/auto_update_xsmb.py --no-excel` (tự động đồng bộ JSON từ `xoso.com.vn` chuẩn giờ `UTC+7` + tự dựng lại `index.html`), sau đó đọc `.agents/skills/updatexs/SKILL.md` để tóm tắt kỳ mới và cập nhật 2 ma trận trong `docs/`.
-- **`/xsmb-analyze`** (hoặc *"phân tích hôm nay"*, *"chốt số"*): Đọc `.agents/skills/xsmb-analyze/SKILL.md` và chạy `python scripts/xsmb_engine.py` để phân tích đủ 6 trụ cột v2.
+- **`/updatenewxs`**: Chỉ lấy & đồng bộ dữ liệu XSMB mới nhất (`auto_update_xsmb.py --no-excel` + cập nhật 2 ma trận `docs/` + push GitHub + tóm tắt kỳ mới) — xem `.agents/skills/updatenewxs/SKILL.md`.
+- **`/analysisnewxs`**: Phân tích dữ liệu XSMB thuần thống kê 6 trụ cột v2 (`xsmb_engine.py --top-de 35`) và đưa ra ứng viên số — xem `.agents/skills/analysisnewxs/SKILL.md`.
+- **`/analysisnewevent`**: Quét dòng sự kiện thời sự đúng ngày hiện tại (`UTC+7`), trích xuất và kiểm định chéo số sự kiện qua `xsmb_engine.py --events` — xem `.agents/skills/analysisnewevent/SKILL.md`.
+- **`/reportallxs`**: Tổng kết lựa chọn cuối cùng đầy đủ 8 hạng mục (`BTL`, `STL`, `BTĐ`, `STĐ`, `Tổng đề`, `Đầu đít`, `3 càng`, `26 số đề`) — xem `.agents/skills/reportallxs/SKILL.md`.
+- **`/updatexs`** (gộp nhanh): Đồng bộ kết quả + cập nhật 2 ma trận + chạy phân tích v2 — xem `.agents/skills/updatexs/SKILL.md`.
+- **`/xsmb-analyze`**: Phân tích toàn diện 6 trụ cột v2 + chốt số — xem `.agents/skills/xsmb-analyze/SKILL.md`.
 
 ---
 

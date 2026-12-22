@@ -218,7 +218,7 @@ def scan_107_bridges(draws, start_yr):
     return stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, c1pos
 
 
-def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, section="all"):
+def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, section="all", top_de=16):
     draws = load_draws(cache_path)
     n = len(draws)
     last = draws[-1]
@@ -584,8 +584,8 @@ def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, s
             de_scores.append((sc, s, t, bo, gan, cyr, cwd, tags))
         de_scores.sort(key=lambda r: (-r[0], r[4]))
 
-        print(f"\n=== CHẤM ĐIỂM TOP 16 ĐỀ ({target_date.strftime('%d/%m/%Y')} — {wd_name}) ===")
-        for r in de_scores[:16]:
+        print(f"\n=== CHẤM ĐIỂM TOP {top_de} ĐỀ ({target_date.strftime('%d/%m/%Y')} — {wd_name}) ===")
+        for r in de_scores[:top_de]:
             print(f"  Đề {r[1]} (T{r[2]}, Bộ {r[3]}, gan {r[4]:3d}d, {cur_year}={r[5]}x, {wd_name}={r[6]}x): {r[0]:4.1f} | {r[7]}")
 
         if events_str:
@@ -617,6 +617,7 @@ def main():
     parser.add_argument("--target", default=None, help="Ngày phân tích mục tiêu (YYYY-MM-DD)")
     parser.add_argument("--events", default=None, help="Danh sách số sự kiện cần đối chiếu (vd: 42,75,87)")
     parser.add_argument("--audit-picks", default=None, help="Danh sách số đã chốt kỳ trước để đối soát (vd: 29,45,54)")
+    parser.add_argument("--top-de", type=int, default=16, help="Số lượng ứng viên Đề cần in (mặc định: 16; dùng 35 khi lọc dàn 26 số)")
     parser.add_argument(
         "--section",
         default="all",
@@ -624,7 +625,7 @@ def main():
         help="Chọn nhóm phân tích cần xuất",
     )
     args = parser.parse_args()
-    run_analysis(args.data, args.target, args.events, args.audit_picks, args.section)
+    run_analysis(args.data, args.target, args.events, args.audit_picks, args.section, args.top_de)
 
 
 if __name__ == "__main__":
