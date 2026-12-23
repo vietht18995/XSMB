@@ -19,7 +19,7 @@
       "status": "ok"
     },
     "reportallxs": {
-      "last_run": "23/12/2026 17:31 UTC+7",
+      "last_run": "23/12/2026 23:53 UTC+7",
       "target_date": "23/12/2026",
       "target_date_iso": "2026-12-23",
       "status": "ok"
@@ -526,7 +526,7 @@
       ]
     },
     "2026-12-23": {
-      "generated_at": "23/12/2026 17:31 UTC+7",
+      "generated_at": "23/12/2026 23:53 UTC+7",
       "target_date": "23/12/2026",
       "target_date_iso": "2026-12-23",
       "target_weekday": "Thứ Tư",
@@ -535,12 +535,15 @@
       "baseline_stl": 41.9,
       "used_events": true,
       "event_tiebreakers": {
-        "lo": [],
+        "lo": [
+          "09",
+          "41"
+        ],
         "de": [
           "12",
           "13",
-          "17",
-          "18"
+          "18",
+          "41"
         ]
       },
       "btl": [
@@ -585,6 +588,11 @@
           "pair": "89-98",
           "reason": "Cầu 9d (40.5% năm 2026, 15/30d)",
           "is_event": false
+        },
+        {
+          "pair": "09-90",
+          "reason": "Lót sự kiện hợp cầu (09: 5.0đ)",
+          "is_event": true
         }
       ],
       "btd": {
@@ -594,9 +602,9 @@
         "tong": "9",
         "bo": "13",
         "tags": [
+          "1-pos Chạm 8",
           "Chạm 1 (cầu 6d)",
           "1-pos Chạm 1",
-          "1-pos Chạm 8",
           "Đầu 1 Thứ Tư (7)",
           "Đuôi 8 Thứ Tư (7)",
           "Tổng 9 (1 cầu 3d)",
@@ -741,11 +749,11 @@
         "16",
         "54",
         "63",
-        "12",
-        "17",
         "41",
+        "12",
         "69",
         "91",
+        "17",
         "66",
         "13",
         "68",
@@ -771,11 +779,11 @@
         "63"
       ],
       "lot_16_de": [
-        "12",
-        "17",
         "41",
+        "12",
         "69",
         "91",
+        "17",
         "66",
         "13",
         "68",
@@ -870,28 +878,20 @@
           "is_event": false
         },
         {
+          "num": "41",
+          "score": 10.0,
+          "gan": 7,
+          "tong": "5",
+          "bo": "14",
+          "is_event": true
+        },
+        {
           "num": "12",
           "score": 10.0,
           "gan": 23,
           "tong": "3",
           "bo": "12",
           "is_event": true
-        },
-        {
-          "num": "17",
-          "score": 10.0,
-          "gan": 51,
-          "tong": "8",
-          "bo": "12",
-          "is_event": true
-        },
-        {
-          "num": "41",
-          "score": 10.0,
-          "gan": 7,
-          "tong": "5",
-          "bo": "14",
-          "is_event": false
         },
         {
           "num": "69",
@@ -907,6 +907,14 @@
           "gan": 24,
           "tong": "0",
           "bo": "14",
+          "is_event": false
+        },
+        {
+          "num": "17",
+          "score": 10.0,
+          "gan": 51,
+          "tong": "8",
+          "bo": "12",
           "is_event": false
         },
         {
@@ -2172,7 +2180,7 @@
     ]
   },
   "report_all": {
-    "generated_at": "23/12/2026 17:31 UTC+7",
+    "generated_at": "23/12/2026 23:53 UTC+7",
     "target_date": "23/12/2026",
     "target_date_iso": "2026-12-23",
     "target_weekday": "Thứ Tư",
@@ -2181,12 +2189,15 @@
     "baseline_stl": 41.9,
     "used_events": true,
     "event_tiebreakers": {
-      "lo": [],
+      "lo": [
+        "09",
+        "41"
+      ],
       "de": [
         "12",
         "13",
-        "17",
-        "18"
+        "18",
+        "41"
       ]
     },
     "btl": [
@@ -2231,6 +2242,11 @@
         "pair": "89-98",
         "reason": "Cầu 9d (40.5% năm 2026, 15/30d)",
         "is_event": false
+      },
+      {
+        "pair": "09-90",
+        "reason": "Lót sự kiện hợp cầu (09: 5.0đ)",
+        "is_event": true
       }
     ],
     "btd": {
@@ -2240,9 +2256,9 @@
       "tong": "9",
       "bo": "13",
       "tags": [
+        "1-pos Chạm 8",
         "Chạm 1 (cầu 6d)",
         "1-pos Chạm 1",
-        "1-pos Chạm 8",
         "Đầu 1 Thứ Tư (7)",
         "Đuôi 8 Thứ Tư (7)",
         "Tổng 9 (1 cầu 3d)",
@@ -2387,11 +2403,11 @@
       "16",
       "54",
       "63",
-      "12",
-      "17",
       "41",
+      "12",
       "69",
       "91",
+      "17",
       "66",
       "13",
       "68",
@@ -2417,11 +2433,11 @@
       "63"
     ],
     "lot_16_de": [
-      "12",
-      "17",
       "41",
+      "12",
       "69",
       "91",
+      "17",
       "66",
       "13",
       "68",
@@ -2516,28 +2532,20 @@
         "is_event": false
       },
       {
+        "num": "41",
+        "score": 10.0,
+        "gan": 7,
+        "tong": "5",
+        "bo": "14",
+        "is_event": true
+      },
+      {
         "num": "12",
         "score": 10.0,
         "gan": 23,
         "tong": "3",
         "bo": "12",
         "is_event": true
-      },
-      {
-        "num": "17",
-        "score": 10.0,
-        "gan": 51,
-        "tong": "8",
-        "bo": "12",
-        "is_event": true
-      },
-      {
-        "num": "41",
-        "score": 10.0,
-        "gan": 7,
-        "tong": "5",
-        "bo": "14",
-        "is_event": false
       },
       {
         "num": "69",
@@ -2553,6 +2561,14 @@
         "gan": 24,
         "tong": "0",
         "bo": "14",
+        "is_event": false
+      },
+      {
+        "num": "17",
+        "score": 10.0,
+        "gan": 51,
+        "tong": "8",
+        "bo": "12",
         "is_event": false
       },
       {
