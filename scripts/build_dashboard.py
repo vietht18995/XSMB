@@ -600,7 +600,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b1120" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="XSMB v2" />
 <title>XSMB Analytics Dashboard v2 — Phân Tích & Đánh Giá Mỗi Ngày</title>
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23172033'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%234ade80'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3CradialGradient id='ball' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='55%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.38' stroke-width='2'/%3E%3Cpath d='M14 31 L26 22 L37 24 L47 18.5' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='11' y='38' width='8.5' height='14' rx='2.5' fill='url(%23b1)'/%3E%3Crect x='22.5' y='29' width='8.5' height='23' rx='2.5' fill='url(%23b2)'/%3E%3Crect x='34' y='22' width='8.5' height='30' rx='2.5' fill='url(%23b3)'/%3E%3Crect x='45.5' y='33' width='7.5' height='19' rx='2.5' fill='%23f59e0b' fill-opacity='0.88'/%3E%3Crect x='11' y='54.5' width='42' height='2' rx='1' fill='%2338bdf8' fill-opacity='0.3'/%3E%3Ccircle cx='47' cy='18.5' r='9.5' fill='url(%23ball)' stroke='%230b1120' stroke-width='2'/%3E%3Ccircle cx='43.8' cy='15.3' r='2.4' fill='%23ffffff' fill-opacity='0.72'/%3E%3C/svg%3E" />
 <link rel="alternate icon" type="image/x-icon" href="favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -974,7 +979,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </h1>
       <div class="sub" id="hdr-sub"></div>
     </div>
-    <div class="pills" id="hdr-pills"></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="pills" id="hdr-pills"></div>
+      <button id="btn-install-pwa" style="display:none;background:linear-gradient(135deg,#0284c7,#16a34a);color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:0.8rem;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(56,189,248,0.25)">📲 Cài App</button>
+    </div>
   </div>
   <nav class="tabs">
     <button class="tab-btn active" data-tab="overview">🎯 Tổng Quan & Chấm Điểm</button>
@@ -1967,6 +1975,33 @@ function renderDailyPipeline() {
 
 renderAll();
 renderDailyPipeline();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  });
+}
+
+let deferredInstallPrompt = null;
+const installBtn = $("btn-install-pwa");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (installBtn) installBtn.style.display = "inline-flex";
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch (_) {}
+    deferredInstallPrompt = null;
+    installBtn.style.display = "none";
+  });
+}
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installBtn) installBtn.style.display = "none";
+});
 </script>
 </body>
 </html>
