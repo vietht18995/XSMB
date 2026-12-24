@@ -13,9 +13,9 @@
       "status": "ok"
     },
     "analysisnewevent": {
-      "last_run": "23/12/2026 23:22 UTC+7",
-      "target_date": "23/12/2026",
-      "target_date_iso": "2026-12-23",
+      "last_run": "24/12/2026 23:12 UTC+7",
+      "target_date": "24/12/2026",
+      "target_date_iso": "2026-12-24",
       "status": "ok"
     },
     "reportallxs": {
@@ -1634,11 +1634,11 @@
     }
   },
   "analysis_event": {
-    "generated_at": "23/12/2026 23:22 UTC+7",
-    "target_date": "23/12/2026",
-    "target_date_iso": "2026-12-23",
-    "target_weekday": "Thứ Tư",
-    "target_station": "Bắc Ninh",
+    "generated_at": "24/12/2026 23:12 UTC+7",
+    "target_date": "24/12/2026",
+    "target_date_iso": "2026-12-24",
+    "target_weekday": "Thứ Năm",
+    "target_station": "Hà Nội",
     "feed_status": [
       {
         "source": "VnExpress",
@@ -1678,511 +1678,503 @@
     ],
     "articles": [
       {
-        "source": "VietNamNet",
-        "time_vn": "22:34",
-        "date_vn": "23/12/2026",
-        "title": "Làm giả sổ đỏ, lừa đảo hơn 13 tỷ đồng ở Hà Nội",
-        "link": "https://vietnamnet.vn/lam-gia-so-do-lua-dao-hon-13-ty-dong-o-ha-noi-2587995.html",
+        "source": "Dân Trí",
+        "time_vn": "22:59",
+        "date_vn": "24/12/2026",
+        "title": "Đánh bom liều chết rung chuyển đám tang ở Pakistan, 27 người thiệt mạng",
+        "link": "https://dantri.com.vn/the-gioi/danh-bom-lieu-chet-rung-chuyen-dam-tang-o-pakistan-27-nguoi-thiet-mang-20261224221012741.htm",
         "numbers": [
-          "13",
+          "27",
+          "12"
+        ]
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "22:56",
+        "date_vn": "24/12/2026",
+        "title": "Sáng 25-12, Long Thành đón chuyến bay then chốt đo mức độ sẵn sàng, khoảng 200 lượt khách giả định",
+        "link": "https://tuoitre.vn/sang-25-12-long-thanh-don-chuyen-bay-then-chot-do-muc-do-san-sang-khoang-200-luot-khach-gia-dinh-100261224132421923.htm",
+        "numbers": [
+          "25",
+          "12"
+        ]
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "22:52",
+        "date_vn": "24/12/2026",
+        "title": "Techcombank International - ngân hàng đầu tiên được cấp phép thành lập tại Trung tâm Tài chính Quốc tế Việt Nam",
+        "link": "https://tuoitre.vn/techcombank-international-ngan-hang-dau-tien-duoc-cap-phep-thanh-lap-tai-trung-tam-tai-chinh-quoc-te-viet-nam-100261224203858927.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "22:50",
+        "date_vn": "24/12/2026",
+        "title": "Đêm Noel hiếm hoi có siêu trăng gần Trái đất nhất sau 239 năm",
+        "link": "https://tuoitre.vn/dem-noel-hiem-hoi-co-sieu-trang-gan-trai-dat-nhat-sau-239-nam-100261224214306979.htm",
+        "numbers": [
+          "39",
+          "56",
+          "40"
+        ]
+      },
+      {
+        "source": "VietNamNet",
+        "time_vn": "22:47",
+        "date_vn": "24/12/2026",
+        "title": "Khởi tố thanh niên nhiều lần giao cấu với bé gái 15 tuổi quen qua TikTok",
+        "link": "https://vietnamnet.vn/khoi-to-nam-thanh-nien-nhieu-lan-giao-cau-voi-be-gai-15-tuoi-2588383.html",
+        "numbers": [
+          "15",
           "25"
         ]
       },
       {
-        "source": "Tuổi Trẻ",
-        "time_vn": "22:29",
-        "date_vn": "23/12/2026",
-        "title": "Trung tâm TP.HCM về đêm: Tiệc ánh sáng những ngày cuối năm",
-        "link": "https://tuoitre.vn/trung-tam-tphcm-ve-dem-tiec-anh-sang-giua-long-do-thi-lon-nhat-nhi-dong-nam-a-100261223143625851.htm",
+        "source": "Dân Trí",
+        "time_vn": "22:41",
+        "date_vn": "24/12/2026",
+        "title": "Thủ tướng: Chính sách tiền tệ ưu tiên hàng đầu là ổn định vĩ mô",
+        "link": "https://dantri.com.vn/kinh-doanh/thu-tuong-chinh-sach-tien-te-uu-tien-hang-dau-la-on-dinh-vi-mo-20261224221516405.htm",
         "numbers": []
       },
       {
-        "source": "Dân Trí",
+        "source": "Tuổi Trẻ",
         "time_vn": "22:26",
-        "date_vn": "23/12/2026",
-        "title": "Giới hạn của AI đang trở thành giới hạn về năng lượng",
-        "link": "https://dantri.com.vn/kinh-doanh/gioi-han-cua-ai-dang-tro-thanh-gioi-han-ve-nang-luong-20261223183530686.htm",
+        "date_vn": "24/12/2026",
+        "title": "CLB Công An Hà Nội được gỡ lệnh cấm đăng ký cầu thủ?",
+        "link": "https://tuoitre.vn/clb-cong-an-ha-noi-duoc-go-lenh-cam-dang-ky-cau-thu-100261224213949754.htm",
         "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "22:20",
-        "date_vn": "23/12/2026",
-        "title": "Làm giả sổ đỏ, 2 người đàn ông lừa đảo hơn 13 tỷ đồng",
-        "link": "https://dantri.com.vn/phap-luat/lam-gia-so-do-2-nguoi-dan-ong-lua-dao-hon-13-ty-dong-20261223221607646.htm",
-        "numbers": [
-          "13",
-          "03"
-        ]
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "22:16",
-        "date_vn": "23/12/2026",
-        "title": "Kiến nghị tự động đóng mã số thuế với doanh nghiệp ngừng hoạt động",
-        "link": "https://dantri.com.vn/kinh-doanh/kien-nghi-tu-dong-dong-ma-so-thue-voi-doanh-nghiep-ngung-hoat-dong-20261223201304106.htm",
-        "numbers": []
-      },
-      {
-        "source": "VnExpress Kinh doanh",
-        "time_vn": "22:15",
-        "date_vn": "23/12/2026",
-        "title": "Việt Nam hướng tới kim ngạch xuất nhập khẩu 1.450 tỷ USD năm 2027",
-        "link": "https://vnexpress.net/viet-nam-huong-toi-kim-ngach-xuat-nhap-khau-1-450-ty-usd-nam-2027-5159485.html",
-        "numbers": [
-          "50",
-          "15"
-        ]
       },
       {
         "source": "Tuổi Trẻ",
-        "time_vn": "22:06",
-        "date_vn": "23/12/2026",
-        "title": "Việt Nam - Nhật Bản tổ chức Đối thoại Ngoại giao và Quốc phòng cấp Thứ trưởng lần thứ hai",
-        "link": "https://tuoitre.vn/viet-nam-nhat-ban-to-chuc-doi-thoai-ngoai-giao-va-quoc-phong-cap-thu-truong-lan-thu-hai-100261223214404692.htm",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "22:06",
-        "date_vn": "23/12/2026",
-        "title": "Tối 23/12, giá vàng giảm nhanh khi thước đo lạm phát Fed vẫn neo cao",
-        "link": "https://dantri.com.vn/kinh-doanh/toi-2312-gia-vang-giam-nhanh-khi-thuoc-do-lam-phat-fed-van-neo-cao-20261223212007111.htm",
+        "time_vn": "22:23",
+        "date_vn": "24/12/2026",
+        "title": "Hà Nội lung linh trong đêm Giáng sinh, dòng người vui chơi kín các phố trung tâm",
+        "link": "https://tuoitre.vn/ha-noi-lung-linh-trong-dem-giang-sinh-dong-nguoi-vui-choi-kin-cac-pho-trung-tam-100261224220525351.htm",
         "numbers": [
-          "23",
           "12",
-          "80",
-          "11"
+          "16"
         ]
       },
       {
-        "source": "Tuổi Trẻ",
-        "time_vn": "21:56",
-        "date_vn": "23/12/2026",
-        "title": "Đỗ Cẩm Ly mang trang phục pháo hoa đến Miss Cosmo 2026, Ngọc Châu kỳ vọng top 2",
-        "link": "https://tuoitre.vn/do-cam-ly-mang-trang-phuc-phao-hoa-den-miss-cosmo-2026-ngoc-chau-ky-vong-top-2-100261223213509974.htm",
-        "numbers": []
-      },
-      {
-        "source": "Tuổi Trẻ",
-        "time_vn": "21:51",
-        "date_vn": "23/12/2026",
-        "title": "Người trồng đào Nhật Tân tất bật tuốt lá đón Tết, lo nhất chuyện nắng mưa",
-        "link": "https://tuoitre.vn/nguoi-trong-dao-nhat-tan-tat-bat-tuot-la-don-tet-lo-nhat-chuyen-nang-mua-100261223183647236.htm",
+        "source": "VietNamNet",
+        "time_vn": "22:21",
+        "date_vn": "24/12/2026",
+        "title": "Cháy nhà 4 tầng trong hẻm ở TPHCM, 4 người bị thương",
+        "link": "https://vietnamnet.vn/chay-nha-4-tang-trong-hem-o-tphcm-4-nguoi-nhap-vien-2588376.html",
         "numbers": []
       },
       {
         "source": "VietNamNet",
-        "time_vn": "21:51",
-        "date_vn": "23/12/2026",
-        "title": "Thanh tra Chính phủ phát hiện sai phạm trong quản lý đất, thoái vốn tại LILAMA",
-        "link": "https://vietnamnet.vn/phat-hien-sai-pham-trong-quan-ly-dat-thoai-von-tai-lilama-2587964.html",
+        "time_vn": "22:14",
+        "date_vn": "24/12/2026",
+        "title": "Tìm thấy túi xách chứa hơn 5 tỷ đồng khách bỏ quên ở sân bay Tân Sơn Nhất",
+        "link": "https://vietnamnet.vn/trao-tra-tui-xach-chua-5-ty-dong-cho-nu-hanh-khach-de-quen-o-san-bay-2588381.html",
+        "numbers": [
+          "05"
+        ]
+      },
+      {
+        "source": "Dân Trí",
+        "time_vn": "22:11",
+        "date_vn": "24/12/2026",
+        "title": "Ukraine giải thích lý do đình trệ sản xuất tên lửa đạn đạo tầm bắn 1.000km",
+        "link": "https://dantri.com.vn/the-gioi/ukraine-giai-thich-ly-do-dinh-tre-san-xuat-ten-lua-dan-dao-tam-ban-1000km-20261224214957438.htm",
         "numbers": []
       },
       {
         "source": "Tuổi Trẻ",
-        "time_vn": "21:50",
-        "date_vn": "23/12/2026",
-        "title": "Tòa trả hồ sơ để điều tra bổ sung vụ gây rối tại bệnh viện Anh Minh",
-        "link": "https://tuoitre.vn/toa-tra-ho-so-de-dieu-tra-bo-sung-vu-gay-roi-tai-benh-vien-anh-minh-100261223192309614.htm",
+        "time_vn": "22:10",
+        "date_vn": "24/12/2026",
+        "title": "Thủ tướng: Ngành ngân hàng phải góp phần làm cho doanh nghiệp Việt Nam mạnh hơn",
+        "link": "https://tuoitre.vn/thu-tuong-nganh-ngan-hang-phai-gop-phan-lam-cho-doanh-nghiep-viet-nam-manh-hon-100261224210302718.htm",
         "numbers": []
       }
     ],
     "hop_cau": [
       {
-        "num": "41",
+        "num": "39",
         "sources": [
-          "[VnExpress 13:52] Thu hồi 41 loại mỹ phẩm do một công ty ở Hà Nội sản xuất"
+          "[Tuổi Trẻ 22:50] Đêm Noel hiếm hoi có siêu trăng gần Trái đất nhất sau 239 năm"
         ],
-        "lo_score": 10.5,
-        "lo_gan": 4,
+        "lo_score": 8.5,
+        "lo_gan": 2,
         "lo_tags": [
-          "Thứ Tư tốt (30.6%)",
-          "BTL cầu 5d (25.6%)",
-          "Sau 22 13y (36.2%)",
-          "Sau 22 23+ (40.0%)",
-          "Nhịp chín (4d)",
-          "Nóng 30d (11x)"
+          "Pascal ĐB+G1 (39)",
+          "Sau 22 13y (37.5%)",
+          "Sau 22 23+ (50.0%)",
+          "Nhịp chín (2d)",
+          "Nóng 30d (12x)"
         ],
-        "de_score": 10.0,
-        "de_gan": 7,
-        "de_tong": "5",
+        "de_score": 8.5,
+        "de_gan": 22,
+        "de_tong": "2",
         "de_tags": [
-          "1-pos Chạm 4",
-          "Chạm 1 (cầu 6d)",
-          "1-pos Chạm 1",
-          "Đầu 4 Thứ Tư (7)",
-          "Tổng 5 (2 cầu 3d)",
-          "Bộ 14 Thứ Tư (6)"
+          "Chạm 3 (cầu 6d)",
+          "Đầu 3 Thứ Năm (7)",
+          "Tổng 2 Thứ Năm (9)",
+          "Tổng 2 sau 22",
+          "Bộ 34 Thứ Năm (5)"
         ],
-        "verdict": "Hợp cầu cả Lô & Đề"
+        "verdict": "Hợp cầu Lô"
       },
       {
-        "num": "18",
+        "num": "34",
         "sources": [
-          "[VnExpress Kinh doanh 14:47] 176.000 tỷ đồng đã giải ngân cho 18 dự án lớn"
+          "[VnExpress Kinh doanh 15:55] Chứng khoán giảm 34 điểm xuống thấp nhất hơn 16 tháng"
         ],
-        "lo_score": 4.0,
-        "lo_gan": 4,
+        "lo_score": 3.5,
+        "lo_gan": 9,
         "lo_tags": [
-          "BTL cầu 5d (26.2%)",
-          "Nhịp chín (4d)"
+          "Thứ Năm tốt (32.0%)",
+          "STL cầu 7d"
         ],
-        "de_score": 12.5,
-        "de_gan": 70,
-        "de_tong": "9",
+        "de_score": 11.0,
+        "de_gan": 26,
+        "de_tong": "7",
         "de_tags": [
-          "Chạm 1 (cầu 6d)",
-          "1-pos Chạm 1",
-          "1-pos Chạm 8",
-          "Đầu 1 Thứ Tư (7)",
-          "Đuôi 8 Thứ Tư (7)",
-          "Tổng 9 (1 cầu 3d)",
-          "Tổng 9 gan 40d",
-          "Bộ 13 Thứ Tư (6)"
+          "Chạm 3 (cầu 6d)",
+          "1-pos Chạm 4",
+          "Đuôi 4 gan 21d",
+          "Đầu 3 Thứ Năm (7)",
+          "Đuôi 4 Thứ Năm (7)",
+          "Tổng 7 gan 18d",
+          "Bộ 34 Thứ Năm (5)"
         ],
         "verdict": "Hợp cầu Đề"
-      },
-      {
-        "num": "12",
-        "sources": [
-          "Tháng 12",
-          "[Dân Trí 22:06] Tối 23/12, giá vàng giảm nhanh khi thước đo lạm phát Fed vẫn neo cao"
-        ],
-        "lo_score": -2.0,
-        "lo_gan": 17,
-        "lo_tags": [
-          "Bẫy Lô Gan (17d)"
-        ],
-        "de_score": 10.0,
-        "de_gan": 23,
-        "de_tong": "3",
-        "de_tags": [
-          "Chạm 1 (cầu 6d)",
-          "1-pos Chạm 1",
-          "Chạm 2 (cầu 5d)",
-          "Đầu 1 Thứ Tư (7)",
-          "Tổng 3 sau 22",
-          "Bộ 12 sau 22"
-        ],
-        "verdict": "Hợp cầu Đề (CẤM Lô gan)"
       },
       {
         "num": "13",
         "sources": [
-          "[VietNamNet 22:34] Làm giả sổ đỏ, lừa đảo hơn 13 tỷ đồng ở Hà Nội",
-          "[Dân Trí 22:20] Làm giả sổ đỏ, 2 người đàn ông lừa đảo hơn 13 tỷ đồng"
+          "[Dân Trí 21:19] Bé gái 13 tuổi nguy kịch sau khi uống 4 ống thuốc diệt chuột mua trên mạng"
         ],
-        "lo_score": 3.5,
-        "lo_gan": 10,
+        "lo_score": 2.0,
+        "lo_gan": 0,
         "lo_tags": [
-          "Thứ Tư tốt (30.6%)",
-          "Sau 22 23+ (40.0%)"
+          "Sau 22 23+ (43.8%)"
         ],
-        "de_score": 9.5,
-        "de_gan": 122,
+        "de_score": 10.5,
+        "de_gan": 123,
         "de_tong": "4",
         "de_tags": [
-          "Chạm 1 (cầu 6d)",
-          "1-pos Chạm 1",
-          "Đầu 1 Thứ Tư (7)",
-          "Đuôi 3 Thứ Tư (6)",
-          "Tổng 4 Thứ Tư (8)",
-          "Bộ 13 Thứ Tư (6)"
+          "Chạm 3 (cầu 6d)",
+          "Đuôi 3 Thứ Năm (6)",
+          "Tổng 4 (1 cầu 3d)",
+          "Tổng 4 Thứ Năm (7)",
+          "Tổng 4 sau 22",
+          "Bộ 13 Thứ Năm (6)"
         ],
         "verdict": "Hợp cầu Đề"
       },
       {
-        "num": "09",
+        "num": "43",
         "sources": [
-          "[VietNamNet 19:15] Tòa trả hồ sơ, yêu cầu làm rõ hành vi của Hoa hậu Quý bà thành đạt 2009"
+          "[Tuổi Trẻ 21:17] Giá vàng ngày Giáng sinh hồi phục gần 43 USD/ounce, SJC tăng 1 triệu đồng/lượng"
         ],
-        "lo_score": 5.0,
-        "lo_gan": 4,
+        "lo_score": 4.5,
+        "lo_gan": 3,
         "lo_tags": [
-          "Sau 22 13y (36.2%)",
-          "Bật Đuôi câm 9",
-          "Nhịp chín (4d)"
+          "STL cầu 7d",
+          "Nhịp chín (3d)",
+          "Nóng 30d (11x)"
         ],
-        "de_score": 9.0,
-        "de_gan": 63,
-        "de_tong": "9",
+        "de_score": 8.5,
+        "de_gan": 126,
+        "de_tong": "7",
         "de_tags": [
-          "Chạm 9 (4d)",
-          "Đầu 0 Thứ Tư (6)",
-          "Đuôi 9 Thứ Tư (8)",
-          "Tổng 9 (1 cầu 3d)",
-          "Tổng 9 gan 40d",
-          "Bộ 04 Thứ Tư (5)"
+          "Chạm 3 (cầu 6d)",
+          "1-pos Chạm 4",
+          "Đuôi 3 Thứ Năm (6)",
+          "Tổng 7 gan 18d",
+          "Bộ 34 Thứ Năm (5)"
         ],
         "verdict": "Hợp cầu Lô"
       }
     ],
     "tham_khao": [
       {
-        "num": "11",
+        "num": "03",
         "sources": [
-          "[VietNamNet 19:52] Triệt phá băng trộm chó, phát hiện ổ ma túy Etomidate, khởi tố 11 bị can"
+          "[VnExpress Kinh doanh 21:29] Hộ doanh thu vượt 3 tỷ đồng chưa phải đổi cách tính thuế ngay năm nay"
         ],
         "lo_score": 3.0,
-        "lo_gan": 1,
-        "lo_tags": [
-          "Thứ Tư tốt (30.6%)",
-          "gan 1d",
-          "Nóng 30d (10x)"
-        ],
-        "de_score": 8.5,
-        "de_gan": 10,
-        "de_tong": "2",
-        "de_tags": [
-          "Chạm 1 (cầu 6d)",
-          "1-pos Chạm 1",
-          "Đầu 1 Thứ Tư (7)",
-          "Tổng 2 (3 cầu 3d)",
-          "Tổng 2 sau 22"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "20",
-        "sources": [
-          "[Dân Trí 21:23] Khởi tố đối tượng sản xuất hơn 220kg pháo nổ trái phép",
-          "[VnExpress 14:00] Ôtô lao xuống từ bãi đỗ cao 20 m, tài xế tử vong"
-        ],
-        "lo_score": 3.0,
-        "lo_gan": 7,
-        "lo_tags": [
-          "Thứ Tư tốt (34.7%)",
-          "Nhịp chín (7d)"
-        ],
-        "de_score": 8.0,
-        "de_gan": 18,
-        "de_tong": "2",
-        "de_tags": [
-          "Chạm 2 (cầu 5d)",
-          "Đuôi 0 gan 18d",
-          "Tổng 2 (3 cầu 3d)",
-          "Tổng 2 sau 22"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "23",
-        "sources": [
-          "Ngày 23/12/2026",
-          "[Dân Trí 22:06] Tối 23/12, giá vàng giảm nhanh khi thước đo lạm phát Fed vẫn neo cao"
-        ],
-        "lo_score": 1.0,
-        "lo_gan": 0,
-        "lo_tags": [
-          "Nóng 30d (12x)"
-        ],
-        "de_score": 7.5,
-        "de_gan": 15,
-        "de_tong": "5",
-        "de_tags": [
-          "Chạm 2 (cầu 5d)",
-          "Đuôi 3 Thứ Tư (6)",
-          "Tổng 5 (2 cầu 3d)",
-          "Bộ 23 sau 22"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "60",
-        "sources": [
-          "[VietNamNet 18:44] Cựu TGĐ VTM khai chuyện lựa chọn nhà thầu Trung Quốc với giá 160 triệu USD"
-        ],
-        "lo_score": 2.0,
-        "lo_gan": 1,
-        "lo_tags": [
-          "Thứ Tư tốt (34.7%)",
-          "gan 1d"
-        ],
-        "de_score": 7.5,
-        "de_gan": 32,
-        "de_tong": "6",
-        "de_tags": [
-          "Chạm 6 (4d)",
-          "Đầu 6 gan 19d",
-          "Đuôi 0 gan 18d",
-          "Đầu 6 Thứ Tư (7)",
-          "Tổng 6 Thứ Tư (9)"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "02",
-        "sources": [
-          "[VietNamNet 18:10] Người phụ nữ chiếm đoạt gần 2 tỷ đồng với chiêu hứa làm sổ đỏ trong 135 ngày"
-        ],
-        "lo_score": 3.0,
-        "lo_gan": 2,
-        "lo_tags": [
-          "Thứ Tư tốt (34.7%)",
-          "Nhịp chín (2d)"
-        ],
-        "de_score": 7.5,
-        "de_gan": 27,
-        "de_tong": "2",
-        "de_tags": [
-          "Chạm 2 (cầu 5d)",
-          "Đầu 0 Thứ Tư (6)",
-          "Tổng 2 (3 cầu 3d)",
-          "Tổng 2 sau 22"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "10",
-        "sources": [
-          "[Tuổi Trẻ 21:01] Tùng Nguyễn 10 năm đắm đuối phố, hoa",
-          "[VnExpress Kinh doanh 14:10] Đề xuất thu lại thuế VAT 10% với xăng dầu từ đầu 2027"
-        ],
-        "lo_score": 1.5,
-        "lo_gan": 4,
-        "lo_tags": [
-          "Nhịp chín (4d)"
-        ],
-        "de_score": 7.0,
-        "de_gan": 144,
-        "de_tong": "1",
-        "de_tags": [
-          "Chạm 1 (cầu 6d)",
-          "1-pos Chạm 1",
-          "Đuôi 0 gan 18d",
-          "Đầu 1 Thứ Tư (7)"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "32",
-        "sources": [
-          "[VietNamNet 21:24] Không khí lạnh mạnh sắp tràn về, 32 tỉnh thành cần sẵn sàng ứng phó"
-        ],
-        "lo_score": 2.5,
-        "lo_gan": 0,
-        "lo_tags": [
-          "Thứ Tư tốt (28.6%)",
-          "Nóng 30d (12x)"
-        ],
-        "de_score": 6.5,
-        "de_gan": 59,
-        "de_tong": "5",
-        "de_tags": [
-          "Chạm 2 (cầu 5d)",
-          "Tổng 5 (2 cầu 3d)",
-          "Bộ 23 sau 22"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "76",
-        "sources": [
-          "[VnExpress Kinh doanh 14:47] 176.000 tỷ đồng đã giải ngân cho 18 dự án lớn"
-        ],
-        "lo_score": 3.5,
         "lo_gan": 3,
         "lo_tags": [
-          "STL cầu 7d",
+          "Cầu kẹp",
           "Nhịp chín (3d)"
         ],
-        "de_score": 5.5,
-        "de_gan": 242,
+        "de_score": 9.0,
+        "de_gan": 5,
         "de_tong": "3",
         "de_tags": [
-          "Chạm 6 (4d)",
-          "Đuôi 6 gan 17d",
-          "Đuôi 6 Thứ Tư (6)",
+          "Chạm 0 (4d)",
+          "1-pos Chạm 0",
+          "Chạm 3 (cầu 6d)",
+          "Đuôi 3 Thứ Năm (6)",
           "Tổng 3 sau 22",
-          "Bộ 12 sau 22"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "50",
-        "sources": [
-          "[VnExpress Kinh doanh 22:15] Việt Nam hướng tới kim ngạch xuất nhập khẩu 1.450 tỷ USD năm 2027"
-        ],
-        "lo_score": 3.0,
-        "lo_gan": 6,
-        "lo_tags": [
-          "Thứ Tư tốt (32.7%)",
-          "Nhịp chín (6d)"
-        ],
-        "de_score": 4.5,
-        "de_gan": 208,
-        "de_tong": "5",
-        "de_tags": [
-          "Đuôi 0 gan 18d",
-          "Đầu 5 Thứ Tư (6)",
-          "Tổng 5 (2 cầu 3d)"
+          "Bộ 03 Thứ Năm (5)"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
       {
         "num": "35",
         "sources": [
-          "[VietNamNet 18:10] Người phụ nữ chiếm đoạt gần 2 tỷ đồng với chiêu hứa làm sổ đỏ trong 135 ngày"
+          "[Dân Trí 21:44] Không khí Giáng sinh ở Tiểu chủng viện 135 năm tuổi kiến trúc châu Âu"
         ],
-        "lo_score": 3.0,
-        "lo_gan": 1,
+        "lo_score": 1.0,
+        "lo_gan": 0,
         "lo_tags": [
-          "Thứ Tư tốt (32.7%)",
-          "gan 1d",
           "Nóng 30d (10x)"
         ],
-        "de_score": 4.5,
-        "de_gan": 1,
+        "de_score": 8.0,
+        "de_gan": 2,
         "de_tong": "8",
         "de_tags": [
-          "Tổng 8 (1 cầu 3d)",
-          "Tổng 8 Thứ Tư (6)"
+          "Chạm 5 (4d)",
+          "Chạm 3 (cầu 6d)",
+          "Đầu 3 Thứ Năm (7)",
+          "Đuôi 5 Thứ Năm (8)",
+          "Bộ 03 Thứ Năm (5)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "60",
+        "sources": [
+          "[VnExpress 13:27] Hủy 160 bằng cử nhân của Đại học Kinh Bắc"
+        ],
+        "lo_score": 3.0,
+        "lo_gan": 2,
+        "lo_tags": [
+          "Thứ Năm tốt (32.0%)",
+          "Nhịp chín (2d)"
+        ],
+        "de_score": 7.0,
+        "de_gan": 33,
+        "de_tong": "6",
+        "de_tags": [
+          "Chạm 0 (4d)",
+          "1-pos Chạm 0",
+          "Đầu 6 gan 20d",
+          "Đuôi 0 gan 19d",
+          "Đầu 6 Thứ Năm (11)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "10",
+        "sources": [
+          "[Dân Trí 21:42] Hưng Yên, Quảng Ninh chốt môn thi thứ ba vào lớp 10"
+        ],
+        "lo_score": 1.5,
+        "lo_gan": 5,
+        "lo_tags": [
+          "Nhịp chín (5d)"
+        ],
+        "de_score": 6.5,
+        "de_gan": 145,
+        "de_tong": "1",
+        "de_tags": [
+          "Chạm 0 (4d)",
+          "1-pos Chạm 0",
+          "Đuôi 0 gan 19d",
+          "Tổng 1 (1 cầu 3d)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "15",
+        "sources": [
+          "[VietNamNet 22:47] Khởi tố thanh niên nhiều lần giao cấu với bé gái 15 tuổi quen qua TikTok",
+          "[VnExpress Kinh doanh 16:46] Ông Trump ký luật cho bán xăng sinh học E15 quanh năm"
+        ],
+        "lo_score": 4.0,
+        "lo_gan": 3,
+        "lo_tags": [
+          "BTL cầu 5d (28.7%)",
+          "Nhịp chín (3d)"
+        ],
+        "de_score": 3.0,
+        "de_gan": 35,
+        "de_tong": "6",
+        "de_tags": [
+          "Chạm 5 (4d)",
+          "Đuôi 5 Thứ Năm (8)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "50",
+        "sources": [
+          "[Dân Trí 21:29] Hà Nội chi 50 tỷ đồng hỗ trợ chuyển đổi số, đối tượng nào được nhận?"
+        ],
+        "lo_score": 1.5,
+        "lo_gan": 0,
+        "lo_tags": [
+          "Thứ Năm tốt (28.0%)"
+        ],
+        "de_score": 6.0,
+        "de_gan": 209,
+        "de_tong": "5",
+        "de_tags": [
+          "Chạm 0 (4d)",
+          "1-pos Chạm 0",
+          "Chạm 5 (4d)",
+          "Đuôi 0 gan 19d",
+          "Tổng 5 Thứ Năm (8)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "05",
+        "sources": [
+          "[VietNamNet 22:14] Tìm thấy túi xách chứa hơn 5 tỷ đồng khách bỏ quên ở sân bay Tân Sơn Nhất"
+        ],
+        "lo_score": 1.5,
+        "lo_gan": 3,
+        "lo_tags": [
+          "Nhịp chín (3d)"
+        ],
+        "de_score": 5.5,
+        "de_gan": 198,
+        "de_tong": "5",
+        "de_tags": [
+          "Chạm 0 (4d)",
+          "1-pos Chạm 0",
+          "Chạm 5 (4d)",
+          "Đuôi 5 Thứ Năm (8)",
+          "Tổng 5 Thứ Năm (8)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "25",
+        "sources": [
+          "[Tuổi Trẻ 22:56] Sáng 25-12, Long Thành đón chuyến bay then chốt đo mức độ sẵn sàng, khoảng 200 lượt khách giả định"
+        ],
+        "lo_score": 0.0,
+        "lo_gan": 0,
+        "lo_tags": [],
+        "de_score": 4.5,
+        "de_gan": 38,
+        "de_tong": "7",
+        "de_tags": [
+          "Chạm 5 (4d)",
+          "Đuôi 5 Thứ Năm (8)",
+          "Tổng 7 gan 18d"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "16",
+        "sources": [
+          "[VnExpress Kinh doanh 15:55] Chứng khoán giảm 34 điểm xuống thấp nhất hơn 16 tháng"
+        ],
+        "lo_score": 1.5,
+        "lo_gan": 6,
+        "lo_tags": [
+          "Nhịp chín (6d)"
+        ],
+        "de_score": 4.0,
+        "de_gan": 18,
+        "de_tong": "7",
+        "de_tags": [
+          "Đuôi 6 gan 18d",
+          "Tổng 7 gan 18d"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "24",
+        "sources": [
+          "Ngày 24/12/2026"
+        ],
+        "lo_score": 2.5,
+        "lo_gan": 2,
+        "lo_tags": [
+          "Nhịp chín (2d)",
+          "Nóng 30d (13x)"
+        ],
+        "de_score": 3.5,
+        "de_gan": 278,
+        "de_tong": "6",
+        "de_tags": [
+          "1-pos Chạm 4",
+          "Đuôi 4 gan 21d",
+          "Đuôi 4 Thứ Năm (7)"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       }
     ],
     "bay_gan": [
       {
-        "num": "30",
+        "num": "12",
         "sources": [
-          "[VnExpress 14:00] 30 năm Masan xây hệ sinh thái từ tiêu dùng đến mạng lưới bán lẻ"
+          "Tháng 12",
+          "[Tuổi Trẻ 22:56] Sáng 25-12, Long Thành đón chuyến bay then chốt đo mức độ sẵn sàng, khoảng 200 lượt khách giả định"
         ],
-        "lo_score": 1.5,
-        "lo_gan": 10,
+        "lo_score": -2.0,
+        "lo_gan": 18,
         "lo_tags": [
-          "Thứ Tư tốt (30.6%)"
+          "Bẫy Lô Gan (18d)"
         ],
-        "de_score": 1.5,
-        "de_gan": 307,
+        "de_score": 3.0,
+        "de_gan": 24,
         "de_tong": "3",
         "de_tags": [
-          "Đuôi 0 gan 18d",
           "Tổng 3 sau 22",
-          "Bẫy Đại Gan (307d)"
+          "Bộ 12 sau 22"
         ],
-        "verdict": "Bẫy Gan: Đề đại gan 307d"
+        "verdict": "Bẫy Gan: Lô gan 18d"
       },
       {
         "num": "27",
         "sources": [
-          "[VnExpress Thời sự 10:19] Mỗi nhà một ngọn nến tri ân tối 27/7"
+          "[Dân Trí 22:59] Đánh bom liều chết rung chuyển đám tang ở Pakistan, 27 người thiệt mạng"
         ],
-        "lo_score": 0.5,
-        "lo_gan": 1,
+        "lo_score": 3.0,
+        "lo_gan": 2,
         "lo_tags": [
-          "gan 1d"
+          "Thứ Năm tốt (28.0%)",
+          "Nhịp chín (2d)"
         ],
-        "de_score": 5.0,
-        "de_gan": 339,
+        "de_score": 4.0,
+        "de_gan": 340,
         "de_tong": "9",
         "de_tags": [
-          "Chạm 2 (cầu 5d)",
-          "Tổng 9 (1 cầu 3d)",
-          "Tổng 9 gan 40d",
-          "Bẫy Đại Gan (339d)"
+          "Chạm 7 (4d)",
+          "1-pos Chạm 7",
+          "Tổng 9 gan 41d",
+          "Tổng 9 Thứ Năm (6)",
+          "Bẫy Đại Gan (340d)"
         ],
-        "verdict": "Bẫy Gan: Đề đại gan 339d"
+        "verdict": "Bẫy Gan: Đề đại gan 340d"
+      },
+      {
+        "num": "30",
+        "sources": [
+          "[VnExpress Thời sự 15:05] 30 người giải cứu du khách Síp bị thương trong rừng Măng Đen"
+        ],
+        "lo_score": 1.5,
+        "lo_gan": 11,
+        "lo_tags": [
+          "Cầu kẹp"
+        ],
+        "de_score": 8.5,
+        "de_gan": 308,
+        "de_tong": "3",
+        "de_tags": [
+          "Chạm 0 (4d)",
+          "1-pos Chạm 0",
+          "Chạm 3 (cầu 6d)",
+          "Đuôi 0 gan 19d",
+          "Đầu 3 Thứ Năm (7)",
+          "Tổng 3 sau 22",
+          "Bộ 03 Thứ Năm (5)",
+          "Bẫy Đại Gan (308d)"
+        ],
+        "verdict": "Bẫy Gan: Đề đại gan 308d"
       }
     ]
   },
