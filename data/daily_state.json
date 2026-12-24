@@ -1,9 +1,9 @@
 {
   "steps": {
     "updatenewxs": {
-      "last_run": "24/12/2026 01:30 UTC+7",
-      "latest_date": "23/12/2026",
-      "latest_date_iso": "2026-12-23",
+      "last_run": "25/12/2026 01:08 UTC+7",
+      "latest_date": "24/12/2026",
+      "latest_date_iso": "2026-12-24",
       "status": "ok"
     },
     "analysisnewxs": {
@@ -1578,53 +1578,85 @@
       "hit_3cang": false,
       "hit_dan_26": false,
       "hit_core_10": false
-    }
-  },
-  "latest_update": {
-    "generated_at": "24/12/2026 01:30 UTC+7",
-    "date": "23/12/2026",
-    "date_iso": "2026-12-23",
-    "weekday": "Thứ Tư",
-    "station": "Bắc Ninh",
-    "db": "85622",
-    "de": "22",
-    "cang": "6",
-    "tong": "4",
-    "bo": "22",
-    "p1": "82876",
-    "code": "",
-    "multi_hits": [
-      "54×2"
-    ],
-    "cam_dau": [],
-    "cam_duoi": [],
-    "total_draws": 4666,
-    "audit": {
-      "date": "23/12/2026",
-      "date_iso": "2026-12-23",
-      "db": "85622",
-      "de": "22",
-      "cang": "6",
-      "tong": "4",
+    },
+    "2026-12-24": {
+      "date": "24/12/2026",
+      "date_iso": "2026-12-24",
+      "db": "45156",
+      "de": "56",
+      "cang": "1",
+      "tong": "1",
       "btl_hits": [],
       "btl_miss": [
-        "41",
-        "67"
+        "39",
+        "49"
       ],
       "stl_hits": [
-        "67-76 (76×1)"
+        "39-93 (93×1)",
+        "49-94 (94×1)"
       ],
       "stl_miss": [
-        "14-41",
-        "89-98",
-        "09-90"
+        "55-55",
+        "34-43"
       ],
       "hit_btd": false,
       "hit_std": false,
       "hit_tong": false,
-      "hit_dau": false,
+      "hit_dau": true,
       "hit_duoi": false,
-      "hit_cang_digit": false,
+      "hit_cang_digit": true,
+      "hit_3cang": false,
+      "hit_dan_26": false,
+      "hit_core_10": false
+    }
+  },
+  "latest_update": {
+    "generated_at": "25/12/2026 01:08 UTC+7",
+    "date": "24/12/2026",
+    "date_iso": "2026-12-24",
+    "weekday": "Thứ Năm",
+    "station": "Hà Nội",
+    "db": "45156",
+    "de": "56",
+    "cang": "1",
+    "tong": "1",
+    "bo": "01",
+    "p1": "60752",
+    "code": "",
+    "multi_hits": [
+      "60×2"
+    ],
+    "cam_dau": [
+      "3"
+    ],
+    "cam_duoi": [],
+    "total_draws": 4667,
+    "audit": {
+      "date": "24/12/2026",
+      "date_iso": "2026-12-24",
+      "db": "45156",
+      "de": "56",
+      "cang": "1",
+      "tong": "1",
+      "btl_hits": [],
+      "btl_miss": [
+        "39",
+        "49"
+      ],
+      "stl_hits": [
+        "39-93 (93×1)",
+        "49-94 (94×1)"
+      ],
+      "stl_miss": [
+        "55-55",
+        "34-43"
+      ],
+      "hit_btd": false,
+      "hit_std": false,
+      "hit_tong": false,
+      "hit_dau": true,
+      "hit_duoi": false,
+      "hit_cang_digit": true,
       "hit_3cang": false,
       "hit_dan_26": false,
       "hit_core_10": false
