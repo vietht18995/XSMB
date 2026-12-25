@@ -19,9 +19,9 @@
       "status": "ok"
     },
     "reportallxs": {
-      "last_run": "24/12/2026 23:51 UTC+7",
-      "target_date": "24/12/2026",
-      "target_date_iso": "2026-12-24",
+      "last_run": "25/12/2026 23:53 UTC+7",
+      "target_date": "25/12/2026",
+      "target_date_iso": "2026-12-25",
       "status": "ok"
     }
   },
@@ -1516,6 +1516,508 @@
         "74 (327d)",
         "30 (308d)"
       ]
+    },
+    "2026-12-25": {
+      "generated_at": "25/12/2026 23:53 UTC+7",
+      "target_date": "25/12/2026",
+      "target_date_iso": "2026-12-25",
+      "target_weekday": "Thứ Sáu",
+      "target_station": "Hải Phòng",
+      "baseline_btl": 23.79,
+      "baseline_stl": 41.92,
+      "used_events": true,
+      "event_tiebreakers": {
+        "lo": [
+          "23",
+          "33"
+        ],
+        "de": [
+          "04",
+          "10",
+          "51",
+          "75"
+        ]
+      },
+      "btl": [
+        {
+          "num": "54",
+          "score": 9.0,
+          "gan": 1,
+          "tags": [
+            "Vua Thứ Sáu 21/51 (41.2%)",
+            "BTL cầu 5d (29.2%)",
+            "STL cầu 7d",
+            "gan 1d",
+            "Nóng 30d (13x)"
+          ]
+        },
+        {
+          "num": "39",
+          "score": 8.0,
+          "gan": 3,
+          "tags": [
+            "Sau 56 13y (34.9%)",
+            "Sau 56 23+ (61.5%)",
+            "Bật Đầu câm 3",
+            "Nhịp chín (3d)",
+            "Nóng 30d (12x)"
+          ]
+        }
+      ],
+      "stl": [
+        {
+          "pair": "45-54",
+          "reason": "Trục BTL 54 (9.0đ, gan 1d)",
+          "is_event": false
+        },
+        {
+          "pair": "39-93",
+          "reason": "Trục BTL 39 (8.0đ, gan 3d)",
+          "is_event": false
+        },
+        {
+          "pair": "57-75",
+          "reason": "Cầu 8d (40.8% năm 2026, 19/30d)",
+          "is_event": false
+        },
+        {
+          "pair": "23-32",
+          "reason": "Lót sự kiện hợp cầu (23: 5.0đ)",
+          "is_event": true
+        }
+      ],
+      "btd": {
+        "num": "39",
+        "score": 12.5,
+        "gan": 23,
+        "tong": "2",
+        "bo": "34",
+        "tags": [
+          "1-pos Chạm 3",
+          "Đầu 3 Thứ Sáu (9)",
+          "Đuôi 9 Thứ Sáu (7)",
+          "Tổng 2 (1 cầu 3d)",
+          "Tổng 2 gan 12d",
+          "Tổng 2 Thứ Sáu (6)",
+          "Tổng 2 sau 56",
+          "Bộ 34 Thứ Sáu (5)",
+          "Bộ 34 sau 56"
+        ]
+      },
+      "std": [
+        {
+          "num": "39",
+          "score": 12.5,
+          "gan": 23,
+          "tong": "2",
+          "bo": "34"
+        },
+        {
+          "num": "93",
+          "score": 11.5,
+          "gan": 40,
+          "tong": "2",
+          "bo": "34"
+        }
+      ],
+      "tong_de": [
+        {
+          "digit": "2",
+          "score": 8.75,
+          "cur": 12,
+          "max13": 64,
+          "reasons": [
+            "1 cầu 3d",
+            "Thứ Sáu 6/51",
+            "gan 12d/64d",
+            "sau 56"
+          ]
+        },
+        {
+          "digit": "3",
+          "score": 6.15,
+          "cur": 6,
+          "max13": 67,
+          "reasons": [
+            "Thứ Sáu 7/51",
+            "sau 56"
+          ]
+        },
+        {
+          "digit": "1",
+          "score": 6.1,
+          "cur": 0,
+          "max13": 63,
+          "reasons": [
+            "1 cầu 3d",
+            "Thứ Sáu 8/51"
+          ]
+        },
+        {
+          "digit": "4",
+          "score": 5.65,
+          "cur": 1,
+          "max13": 56,
+          "reasons": [
+            "Thứ Sáu 7/51",
+            "sau 56"
+          ]
+        }
+      ],
+      "dau_de": [
+        "5",
+        "6",
+        "3",
+        "8"
+      ],
+      "duoi_de": [
+        "4",
+        "5",
+        "0",
+        "3"
+      ],
+      "cang_top": [
+        {
+          "digit": "5",
+          "score": 11.2,
+          "cur": 49,
+          "max13": 62,
+          "reasons": [
+            "3 cầu 3d",
+            "gan 49d/62d"
+          ]
+        },
+        {
+          "digit": "4",
+          "score": 8.95,
+          "cur": 2,
+          "max13": 80,
+          "reasons": [
+            "Thứ Sáu 7/51",
+            "1 cầu 3d",
+            "sau 56"
+          ]
+        },
+        {
+          "digit": "0",
+          "score": 8.55,
+          "cur": 11,
+          "max13": 59,
+          "reasons": [
+            "1 cầu 3d",
+            "gan 11d/59d",
+            "sau 56"
+          ]
+        },
+        {
+          "digit": "8",
+          "score": 7.25,
+          "cur": 13,
+          "max13": 48,
+          "reasons": [
+            "1 cầu 3d",
+            "gan 13d/48d",
+            "sau 56"
+          ]
+        }
+      ],
+      "cang_3_combos": [
+        "539",
+        "584",
+        "565",
+        "575",
+        "439",
+        "484",
+        "465",
+        "039",
+        "093",
+        "839"
+      ],
+      "dan_26_de": [
+        "39",
+        "84",
+        "65",
+        "75",
+        "20",
+        "93",
+        "57",
+        "60",
+        "10",
+        "54",
+        "51",
+        "04",
+        "56",
+        "35",
+        "85",
+        "34",
+        "15",
+        "83",
+        "59",
+        "67",
+        "66",
+        "53",
+        "48",
+        "02",
+        "01",
+        "38"
+      ],
+      "core_10_de": [
+        "39",
+        "84",
+        "65",
+        "75",
+        "20",
+        "93",
+        "57",
+        "60",
+        "10",
+        "54"
+      ],
+      "lot_16_de": [
+        "51",
+        "04",
+        "56",
+        "35",
+        "85",
+        "34",
+        "15",
+        "83",
+        "59",
+        "67",
+        "66",
+        "53",
+        "48",
+        "02",
+        "01",
+        "38"
+      ],
+      "dan_26_detail": [
+        {
+          "num": "39",
+          "score": 12.5,
+          "gan": 23,
+          "tong": "2",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "84",
+          "score": 12.5,
+          "gan": 191,
+          "tong": "2",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "65",
+          "score": 12.0,
+          "gan": 37,
+          "tong": "1",
+          "bo": "01",
+          "is_event": false
+        },
+        {
+          "num": "75",
+          "score": 11.5,
+          "gan": 57,
+          "tong": "2",
+          "bo": "02",
+          "is_event": true
+        },
+        {
+          "num": "20",
+          "score": 11.5,
+          "gan": 20,
+          "tong": "2",
+          "bo": "02",
+          "is_event": false
+        },
+        {
+          "num": "93",
+          "score": 11.5,
+          "gan": 40,
+          "tong": "2",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "57",
+          "score": 11.5,
+          "gan": 54,
+          "tong": "2",
+          "bo": "02",
+          "is_event": false
+        },
+        {
+          "num": "60",
+          "score": 11.0,
+          "gan": 34,
+          "tong": "6",
+          "bo": "01",
+          "is_event": false
+        },
+        {
+          "num": "10",
+          "score": 10.5,
+          "gan": 146,
+          "tong": "1",
+          "bo": "01",
+          "is_event": true
+        },
+        {
+          "num": "54",
+          "score": 10.0,
+          "gan": 42,
+          "tong": "9",
+          "bo": "04",
+          "is_event": false
+        },
+        {
+          "num": "51",
+          "score": 9.5,
+          "gan": 14,
+          "tong": "6",
+          "bo": "01",
+          "is_event": true
+        },
+        {
+          "num": "04",
+          "score": 9.5,
+          "gan": 22,
+          "tong": "4",
+          "bo": "04",
+          "is_event": true
+        },
+        {
+          "num": "56",
+          "score": 9.5,
+          "gan": 0,
+          "tong": "1",
+          "bo": "01",
+          "is_event": false
+        },
+        {
+          "num": "35",
+          "score": 9.5,
+          "gan": 3,
+          "tong": "8",
+          "bo": "03",
+          "is_event": false
+        },
+        {
+          "num": "85",
+          "score": 9.5,
+          "gan": 16,
+          "tong": "3",
+          "bo": "03",
+          "is_event": false
+        },
+        {
+          "num": "34",
+          "score": 9.5,
+          "gan": 27,
+          "tong": "7",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "15",
+          "score": 9.5,
+          "gan": 36,
+          "tong": "6",
+          "bo": "01",
+          "is_event": false
+        },
+        {
+          "num": "83",
+          "score": 9.5,
+          "gan": 44,
+          "tong": "1",
+          "bo": "33",
+          "is_event": false
+        },
+        {
+          "num": "59",
+          "score": 9.5,
+          "gan": 55,
+          "tong": "4",
+          "bo": "04",
+          "is_event": false
+        },
+        {
+          "num": "67",
+          "score": 9.5,
+          "gan": 62,
+          "tong": "3",
+          "bo": "12",
+          "is_event": false
+        },
+        {
+          "num": "66",
+          "score": 9.5,
+          "gan": 70,
+          "tong": "2",
+          "bo": "11",
+          "is_event": false
+        },
+        {
+          "num": "53",
+          "score": 9.5,
+          "gan": 75,
+          "tong": "8",
+          "bo": "03",
+          "is_event": false
+        },
+        {
+          "num": "48",
+          "score": 9.5,
+          "gan": 246,
+          "tong": "2",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "02",
+          "score": 9.0,
+          "gan": 29,
+          "tong": "2",
+          "bo": "02",
+          "is_event": false
+        },
+        {
+          "num": "01",
+          "score": 9.0,
+          "gan": 56,
+          "tong": "1",
+          "bo": "01",
+          "is_event": false
+        },
+        {
+          "num": "38",
+          "score": 9.0,
+          "gan": 68,
+          "tong": "1",
+          "bo": "33",
+          "is_event": false
+        }
+      ],
+      "lo_traps": [
+        "12 (19d)",
+        "80 (14d)",
+        "68 (13d)",
+        "26 (12d)",
+        "30 (12d)"
+      ],
+      "de_traps": [
+        "98 (671d)",
+        "58 (576d)",
+        "31 (466d)",
+        "07 (462d)",
+        "27 (341d)",
+        "62 (330d)",
+        "74 (328d)",
+        "30 (309d)"
+      ]
     }
   },
   "history_audits": {
@@ -2745,44 +3247,47 @@
     ]
   },
   "report_all": {
-    "generated_at": "24/12/2026 23:51 UTC+7",
-    "target_date": "24/12/2026",
-    "target_date_iso": "2026-12-24",
-    "target_weekday": "Thứ Năm",
-    "target_station": "Hà Nội",
-    "baseline_btl": 23.78,
-    "baseline_stl": 41.91,
+    "generated_at": "25/12/2026 23:53 UTC+7",
+    "target_date": "25/12/2026",
+    "target_date_iso": "2026-12-25",
+    "target_weekday": "Thứ Sáu",
+    "target_station": "Hải Phòng",
+    "baseline_btl": 23.79,
+    "baseline_stl": 41.92,
     "used_events": true,
     "event_tiebreakers": {
       "lo": [
-        "39",
-        "43"
+        "23",
+        "33"
       ],
       "de": [
-        "13",
-        "34"
+        "04",
+        "10",
+        "51",
+        "75"
       ]
     },
     "btl": [
       {
-        "num": "39",
-        "score": 8.5,
-        "gan": 2,
+        "num": "54",
+        "score": 9.0,
+        "gan": 1,
         "tags": [
-          "Pascal ĐB+G1 (39)",
-          "Sau 22 13y (37.5%)",
-          "Sau 22 23+ (50.0%)",
-          "Nhịp chín (2d)",
-          "Nóng 30d (12x)"
+          "Vua Thứ Sáu 21/51 (41.2%)",
+          "BTL cầu 5d (29.2%)",
+          "STL cầu 7d",
+          "gan 1d",
+          "Nóng 30d (13x)"
         ]
       },
       {
-        "num": "49",
-        "score": 6.5,
+        "num": "39",
+        "score": 8.0,
         "gan": 3,
         "tags": [
-          "Sau 22 13y (35.4%)",
-          "Sau 22 23+ (43.8%)",
+          "Sau 56 13y (34.9%)",
+          "Sau 56 23+ (61.5%)",
+          "Bật Đầu câm 3",
           "Nhịp chín (3d)",
           "Nóng 30d (12x)"
         ]
@@ -2790,453 +3295,457 @@
     ],
     "stl": [
       {
+        "pair": "45-54",
+        "reason": "Trục BTL 54 (9.0đ, gan 1d)",
+        "is_event": false
+      },
+      {
         "pair": "39-93",
-        "reason": "Trục BTL 39 (8.5đ, gan 2d)",
+        "reason": "Trục BTL 39 (8.0đ, gan 3d)",
         "is_event": false
       },
       {
-        "pair": "49-94",
-        "reason": "Trục BTL 49 (6.5đ, gan 3d)",
+        "pair": "57-75",
+        "reason": "Cầu 8d (40.8% năm 2026, 19/30d)",
         "is_event": false
       },
       {
-        "pair": "55-55",
-        "reason": "Cầu 8d (37.8% năm 2026, 12/30d)",
-        "is_event": false
-      },
-      {
-        "pair": "34-43",
-        "reason": "Lót sự kiện hợp cầu (43: 4.5đ)",
+        "pair": "23-32",
+        "reason": "Lót sự kiện hợp cầu (23: 5.0đ)",
         "is_event": true
       }
     ],
     "btd": {
-      "num": "04",
+      "num": "39",
       "score": 12.5,
-      "gan": 21,
-      "tong": "4",
-      "bo": "04",
+      "gan": 23,
+      "tong": "2",
+      "bo": "34",
       "tags": [
-        "1-pos Chạm 4",
-        "Chạm 0 (4d)",
-        "1-pos Chạm 0",
-        "Đuôi 4 gan 21d",
-        "Đuôi 4 Thứ Năm (7)",
-        "Tổng 4 (1 cầu 3d)",
-        "Tổng 4 Thứ Năm (7)",
-        "Tổng 4 sau 22",
-        "Bộ 04 Thứ Năm (6)"
+        "1-pos Chạm 3",
+        "Đầu 3 Thứ Sáu (9)",
+        "Đuôi 9 Thứ Sáu (7)",
+        "Tổng 2 (1 cầu 3d)",
+        "Tổng 2 gan 12d",
+        "Tổng 2 Thứ Sáu (6)",
+        "Tổng 2 sau 56",
+        "Bộ 34 Thứ Sáu (5)",
+        "Bộ 34 sau 56"
       ]
     },
     "std": [
       {
-        "num": "04",
+        "num": "39",
         "score": 12.5,
-        "gan": 21,
-        "tong": "4",
-        "bo": "04"
+        "gan": 23,
+        "tong": "2",
+        "bo": "34"
       },
       {
-        "num": "40",
-        "score": 10.5,
-        "gan": 230,
-        "tong": "4",
-        "bo": "04"
+        "num": "93",
+        "score": 11.5,
+        "gan": 40,
+        "tong": "2",
+        "bo": "34"
       }
     ],
     "tong_de": [
       {
-        "digit": "0",
-        "score": 10.45,
-        "cur": 6,
-        "max13": 67,
-        "reasons": [
-          "3 cầu 3d",
-          "sau 22"
-        ]
-      },
-      {
-        "digit": "4",
-        "score": 8.65,
-        "cur": 0,
-        "max13": 56,
-        "reasons": [
-          "1 cầu 3d",
-          "Thứ Năm 7/50",
-          "sau 22"
-        ]
-      },
-      {
         "digit": "2",
-        "score": 7.05,
-        "cur": 11,
+        "score": 8.75,
+        "cur": 12,
         "max13": 64,
         "reasons": [
-          "Thứ Năm 9/50",
-          "sau 22"
+          "1 cầu 3d",
+          "Thứ Sáu 6/51",
+          "gan 12d/64d",
+          "sau 56"
         ]
       },
       {
         "digit": "3",
-        "score": 5.0,
-        "cur": 5,
+        "score": 6.15,
+        "cur": 6,
         "max13": 67,
         "reasons": [
-          "sau 22"
+          "Thứ Sáu 7/51",
+          "sau 56"
+        ]
+      },
+      {
+        "digit": "1",
+        "score": 6.1,
+        "cur": 0,
+        "max13": 63,
+        "reasons": [
+          "1 cầu 3d",
+          "Thứ Sáu 8/51"
+        ]
+      },
+      {
+        "digit": "4",
+        "score": 5.65,
+        "cur": 1,
+        "max13": 56,
+        "reasons": [
+          "Thứ Sáu 7/51",
+          "sau 56"
         ]
       }
     ],
     "dau_de": [
+      "5",
       "6",
       "3",
-      "8",
-      "5"
+      "8"
     ],
     "duoi_de": [
-      "3",
       "4",
       "5",
-      "0"
+      "0",
+      "3"
     ],
     "cang_top": [
       {
-        "digit": "1",
-        "score": 12.25,
-        "cur": 14,
-        "max13": 50,
+        "digit": "5",
+        "score": 11.2,
+        "cur": 49,
+        "max13": 62,
         "reasons": [
-          "Thứ Năm 7/50",
-          "2 cầu 3d",
-          "gan 14d/50d",
-          "sau 22"
+          "3 cầu 3d",
+          "gan 49d/62d"
         ]
       },
       {
-        "digit": "6",
-        "score": 9.95,
-        "cur": 0,
-        "max13": 63,
-        "reasons": [
-          "Thứ Năm 7/50",
-          "2 cầu 3d"
-        ]
-      },
-      {
-        "digit": "7",
-        "score": 7.85,
+        "digit": "4",
+        "score": 8.95,
         "cur": 2,
-        "max13": 63,
+        "max13": 80,
+        "reasons": [
+          "Thứ Sáu 7/51",
+          "1 cầu 3d",
+          "sau 56"
+        ]
+      },
+      {
+        "digit": "0",
+        "score": 8.55,
+        "cur": 11,
+        "max13": 59,
         "reasons": [
           "1 cầu 3d",
-          "sau 22"
+          "gan 11d/59d",
+          "sau 56"
         ]
       },
       {
         "digit": "8",
-        "score": 7.7,
-        "cur": 12,
+        "score": 7.25,
+        "cur": 13,
         "max13": 48,
         "reasons": [
-          "2 cầu 3d",
-          "gan 12d/48d"
+          "1 cầu 3d",
+          "gan 13d/48d",
+          "sau 56"
         ]
       }
     ],
     "cang_3_combos": [
-      "104",
-      "163",
-      "134",
-      "113",
-      "604",
-      "663",
-      "634",
-      "704",
-      "740",
-      "804"
+      "539",
+      "584",
+      "565",
+      "575",
+      "439",
+      "484",
+      "465",
+      "039",
+      "093",
+      "839"
     ],
     "dan_26_de": [
-      "04",
-      "63",
-      "34",
-      "13",
-      "37",
-      "68",
-      "73",
-      "40",
-      "86",
-      "54",
-      "36",
-      "95",
-      "03",
-      "90",
-      "84",
-      "64",
       "39",
+      "84",
+      "65",
+      "75",
+      "20",
       "93",
-      "45",
-      "43",
+      "57",
+      "60",
+      "10",
+      "54",
+      "51",
+      "04",
+      "56",
       "35",
+      "85",
+      "34",
+      "15",
       "83",
       "59",
-      "70",
-      "77",
-      "65"
+      "67",
+      "66",
+      "53",
+      "48",
+      "02",
+      "01",
+      "38"
     ],
     "core_10_de": [
-      "04",
-      "63",
-      "34",
-      "13",
-      "37",
-      "68",
-      "73",
-      "40",
-      "86",
+      "39",
+      "84",
+      "65",
+      "75",
+      "20",
+      "93",
+      "57",
+      "60",
+      "10",
       "54"
     ],
     "lot_16_de": [
-      "36",
-      "95",
-      "03",
-      "90",
-      "84",
-      "64",
-      "39",
-      "93",
-      "45",
-      "43",
+      "51",
+      "04",
+      "56",
       "35",
+      "85",
+      "34",
+      "15",
       "83",
       "59",
-      "70",
-      "77",
-      "65"
+      "67",
+      "66",
+      "53",
+      "48",
+      "02",
+      "01",
+      "38"
     ],
     "dan_26_detail": [
       {
-        "num": "04",
+        "num": "39",
         "score": 12.5,
-        "gan": 21,
-        "tong": "4",
-        "bo": "04",
-        "is_event": false
-      },
-      {
-        "num": "63",
-        "score": 11.5,
-        "gan": 63,
-        "tong": "9",
-        "bo": "13",
-        "is_event": false
-      },
-      {
-        "num": "34",
-        "score": 11.0,
-        "gan": 26,
-        "tong": "7",
+        "gan": 23,
+        "tong": "2",
         "bo": "34",
-        "is_event": true
-      },
-      {
-        "num": "13",
-        "score": 10.5,
-        "gan": 123,
-        "tong": "4",
-        "bo": "13",
-        "is_event": true
-      },
-      {
-        "num": "37",
-        "score": 10.5,
-        "gan": 6,
-        "tong": "0",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "68",
-        "score": 10.5,
-        "gan": 20,
-        "tong": "4",
-        "bo": "13",
-        "is_event": false
-      },
-      {
-        "num": "73",
-        "score": 10.5,
-        "gan": 87,
-        "tong": "0",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "40",
-        "score": 10.5,
-        "gan": 230,
-        "tong": "4",
-        "bo": "04",
-        "is_event": false
-      },
-      {
-        "num": "86",
-        "score": 10.0,
-        "gan": 31,
-        "tong": "4",
-        "bo": "13",
-        "is_event": false
-      },
-      {
-        "num": "54",
-        "score": 10.0,
-        "gan": 41,
-        "tong": "9",
-        "bo": "04",
-        "is_event": false
-      },
-      {
-        "num": "36",
-        "score": 9.5,
-        "gan": 184,
-        "tong": "9",
-        "bo": "13",
-        "is_event": false
-      },
-      {
-        "num": "95",
-        "score": 9.0,
-        "gan": 3,
-        "tong": "4",
-        "bo": "04",
-        "is_event": false
-      },
-      {
-        "num": "03",
-        "score": 9.0,
-        "gan": 5,
-        "tong": "3",
-        "bo": "03",
-        "is_event": false
-      },
-      {
-        "num": "90",
-        "score": 9.0,
-        "gan": 65,
-        "tong": "9",
-        "bo": "04",
         "is_event": false
       },
       {
         "num": "84",
-        "score": 9.0,
-        "gan": 190,
+        "score": 12.5,
+        "gan": 191,
         "tong": "2",
         "bo": "34",
         "is_event": false
       },
       {
-        "num": "64",
-        "score": 9.0,
-        "gan": 234,
-        "tong": "0",
-        "bo": "14",
+        "num": "65",
+        "score": 12.0,
+        "gan": 37,
+        "tong": "1",
+        "bo": "01",
         "is_event": false
       },
       {
-        "num": "39",
-        "score": 8.5,
-        "gan": 22,
+        "num": "75",
+        "score": 11.5,
+        "gan": 57,
         "tong": "2",
-        "bo": "34",
+        "bo": "02",
+        "is_event": true
+      },
+      {
+        "num": "20",
+        "score": 11.5,
+        "gan": 20,
+        "tong": "2",
+        "bo": "02",
         "is_event": false
       },
       {
         "num": "93",
-        "score": 8.5,
-        "gan": 39,
+        "score": 11.5,
+        "gan": 40,
         "tong": "2",
         "bo": "34",
         "is_event": false
       },
       {
-        "num": "45",
-        "score": 8.5,
-        "gan": 118,
+        "num": "57",
+        "score": 11.5,
+        "gan": 54,
+        "tong": "2",
+        "bo": "02",
+        "is_event": false
+      },
+      {
+        "num": "60",
+        "score": 11.0,
+        "gan": 34,
+        "tong": "6",
+        "bo": "01",
+        "is_event": false
+      },
+      {
+        "num": "10",
+        "score": 10.5,
+        "gan": 146,
+        "tong": "1",
+        "bo": "01",
+        "is_event": true
+      },
+      {
+        "num": "54",
+        "score": 10.0,
+        "gan": 42,
         "tong": "9",
         "bo": "04",
         "is_event": false
       },
       {
-        "num": "43",
-        "score": 8.5,
-        "gan": 126,
-        "tong": "7",
-        "bo": "34",
+        "num": "51",
+        "score": 9.5,
+        "gan": 14,
+        "tong": "6",
+        "bo": "01",
+        "is_event": true
+      },
+      {
+        "num": "04",
+        "score": 9.5,
+        "gan": 22,
+        "tong": "4",
+        "bo": "04",
+        "is_event": true
+      },
+      {
+        "num": "56",
+        "score": 9.5,
+        "gan": 0,
+        "tong": "1",
+        "bo": "01",
         "is_event": false
       },
       {
         "num": "35",
-        "score": 8.0,
-        "gan": 2,
+        "score": 9.5,
+        "gan": 3,
         "tong": "8",
         "bo": "03",
         "is_event": false
       },
       {
+        "num": "85",
+        "score": 9.5,
+        "gan": 16,
+        "tong": "3",
+        "bo": "03",
+        "is_event": false
+      },
+      {
+        "num": "34",
+        "score": 9.5,
+        "gan": 27,
+        "tong": "7",
+        "bo": "34",
+        "is_event": false
+      },
+      {
+        "num": "15",
+        "score": 9.5,
+        "gan": 36,
+        "tong": "6",
+        "bo": "01",
+        "is_event": false
+      },
+      {
         "num": "83",
-        "score": 8.0,
-        "gan": 43,
+        "score": 9.5,
+        "gan": 44,
         "tong": "1",
         "bo": "33",
         "is_event": false
       },
       {
         "num": "59",
-        "score": 8.0,
-        "gan": 54,
+        "score": 9.5,
+        "gan": 55,
         "tong": "4",
         "bo": "04",
         "is_event": false
       },
       {
-        "num": "70",
-        "score": 8.0,
-        "gan": 155,
-        "tong": "7",
+        "num": "67",
+        "score": 9.5,
+        "gan": 62,
+        "tong": "3",
+        "bo": "12",
+        "is_event": false
+      },
+      {
+        "num": "66",
+        "score": 9.5,
+        "gan": 70,
+        "tong": "2",
+        "bo": "11",
+        "is_event": false
+      },
+      {
+        "num": "53",
+        "score": 9.5,
+        "gan": 75,
+        "tong": "8",
+        "bo": "03",
+        "is_event": false
+      },
+      {
+        "num": "48",
+        "score": 9.5,
+        "gan": 246,
+        "tong": "2",
+        "bo": "34",
+        "is_event": false
+      },
+      {
+        "num": "02",
+        "score": 9.0,
+        "gan": 29,
+        "tong": "2",
         "bo": "02",
         "is_event": false
       },
       {
-        "num": "77",
-        "score": 7.5,
-        "gan": 14,
-        "tong": "4",
-        "bo": "22",
+        "num": "01",
+        "score": 9.0,
+        "gan": 56,
+        "tong": "1",
+        "bo": "01",
         "is_event": false
       },
       {
-        "num": "65",
-        "score": 7.5,
-        "gan": 36,
+        "num": "38",
+        "score": 9.0,
+        "gan": 68,
         "tong": "1",
-        "bo": "01",
+        "bo": "33",
         "is_event": false
       }
     ],
     "lo_traps": [
-      "12 (18d)",
-      "80 (13d)",
-      "53 (12d)",
-      "68 (12d)"
+      "12 (19d)",
+      "80 (14d)",
+      "68 (13d)",
+      "26 (12d)",
+      "30 (12d)"
     ],
     "de_traps": [
-      "98 (670d)",
-      "58 (575d)",
-      "31 (465d)",
-      "07 (461d)",
-      "27 (340d)",
-      "62 (329d)",
-      "74 (327d)",
-      "30 (308d)"
+      "98 (671d)",
+      "58 (576d)",
+      "31 (466d)",
+      "07 (462d)",
+      "27 (341d)",
+      "62 (330d)",
+      "74 (328d)",
+      "30 (309d)"
     ]
   },
   "schedule": [
