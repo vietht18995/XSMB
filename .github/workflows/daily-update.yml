@@ -2,20 +2,21 @@ name: XSMB Daily 4-Slot Automation
 
 on:
   schedule:
-    # 07:00 UTC+7 (00:00 UTC) — /analysisnewxs (Phân tích thuần thống kê 6 trụ cột v2)
-    - cron: '0 0 * * *'
-    # 16:00 UTC+7 (09:00 UTC) — /analysisnewevent (Quét RSS thời sự hôm nay & lọc số)
-    - cron: '0 9 * * *'
-    # 16:45 UTC+7 (09:45 UTC) — /reportallxs (Chốt cuối cùng 8 hạng mục + 26 số đề)
-    - cron: '45 9 * * *'
-    # 19:00 UTC+7 (12:00 UTC) — /updatenewxs (Lấy KQ mới nhất, đối soát & rebuild web)
-    - cron: '0 12 * * *'
-    # 19:20 UTC+7 (12:20 UTC) — Dự phòng /updatenewxs nếu xoso.com.vn cập nhật chậm
-    - cron: '20 12 * * *'
+    # Dịch lệch khỏi phút :00 UTC để giảm tắc hàng đợi GitHub Actions (dự phòng khi không dùng cron-job.org)
+    # 07:07 UTC+7 (00:07 UTC) — /analysisnewxs (Phân tích thuần thống kê 6 trụ cột v2)
+    - cron: '7 0 * * *'
+    # 16:07 UTC+7 (09:07 UTC) — /analysisnewevent (Quét RSS thời sự hôm nay & lọc số)
+    - cron: '7 9 * * *'
+    # 16:43 UTC+7 (09:43 UTC) — /reportallxs (Chốt cuối cùng 8 hạng mục + 26 số đề)
+    - cron: '43 9 * * *'
+    # 19:03 UTC+7 (12:03 UTC) — /updatenewxs (Lấy KQ mới nhất, đối soát & rebuild web)
+    - cron: '3 12 * * *'
+    # 19:23 UTC+7 (12:23 UTC) — Dự phòng /updatenewxs nếu xoso.com.vn cập nhật chậm
+    - cron: '23 12 * * *'
   workflow_dispatch:
     inputs:
       step:
-        description: 'Chọn bước muốn chạy ngay'
+        description: 'Chọn bước muốn chạy ngay (chạy tức thì, không trễ cron)'
         required: true
         default: 'all'
         type: choice
@@ -53,21 +54,24 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             STEP="${{ inputs.step }}"
+            EXTRA_FLAG=""
           else
+            EXTRA_FLAG="--from-schedule"
             case "${{ github.event.schedule }}" in
-              "0 0 * * *")   STEP="analysisnewxs" ;;
-              "0 9 * * *")   STEP="analysisnewevent" ;;
-              "45 9 * * *")  STEP="reportallxs" ;;
-              "0 12 * * *")  STEP="updatenewxs" ;;
-              "20 12 * * *") STEP="updatenewxs" ;;
+              "7 0 * * *")   STEP="analysisnewxs" ;;
+              "7 9 * * *")   STEP="analysisnewevent" ;;
+              "43 9 * * *")  STEP="reportallxs" ;;
+              "3 12 * * *")  STEP="updatenewxs" ;;
+              "23 12 * * *") STEP="updatenewxs" ;;
               *)             STEP="updatenewxs" ;;
             esac
           fi
           echo "step=${STEP}" >> "$GITHUB_OUTPUT"
-          echo "[*] Scheduled step: ${STEP}"
+          echo "extra_flag=${EXTRA_FLAG}" >> "$GITHUB_OUTPUT"
+          echo "[*] Trigger: ${{ github.event_name }} | Step: ${STEP} ${EXTRA_FLAG}"
 
       - name: Run XSMB daily pipeline (${{ steps.resolve.outputs.step }})
-        run: python3 scripts/daily_pipeline.py --step "${{ steps.resolve.outputs.step }}"
+        run: python3 scripts/daily_pipeline.py --step "${{ steps.resolve.outputs.step }}" ${{ steps.resolve.outputs.extra_flag }}
 
       - name: Publish Markdown report to Job Summary
         run: |
@@ -87,10 +91,10 @@ jobs:
         id: commit
         run: |
           STEP="${{ steps.resolve.outputs.step }}"
-          # Với lịch dự phòng 19:20, bỏ qua nếu JSON kết quả không có kỳ mới
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "20 12 * * *" ]; then
+          # Với lịch dự phòng 19:23, bỏ qua nếu JSON kết quả không có kỳ mới
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 12 * * *" ]; then
             if git diff --quiet data/xsmb_2014_2026_cache.json; then
-              echo "Kỳ quay đã được cập nhật lúc 19:00 — bỏ qua commit dự phòng."
+              echo "Kỳ quay đã được cập nhật trước đó — bỏ qua commit dự phòng."
               echo "pushed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -98,7 +102,7 @@ jobs:
 
           git add data/xsmb_2014_2026_cache.json data/daily_state.json docs/daily/ index.html
           if git diff --cached --quiet; then
-            echo "Không có thay đổi mới — bỏ qua commit."
+            echo "Không có thay đổi mới (hoặc đã bỏ qua chạy trùng/chạy trễ) — bỏ qua commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi

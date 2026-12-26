@@ -878,6 +878,43 @@ def step_updatenewxs(state: dict):
     }
 
 
+def resolve_target_date_iso(target_arg: str = None) -> str:
+    if target_arg:
+        return datetime.date.fromisoformat(target_arg).isoformat()
+    draws = eng.load_draws(CACHE_PATH)
+    last_date = datetime.date.fromisoformat(draws[-1]["date_iso"])
+    return (last_date + datetime.timedelta(days=1)).isoformat()
+
+
+def should_skip_scheduled_step(step: str, state: dict, target_arg: str = None) -> str:
+    """Trả về lý do bỏ qua nếu cron GitHub chạy trễ/chạy trùng; ngược lại trả về chuỗi rỗng."""
+    now = now_vn()
+    today_iso = now.date().isoformat()
+
+    if step == "updatenewxs":
+        draws = eng.load_draws(CACHE_PATH)
+        if draws and draws[-1]["date_iso"] >= today_iso:
+            return f"Kỳ {today_iso} đã được đồng bộ trước đó — bỏ qua /updatenewxs trùng từ schedule."
+        return ""
+
+    if step in ("analysisnewxs", "analysisnewevent", "reportallxs"):
+        target_iso = resolve_target_date_iso(target_arg)
+        prev = state.get("steps", {}).get(step, {})
+        if prev.get("target_date_iso") == target_iso and prev.get("status") == "ok":
+            return f"Bước /{step} đã chạy xong cho kỳ {target_iso} ({prev.get('last_run', '')}) — bỏ qua chạy trùng từ schedule."
+
+        if step in ("analysisnewevent", "reportallxs"):
+            past_draw = (today_iso > target_iso) or (
+                today_iso == target_iso and (now.hour, now.minute) >= (18, 15)
+            )
+            if past_draw:
+                return (
+                    f"Đã qua 18:15 giờ quay kỳ {target_iso} (hiện tại {now.strftime('%d/%m/%Y %H:%M UTC+7')}) "
+                    f"— bỏ qua /{step} chạy trễ từ schedule để không ghi đè chốt sau giờ quay."
+                )
+    return ""
+
+
 def main():
     parser = argparse.ArgumentParser(description="Chạy quy trình XSMB tự động theo 4 khung giờ (UTC+7)")
     parser.add_argument(
@@ -888,9 +925,20 @@ def main():
     )
     parser.add_argument("--target", default=None, help="Ngày mục tiêu (YYYY-MM-DD), mặc định tự xác định")
     parser.add_argument("--no-dashboard", action="store_true", help="Không dựng lại index.html")
+    parser.add_argument(
+        "--from-schedule",
+        action="store_true",
+        help="Bật lớp chống ghi đè / chống chạy trùng khi được gọi từ GitHub Actions schedule",
+    )
     args = parser.parse_args()
 
     state = load_state()
+
+    if args.from_schedule and args.step != "all":
+        skip_reason = should_skip_scheduled_step(args.step, state, args.target)
+        if skip_reason:
+            print(f"[SKIP] {skip_reason}")
+            return
 
     if args.step == "updatenewxs":
         step_updatenewxs(state)
@@ -899,6 +947,10 @@ def main():
     elif args.step == "analysisnewevent":
         step_analysisnewevent(state, args.target)
     elif args.step == "reportallxs":
+        target_iso = resolve_target_date_iso(args.target)
+        if state.get("analysis_event", {}).get("target_date_iso") != target_iso:
+            print(f"[*] Chưa có dữ liệu sự kiện kỳ {target_iso} — tự động chạy bù /analysisnewevent trước khi chốt...")
+            step_analysisnewevent(state, args.target)
         step_reportallxs(state, args.target)
     elif args.step == "all":
         step_updatenewxs(state)
