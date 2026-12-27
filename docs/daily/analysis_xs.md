@@ -1,62 +1,62 @@
 # PHÂN TÍCH DỮ LIỆU XSMB THUẦN THỐNG KÊ (`/analysisnewxs` — 07:00 UTC+7)
-- **Thời gian chạy:** `26/12/2026 11:38 UTC+7`
-- **Mục tiêu:** **Thứ Bảy 26/12/2026 — Đài Nam Định (`N=51`)**
-- **Kỳ gần nhất:** `25/12/2026` (`Thứ 6`) — ĐB **`18716`** (Đề `16`, Càng `7`, Tổng `7`, Bộ `11`) | G1 `23648`
+- **Thời gian chạy:** `27/12/2026 12:28 UTC+7`
+- **Mục tiêu:** **Chủ Nhật 27/12/2026 — Đài Thái Bình (`N=51`)**
+- **Kỳ gần nhất:** `26/12/2026` (`Thứ 7`) — ĐB **`89936`** (Đề `36`, Càng `9`, Tổng `9`, Bộ `13`) | G1 `48963`
 - **Nền xác suất thực tế `2026`:** BTL **`23.79%`** | STL **`41.92%`** | Đề 1 số `1%` | 3 Càng 1 số `0.1%`
 
 ## 1. Tín Hiệu 6 Trụ Cột Thực Chứng v2
-- **Trụ 1 (Câm Đầu/Đuôi):** Đầu câm: `Không` | Đuôi câm: `0, 4`
-- **Trụ 2 (Pascal & Cầu kẹp):** Pascal `ĐB+G1` -> **`54`** (`STL 45-54`, `2026`: `169/354 = 47.74%`) | Cầu kẹp: `78-87, 13-31`
-- **Trụ 3 (Cầu 107 vị trí):** Top STL: `78-87(7d), 08-80(7d)` | Chạm `>=4d`: `4(1), 6(1), 7(1), 0(1)` | Tổng `>=3d`: `0, 2, 4, 7, 8` | Càng `>=3d`: `0, 2, 3, 5, 7, 9`
-- **Trụ 4 (Bạc nhớ sau Đề `16`):** `13y` Top Lô `39, 48, 17, 31, 85`, Tổng `5, 7, 9` | `23+` Top Lô `45, 84, 47, 92, 48`, Tổng `5, 3, 4`
-- **Trụ 5 (Hồ sơ Đài Nam Định — Thứ Bảy):** Top Lô `94, 68, 48, 14, 52` | Top STL `68-86, 48-84, 49-94, 19-91` | Top Tổng `5, 4, 3, 0` | Top Càng `8, 4, 2, 7`
-- **Trụ 6 (Gan đỉnh — kèm Max 13 năm):** Tổng Gan: `9(43d/53d), 2(13d/64d), 5(10d/58d)` | Càng Gan: `5(50d/62d), 9(15d/69d), 8(14d/48d)`
+- **Trụ 1 (Câm Đầu/Đuôi):** Đầu câm: `Không` | Đuôi câm: `7`
+- **Trụ 2 (Pascal & Cầu kẹp):** Pascal `ĐB+G1` -> **`62`** (`STL 26-62`, `2026`: `169/355 = 47.61%`) | Cầu kẹp: `23-32, 88-88, 57-75, 57-75, 45-54, 27-72`
+- **Trụ 3 (Cầu 107 vị trí):** Top STL: `09-90(8d), 02-20(8d), 07-70(7d), 17-71(7d), 01-10(7d)` | Chạm `>=4d`: `0(3), 4(2), 7(1), 9(1), 1(1)` | Tổng `>=3d`: `1, 2, 3, 4` | Càng `>=3d`: `1, 2, 3, 4`
+- **Trụ 4 (Bạc nhớ sau Đề `36`):** `13y` Top Lô `43, 21, 63, 83, 11`, Tổng `0, 8, 1` | `23+` Top Lô `45, 80, 43, 63, 83`, Tổng `8, 1, 9`
+- **Trụ 5 (Hồ sơ Đài Thái Bình — Chủ Nhật):** Top Lô `38, 03, 17, 04, 91` | Top STL `04-40, 03-30, 48-84, 34-43` | Top Tổng `0, 6, 1, 3` | Top Càng `9, 6, 3, 4`
+- **Trụ 6 (Gan đỉnh — kèm Max 13 năm):** Tổng Gan: `2(14d/64d), 5(11d/58d), 6(10d/66d)` | Càng Gan: `5(51d/62d), 8(15d/48d), 0(13d/59d)`
 
 ## 2. Top 15 Ứng Viên Lô (Lọc Lô Gan `< 12d`)
 | # | Số | Điểm | Gan | 15d/30d | Tín hiệu hội tụ |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | **`31`** | `8.0` | `10d` | `4/10` | Thứ Bảy tốt (31.4%), Cầu kẹp, Sau 16 13y (34.0%), Sau 16 23+ (40.0%), Nóng 30d (10x) |
-| 2 | **`04`** | `7.5` | `3d` | `7/18` | Thứ Bảy tốt (33.3%), Sau 16 23+ (40.0%), Bật Đuôi câm 4, Nhịp chín (3d), Nóng 30d (18x) |
-| 3 | **`48`** | `7.0` | `0d` | `5/9` | Vua Thứ Bảy 19/51 (37.3%), Sau 16 13y (36.2%), Sau 16 23+ (40.0%) |
-| 4 | **`94`** | `6.0` | `1d` | `8/11` | Vua Thứ Bảy 20/51 (39.2%), Bật Đuôi câm 4, gan 1d, Nóng 30d (11x) |
-| 5 | **`14`** | `6.0` | `3d` | `6/9` | Vua Thứ Bảy 19/51 (37.3%), Bật Đuôi câm 4, Nhịp chín (3d) |
-| 6 | **`43`** | `6.0` | `5d` | `4/11` | Thứ Bảy tốt (33.3%), Sau 16 23+ (40.0%), Nhịp chín (5d), Nóng 30d (11x) |
-| 7 | **`54`** | `6.0` | `2d` | `7/12` | Pascal ĐB+G1 (54), Bật Đuôi câm 4, Nhịp chín (2d), Nóng 30d (12x) |
-| 8 | **`75`** | `6.0` | `2d` | `4/8` | BTL cầu 5d (27.7%), Sau 16 23+ (40.0%), Nhịp chín (2d) |
-| 9 | **`91`** | `5.5` | `1d` | `4/7` | Vua Thứ Bảy 18/51 (35.3%), Sau 16 23+ (40.0%), gan 1d |
-| 10 | **`08`** | `5.5` | `0d` | `9/13` | BTL cầu 5d (24.6%), STL cầu 7d, Nóng 30d (13x) |
-| 11 | **`17`** | `5.5` | `7d` | `2/6` | Sau 16 13y (34.0%), Sau 16 23+ (40.0%), Nhịp chín (7d) |
-| 12 | **`40`** | `5.5` | `7d` | `3/9` | BTL cầu 5d (24.0%), Bật Đuôi câm 0, Nhịp chín (7d) |
-| 13 | **`57`** | `5.0` | `2d` | `3/6` | Thứ Bảy tốt (33.3%), Sau 16 23+ (40.0%), Nhịp chín (2d) |
-| 14 | **`27`** | `5.0` | `4d` | `4/6` | Thứ Bảy tốt (33.3%), Sau 16 23+ (40.0%), Nhịp chín (4d) |
-| 15 | **`78`** | `5.0` | `2d` | `4/8` | STL cầu 7d, Cầu kẹp, Nhịp chín (2d) |
+| 1 | **`04`** | `8.0` | `4d` | `7/18` | Vua Chủ Nhật 19/51 (37.3%), BTL cầu 5d (22.5%), Nhịp chín (4d), Nóng 30d (18x) |
+| 2 | **`43`** | `8.0` | `6d` | `4/11` | Chủ Nhật tốt (31.4%), Sau 36 13y (39.7%), Sau 36 23+ (47.4%), Nhịp chín (6d), Nóng 30d (11x) |
+| 3 | **`97`** | `8.0` | `3d` | `9/16` | Chủ Nhật tốt (29.4%), BTL cầu 5d (29.3%), Bật Đuôi câm 7, Nhịp chín (3d), Nóng 30d (16x) |
+| 4 | **`17`** | `6.5` | `8d` | `2/6` | Vua Chủ Nhật 19/51 (37.3%), STL cầu 7d, Bật Đuôi câm 7 |
+| 5 | **`07`** | `6.5` | `1d` | `4/8` | BTL cầu 5d (22.3%), STL cầu 7d, Bật Đuôi câm 7, gan 1d |
+| 6 | **`10`** | `6.0` | `2d` | `3/5` | BTL cầu 5d (20.0%), STL cầu 7d, Nhịp chín (2d) |
+| 7 | **`21`** | `5.5` | `4d` | `3/7` | Sau 36 13y (38.1%), Sau 36 23+ (42.1%), Nhịp chín (4d) |
+| 8 | **`16`** | `5.0` | `0d` | `3/10` | Chủ Nhật tốt (29.4%), BTL cầu 5d (26.8%), Nóng 30d (10x) |
+| 9 | **`45`** | `5.0` | `2d` | `4/6` | Cầu kẹp, Sau 36 23+ (52.6%), Nhịp chín (2d) |
+| 10 | **`94`** | `5.0` | `2d` | `8/11` | BTL cầu 5d (20.6%), Nhịp chín (2d), Nóng 30d (11x) |
+| 11 | **`55`** | `5.0` | `3d` | `4/10` | BTL cầu 5d (25.4%), Nhịp chín (3d), Nóng 30d (10x) |
+| 12 | **`38`** | `4.5` | `1d` | `6/10` | Vua Chủ Nhật 21/51 (41.2%), gan 1d, Nóng 30d (10x) |
+| 13 | **`03`** | `4.5` | `1d` | `8/10` | Vua Chủ Nhật 20/51 (39.2%), gan 1d, Nóng 30d (10x) |
+| 14 | **`91`** | `4.5` | `2d` | `4/7` | Vua Chủ Nhật 18/51 (35.3%), Nhịp chín (2d) |
+| 15 | **`01`** | `4.5` | `2d` | `5/11` | STL cầu 7d, Nhịp chín (2d), Nóng 30d (11x) |
 
 ## 3. Top 26 Ứng Viên Đề Nhịp Ấm (Loại Đại Gan `>= 280d`)
 | # | Đề | Điểm | Tổng / Bộ | Gan Đề | Tín hiệu hội tụ |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | **`84`** | `13.5` | `T2 / Bộ 34` | `192d` | Chạm 4 (cầu 5d), 1-pos Chạm 8, Đầu 8 gan 17d, Đuôi 4 gan 23d, Đuôi 4 Thứ Bảy (8), Tổng 2 (1 cầu 3d), Tổng 2 gan 13d, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 2 | **`04`** | `13.0` | `T4 / Bộ 04` | `23d` | Chạm 4 (cầu 5d), Chạm 0 (4d), 1-pos Chạm 0, Đuôi 4 gan 23d, Đuôi 4 Thứ Bảy (8), Tổng 4 (1 cầu 3d), Tổng 4 Thứ Bảy (7), Bộ 04 Thứ Bảy (5) |
-| 3 | **`34`** | `12.5` | `T7 / Bộ 34` | `28d` | Chạm 4 (cầu 5d), Đuôi 4 gan 23d, Đầu 3 Thứ Bảy (8), Đuôi 4 Thứ Bảy (8), Tổng 7 (1 cầu 3d), Tổng 7 sau 16, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 4 | **`64`** | `12.0` | `T0 / Bộ 14` | `236d` | Chạm 4 (cầu 5d), Chạm 6 (4d), 1-pos Chạm 6, Đầu 6 gan 22d, Đuôi 4 gan 23d, Đuôi 4 Thứ Bảy (8), Tổng 0 (1 cầu 3d), Tổng 0 Thứ Bảy (6) |
-| 5 | **`68`** | `11.5` | `T4 / Bộ 13` | `22d` | 1-pos Chạm 8, Chạm 6 (4d), 1-pos Chạm 6, Đầu 6 gan 22d, Đuôi 8 gan 12d, Tổng 4 (1 cầu 3d), Tổng 4 Thứ Bảy (7), Bộ 13 sau 16 |
-| 6 | **`54`** | `11.0` | `T9 / Bộ 04` | `43d` | Chạm 4 (cầu 5d), Đuôi 4 gan 23d, Đầu 5 Thứ Bảy (6), Đuôi 4 Thứ Bảy (8), Tổng 9 gan 43d, Tổng 9 sau 16, Bộ 04 Thứ Bảy (5) |
-| 7 | **`40`** | `11.0` | `T4 / Bộ 04` | `232d` | Chạm 4 (cầu 5d), Chạm 0 (4d), 1-pos Chạm 0, Đuôi 0 gan 21d, Tổng 4 (1 cầu 3d), Tổng 4 Thứ Bảy (7), Bộ 04 Thứ Bảy (5) |
-| 8 | **`48`** | `11.0` | `T2 / Bộ 34` | `247d` | Chạm 4 (cầu 5d), 1-pos Chạm 8, Đuôi 8 gan 12d, Tổng 2 (1 cầu 3d), Tổng 2 gan 13d, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 9 | **`28`** | `10.5` | `T0 / Bộ 23` | `61d` | 1-pos Chạm 8, Đuôi 8 gan 12d, Đầu 2 Thứ Bảy (6), Tổng 0 (1 cầu 3d), Tổng 0 Thứ Bảy (6), Bộ 23 Thứ Bảy (10), Bộ 23 sau 16 |
-| 10 | **`90`** | `10.5` | `T9 / Bộ 04` | `67d` | 1-pos Chạm 9, Chạm 0 (4d), 1-pos Chạm 0, Đuôi 0 gan 21d, Đầu 9 Thứ Bảy (7), Tổng 9 gan 43d, Tổng 9 sau 16, Bộ 04 Thứ Bảy (5) |
-| 11 | **`87`** | `10.5` | `T5 / Bộ 23` | `74d` | Chạm 7 (4d), 1-pos Chạm 8, Đầu 8 gan 17d, Đuôi 7 Thứ Bảy (7), Tổng 5 Thứ Bảy (8), Tổng 5 sau 16, Bộ 23 Thứ Bảy (10), Bộ 23 sau 16 |
-| 12 | **`37`** | `10.0` | `T0 / Bộ 23` | `8d` | Chạm 7 (4d), Đầu 3 Thứ Bảy (8), Đuôi 7 Thứ Bảy (7), Tổng 0 (1 cầu 3d), Tổng 0 Thứ Bảy (6), Bộ 23 Thứ Bảy (10), Bộ 23 sau 16 |
-| 13 | **`20`** | `10.0` | `T2 / Bộ 02` | `21d` | Chạm 0 (4d), 1-pos Chạm 0, Đuôi 0 gan 21d, Đầu 2 Thứ Bảy (6), Tổng 2 (1 cầu 3d), Tổng 2 gan 13d, Bộ 02 sau 16 |
-| 14 | **`89`** | `10.0` | `T7 / Bộ 34` | `31d` | 1-pos Chạm 9, 1-pos Chạm 8, Đầu 8 gan 17d, Tổng 7 (1 cầu 3d), Tổng 7 sau 16, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 15 | **`86`** | `10.0` | `T4 / Bộ 13` | `33d` | Chạm 6 (4d), 1-pos Chạm 6, 1-pos Chạm 8, Đầu 8 gan 17d, Tổng 4 (1 cầu 3d), Tổng 4 Thứ Bảy (7), Bộ 13 sau 16 |
-| 16 | **`93`** | `10.0` | `T2 / Bộ 34` | `41d` | 1-pos Chạm 9, Đầu 9 Thứ Bảy (7), Đuôi 3 Thứ Bảy (9), Tổng 2 (1 cầu 3d), Tổng 2 gan 13d, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 17 | **`43`** | `10.0` | `T7 / Bộ 34` | `128d` | Chạm 4 (cầu 5d), Đuôi 3 Thứ Bảy (9), Tổng 7 (1 cầu 3d), Tổng 7 sau 16, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 18 | **`60`** | `9.5` | `T6 / Bộ 01` | `35d` | Chạm 0 (4d), 1-pos Chạm 0, Chạm 6 (4d), 1-pos Chạm 6, Đầu 6 gan 22d, Đuôi 0 gan 21d, Bộ 01 Thứ Bảy (5) |
-| 19 | **`78`** | `9.5` | `T5 / Bộ 23` | `36d` | Chạm 7 (4d), 1-pos Chạm 8, Đuôi 8 gan 12d, Tổng 5 Thứ Bảy (8), Tổng 5 sau 16, Bộ 23 Thứ Bảy (10), Bộ 23 sau 16 |
-| 20 | **`14`** | `9.5` | `T5 / Bộ 14` | `48d` | Chạm 4 (cầu 5d), Đuôi 4 gan 23d, Đầu 1 Thứ Bảy (8), Đuôi 4 Thứ Bảy (8), Tổng 5 Thứ Bảy (8), Tổng 5 sau 16 |
-| 21 | **`70`** | `9.5` | `T7 / Bộ 02` | `157d` | Chạm 7 (4d), Chạm 0 (4d), 1-pos Chạm 0, Đuôi 0 gan 21d, Tổng 7 (1 cầu 3d), Tổng 7 sau 16, Bộ 02 sau 16 |
-| 22 | **`82`** | `9.5` | `T0 / Bộ 23` | `262d` | 1-pos Chạm 8, Đầu 8 gan 17d, Đuôi 2 Thứ Bảy (8), Tổng 0 (1 cầu 3d), Tổng 0 Thứ Bảy (6), Bộ 23 Thứ Bảy (10), Bộ 23 sau 16 |
-| 23 | **`39`** | `9.0` | `T2 / Bộ 34` | `24d` | 1-pos Chạm 9, Đầu 3 Thứ Bảy (8), Tổng 2 (1 cầu 3d), Tổng 2 gan 13d, Bộ 34 Thứ Bảy (5), Bộ 34 sau 16 |
-| 24 | **`46`** | `9.0` | `T0 / Bộ 14` | `51d` | Chạm 4 (cầu 5d), Chạm 6 (4d), 1-pos Chạm 6, Tổng 0 (1 cầu 3d), Tổng 0 Thứ Bảy (6) |
-| 25 | **`63`** | `9.0` | `T9 / Bộ 13` | `65d` | Chạm 6 (4d), 1-pos Chạm 6, Đầu 6 gan 22d, Đuôi 3 Thứ Bảy (9), Tổng 9 gan 43d, Tổng 9 sau 16, Bộ 13 sau 16 |
-| 26 | **`73`** | `9.0` | `T0 / Bộ 23` | `89d` | Chạm 7 (4d), Đuôi 3 Thứ Bảy (9), Tổng 0 (1 cầu 3d), Tổng 0 Thứ Bảy (6), Bộ 23 Thứ Bảy (10), Bộ 23 sau 16 |
+| 1 | **`67`** | `13.0` | `T3 / Bộ 12` | `64d` | Chạm 7 (cầu 5d), 1-pos Chạm 7, Đầu 6 gan 23d, Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36, Bộ 12 Chủ Nhật (6), Bộ 12 sau 36 |
+| 2 | **`38`** | `12.5` | `T1 / Bộ 33` | `70d` | 1-pos Chạm 3, Đuôi 8 gan 13d, Đầu 3 Chủ Nhật (7), Đuôi 8 Chủ Nhật (9), Tổng 1 (1 cầu 3d), Tổng 1 Chủ Nhật (6), Tổng 1 sau 36, Bộ 33 Chủ Nhật (6), Bộ 33 sau 36 |
+| 3 | **`76`** | `12.5` | `T3 / Bộ 12` | `246d` | Chạm 7 (cầu 5d), 1-pos Chạm 7, Đầu 7 Chủ Nhật (6), Đuôi 6 Chủ Nhật (6), Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36, Bộ 12 Chủ Nhật (6), Bộ 12 sau 36 |
+| 4 | **`71`** | `11.5` | `T8 / Bộ 12` | `15d` | Chạm 1 (4d), Chạm 7 (cầu 5d), 1-pos Chạm 7, Đầu 7 Chủ Nhật (6), Tổng 8 Chủ Nhật (6), Tổng 8 sau 36, Bộ 12 Chủ Nhật (6), Bộ 12 sau 36 |
+| 5 | **`47`** | `11.0` | `T1 / Bộ 24` | `7d` | Chạm 4 (2 cầu 4d), Chạm 7 (cầu 5d), 1-pos Chạm 7, Tổng 1 (1 cầu 3d), Tổng 1 Chủ Nhật (6), Tổng 1 sau 36 |
+| 6 | **`10`** | `11.0` | `T1 / Bộ 01` | `148d` | Chạm 1 (4d), Chạm 0 (3 cầu 4d), Đuôi 0 gan 22d, Tổng 1 (1 cầu 3d), Tổng 1 Chủ Nhật (6), Tổng 1 sau 36, Bộ 01 sau 36 |
+| 7 | **`03`** | `10.5` | `T3 / Bộ 03` | `8d` | 1-pos Chạm 3, Chạm 0 (3 cầu 4d), Đầu 0 Chủ Nhật (6), Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36, Bộ 03 sau 36 |
+| 8 | **`83`** | `10.5` | `T1 / Bộ 33` | `46d` | 1-pos Chạm 3, Đầu 8 gan 18d, Tổng 1 (1 cầu 3d), Tổng 1 Chủ Nhật (6), Tổng 1 sau 36, Bộ 33 Chủ Nhật (6), Bộ 33 sau 36 |
+| 9 | **`17`** | `10.5` | `T8 / Bộ 12` | `55d` | Chạm 1 (4d), Chạm 7 (cầu 5d), 1-pos Chạm 7, Tổng 8 Chủ Nhật (6), Tổng 8 sau 36, Bộ 12 Chủ Nhật (6), Bộ 12 sau 36 |
+| 10 | **`01`** | `10.5` | `T1 / Bộ 01` | `58d` | Chạm 1 (4d), Chạm 0 (3 cầu 4d), Đầu 0 Chủ Nhật (6), Tổng 1 (1 cầu 3d), Tổng 1 Chủ Nhật (6), Tổng 1 sau 36, Bộ 01 sau 36 |
+| 11 | **`37`** | `10.0` | `T0 / Bộ 23` | `9d` | 1-pos Chạm 3, Chạm 7 (cầu 5d), 1-pos Chạm 7, Đầu 3 Chủ Nhật (7), Tổng 0 Chủ Nhật (8), Tổng 0 sau 36, Bộ 23 sau 36 |
+| 12 | **`08`** | `10.0` | `T8 / Bộ 03` | `13d` | Chạm 0 (3 cầu 4d), Đuôi 8 gan 13d, Đầu 0 Chủ Nhật (6), Đuôi 8 Chủ Nhật (9), Tổng 8 Chủ Nhật (6), Tổng 8 sau 36, Bộ 03 sau 36 |
+| 13 | **`12`** | `10.0` | `T3 / Bộ 12` | `27d` | Chạm 1 (4d), Đuôi 2 Chủ Nhật (6), Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36, Bộ 12 Chủ Nhật (6), Bộ 12 sau 36 |
+| 14 | **`21`** | `10.0` | `T3 / Bộ 12` | `30d` | Chạm 1 (4d), Đầu 2 Chủ Nhật (7), Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36, Bộ 12 Chủ Nhật (6), Bộ 12 sau 36 |
+| 15 | **`75`** | `10.0` | `T2 / Bộ 02` | `59d` | Chạm 5 (4d), Chạm 7 (cầu 5d), 1-pos Chạm 7, Đầu 7 Chủ Nhật (6), Tổng 2 (1 cầu 3d), Tổng 2 gan 14d |
+| 16 | **`88`** | `10.0` | `T6 / Bộ 33` | `80d` | Đầu 8 gan 18d, Đuôi 8 gan 13d, Đuôi 8 Chủ Nhật (9), Tổng 6 Chủ Nhật (6), Tổng 6 sau 36, Bộ 33 Chủ Nhật (6), Bộ 33 sau 36 |
+| 17 | **`73`** | `10.0` | `T0 / Bộ 23` | `90d` | 1-pos Chạm 3, Chạm 7 (cầu 5d), 1-pos Chạm 7, Đầu 7 Chủ Nhật (6), Tổng 0 Chủ Nhật (8), Tổng 0 sau 36, Bộ 23 sau 36 |
+| 18 | **`94`** | `10.0` | `T3 / Bộ 44` | `167d` | Chạm 4 (2 cầu 4d), Chạm 9 (4d), Đuôi 4 gan 24d, Đầu 9 Chủ Nhật (6), Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36 |
+| 19 | **`04`** | `9.5` | `T4 / Bộ 04` | `24d` | Chạm 0 (3 cầu 4d), Chạm 4 (2 cầu 4d), Đuôi 4 gan 24d, Đầu 0 Chủ Nhật (6), Tổng 4 (1 cầu 3d) |
+| 20 | **`60`** | `9.5` | `T6 / Bộ 01` | `36d` | Chạm 0 (3 cầu 4d), Đầu 6 gan 23d, Đuôi 0 gan 22d, Tổng 6 Chủ Nhật (6), Tổng 6 sau 36, Bộ 01 sau 36 |
+| 21 | **`80`** | `9.5` | `T8 / Bộ 03` | `123d` | Chạm 0 (3 cầu 4d), Đầu 8 gan 18d, Đuôi 0 gan 22d, Tổng 8 Chủ Nhật (6), Tổng 8 sau 36, Bộ 03 sau 36 |
+| 22 | **`79`** | `9.0` | `T6 / Bộ 24` | `10d` | Chạm 7 (cầu 5d), 1-pos Chạm 7, Chạm 9 (4d), Đầu 7 Chủ Nhật (6), Tổng 6 Chủ Nhật (6), Tổng 6 sau 36 |
+| 23 | **`85`** | `9.0` | `T3 / Bộ 03` | `18d` | Chạm 5 (4d), Đầu 8 gan 18d, Tổng 3 (1 cầu 3d), Tổng 3 Chủ Nhật (6), Tổng 3 sau 36, Bộ 03 sau 36 |
+| 24 | **`20`** | `9.0` | `T2 / Bộ 02` | `22d` | Chạm 0 (3 cầu 4d), Đuôi 0 gan 22d, Đầu 2 Chủ Nhật (7), Tổng 2 (1 cầu 3d), Tổng 2 gan 14d |
+| 25 | **`78`** | `9.0` | `T5 / Bộ 23` | `37d` | Chạm 7 (cầu 5d), 1-pos Chạm 7, Đuôi 8 gan 13d, Đầu 7 Chủ Nhật (6), Đuôi 8 Chủ Nhật (9), Bộ 23 sau 36 |
+| 26 | **`65`** | `9.0` | `T1 / Bộ 01` | `39d` | Chạm 5 (4d), Đầu 6 gan 23d, Tổng 1 (1 cầu 3d), Tổng 1 Chủ Nhật (6), Tổng 1 sau 36, Bộ 01 sau 36 |
