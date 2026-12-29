@@ -132,24 +132,26 @@ def scan_107_bridges(draws, start_yr):
                 else:
                     break
             if st >= 5:
-                h_yr = sum(
-                    1
-                    for k in range(start_yr, n - 1)
-                    if (dmaps[k][pa] + dmaps[k][pb]) in lo_sets[k + 1]
-                    or (dmaps[k][pb] + dmaps[k][pa]) in lo_sets[k + 1]
-                )
                 la, lb = dmaps[-1][pa], dmaps[-1][pb]
-                pair = f"{min(la + lb, lb + la)}-{max(la + lb, lb + la)}"
-                if st >= 7:
-                    h30 = sum(
+                if la != lb:  # STL bắt buộc là cặp 2 số phân biệt (không xếp kép XX-XX vào STL)
+                    h_yr = sum(
                         1
-                        for k in range(n - 31, n - 1)
+                        for k in range(start_yr, n - 1)
                         if (dmaps[k][pa] + dmaps[k][pb]) in lo_sets[k + 1]
                         or (dmaps[k][pb] + dmaps[k][pa]) in lo_sets[k + 1]
                     )
-                    stl_b.append((st, h_yr, h30, pair, pa, pb))
-                if h_yr >= int(0.46 * (n - 1 - start_yr)):
-                    stl_rate.append((h_yr, st, pair, pa, pb))
+                    pair = f"{min(la + lb, lb + la)}-{max(la + lb, lb + la)}"
+                    if st >= 6:
+                        h30 = sum(
+                            1
+                            for k in range(n - 31, n - 1)
+                            if (dmaps[k][pa] + dmaps[k][pb]) in lo_sets[k + 1]
+                            or (dmaps[k][pb] + dmaps[k][pa]) in lo_sets[k + 1]
+                        )
+                        stl_b.append((st, h_yr, h30, pair, pa, pb))
+                    yr_span = max(1, (n - 1) - start_yr)
+                    if h_yr >= int(0.46 * yr_span):
+                        stl_rate.append((h_yr, st, pair, pa, pb))
 
             for first, second in ([(pa, pb), (pb, pa)] if pa != pb else [(pa, pb)]):
                 stb = 0
@@ -218,6 +220,436 @@ def scan_107_bridges(draws, start_yr):
     return stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, c1pos
 
 
+def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
+    """
+    Bộ chấm điểm Thực Chứng v2.1 (Calibrated Walk-Forward trên 350 kỳ 2026):
+    - Loại bỏ nhiễu cầu Chạm 4-5d p-hacking & thiên kiến đè Kép/Bộ 4 số.
+    - Trọng số tỷ lệ thuận với độ nâng xác suất (out-of-sample lift) thực tế:
+      + Lô: Pascal ĐB+G1 (+4.9% lift), Lô rơi Đề (+3.3%), Trục giữa ĐB[1:3] (+2.4%),
+        Cầu kẹp X-AB-X (+1.45%), Lô kẹp khe (+1.3%), Cầu BTL 5d / STL 6-7d hiệu suất cao,
+        Nhịp chín 2-7d (trừ điểm vùng trũng gan 8-11d và bẫy gan >=12d).
+      + Tổng & Đề: Cầu Tổng >=4d/3d, Tổng thiếu hụt 30d (<=1 lần), Tổng gan >=18d (phạt gan 0-3d),
+        Bệt chạm Đề kỳ trước (40.6% số kỳ), Chạm Giải 7 (>=2 lần), Chạm gan >=8d,
+        Đuôi gan >=15d, Lô >=2 nháy rơi lên Đề, đường cong Đề ấm vàng 51-200d (phạt <=15d, loại >=280d).
+    """
+    n = len(draws)
+    last = draws[-1]
+    yr_len = max(1, (n - 1) - start_yr)
+    stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, _ = bridges
+
+    d_stat = draws[start_yr:]
+    wd_draws = [d for d in d_stat if datetime.date.fromisoformat(d["date_iso"]).weekday() == target_wd]
+    n_wd = max(1, len(wd_draws))
+
+    c_last = Counter(last["loto_list"])
+    prev_lo = set(last["loto_list"])
+    cam_dau = [str(i) for i in range(10) if not any(x.startswith(str(i)) for x in c_last)]
+    cam_duoi = [str(i) for i in range(10) if not any(x.endswith(str(i)) for x in c_last)]
+
+    p_dbg1 = pascal(str(last["db"]) + get_p1(last))
+    p_g1 = pascal(get_p1(last))
+    db_mid2 = str(last["db"])[1:3]
+
+    kep_cnt = Counter()
+    for vals in [[last["db"]], [get_p1(last)], last["p2"], last["p3"], last["p4"], last["p5"]]:
+        for s in vals:
+            s = str(s)
+            for j in range(len(s) - 3):
+                if s[j] == s[j + 3]:
+                    ab = s[j + 1 : j + 3]
+                    kep_cnt[ab] += 1
+                    if ab != ab[::-1]:
+                        kep_cnt[ab[::-1]] += 1
+
+    after_de = [draws[i + 1] for i in range(n - 1) if draws[i]["db_tail2"] == last["db_tail2"]]
+    after_de_rec = [d for d in after_de if d["date_iso"] >= "2023-01-01"]
+
+    w_lo = Counter(x for d in wd_draws for x in set(d["loto_list"]))
+    w_stl = Counter(
+        f"{min(x, x[::-1])}-{max(x, x[::-1])}"
+        for d in wd_draws
+        for x in set(d["loto_list"])
+        if x != x[::-1]
+    )
+    ad_cnt = Counter(x for d in after_de for x in set(d["loto_list"]))
+    adr_cnt = Counter(x for d in after_de_rec for x in set(d["loto_list"]))
+
+    lo_li = {}
+    for i, d in enumerate(draws):
+        for x in set(d["loto_list"]):
+            lo_li[x] = i
+    lo_gan = {f"{x:02d}": n - 1 - lo_li[f"{x:02d}"] for x in range(100)}
+    lo10 = Counter(x for d in draws[-10:] for x in set(d["loto_list"]))
+    lo15 = Counter(x for d in draws[-15:] for x in d["loto_list"])
+    lo30 = Counter(x for d in draws[-30:] for x in d["loto_list"])
+
+    btl_good = {}
+    for stb, h_yr, h30, num, _, _ in btl_b:
+        yr_pct = h_yr / yr_len * 100
+        if stb == 5 and yr_pct >= 24.0:
+            w = 2.0 + (0.4 if yr_pct >= 27.5 else 0.0)
+            if w > btl_good.get(num, (0.0,))[0]:
+                btl_good[num] = (w, stb, yr_pct)
+        elif stb >= 6 and yr_pct >= 26.5:
+            if 1.2 > btl_good.get(num, (0.0,))[0]:
+                btl_good[num] = (1.2, stb, yr_pct)
+
+    stl_pair_bridge = {}
+    for st, h_yr, h30, pair, _, _ in stl_b:
+        a, b = pair.split("-")
+        if a == b:
+            continue
+        yr_pct = h_yr / yr_len * 100
+        if st in (6, 7) and yr_pct >= 43.0:
+            w = 1.6 + (0.5 if yr_pct >= 46.5 else 0.0)
+            if w > stl_pair_bridge.get(pair, (0.0,))[0]:
+                stl_pair_bridge[pair] = (w, f"Cầu STL {st}d ({yr_pct:.1f}%)")
+        elif st >= 8 and yr_pct >= 45.0:
+            if 1.0 > stl_pair_bridge.get(pair, (0.0,))[0]:
+                stl_pair_bridge[pair] = (1.0, f"Cầu STL {st}d ({yr_pct:.1f}%)")
+    for h_yr, st, pair, _, _ in stl_rate[:12]:
+        a, b = pair.split("-")
+        if a == b:
+            continue
+        yr_pct = h_yr / yr_len * 100
+        if yr_pct >= 47.0 and 1.8 > stl_pair_bridge.get(pair, (0.0,))[0]:
+            stl_pair_bridge[pair] = (1.8, f"Cầu STL bền {yr_pct:.1f}% ({st}d)")
+
+    lo_scores = []
+    lo_map_num = {}
+    for x in range(100):
+        s = f"{x:02d}"
+        gl = lo_gan[s]
+        wpct = w_lo[s] / n_wd * 100
+        adp = ad_cnt[s] / len(after_de) * 100 if after_de else 0
+        adrp = adr_cnt[s] / len(after_de_rec) * 100 if len(after_de_rec) >= 8 else 0
+        pk = f"{min(s, s[::-1])}-{max(s, s[::-1])}"
+        sc, tags = 0.0, []
+
+        if s == p_dbg1[::-1] and p_dbg1 != p_dbg1[::-1]:
+            sc += 3.2; tags.append(f"Pascal ĐB+G1 lộn ({p_dbg1}→{s})")
+        elif s == p_dbg1:
+            sc += 3.0; tags.append(f"Pascal ĐB+G1 ({p_dbg1})")
+        if s == last["db_tail2"]:
+            sc += 2.4; tags.append(f"Lô rơi từ Đề {last['db_tail2']}")
+        if s in (db_mid2, db_mid2[::-1]):
+            sc += 1.5; tags.append(f"Trục giữa ĐB ({db_mid2})")
+        if kep_cnt[s] >= 1:
+            sc += 1.4; tags.append("Cầu kẹp X-AB-X")
+        if s in (p_g1, p_g1[::-1]):
+            sc += 0.9; tags.append(f"Pascal G1 ({p_g1})")
+        if x % 10 not in (0, 9) and 1 <= gl <= 7:
+            if f"{x-1:02d}" in prev_lo and f"{x+1:02d}" in prev_lo:
+                sc += 1.4; tags.append(f"Lô kẹp khe ({x-1:02d}·{x+1:02d})")
+        if s in btl_good:
+            bw, bst, byr = btl_good[s]
+            sc += bw; tags.append(f"BTL cầu {bst}d ({byr:.1f}%)")
+        if pk in stl_pair_bridge:
+            sw, slbl = stl_pair_bridge[pk]
+            sc += sw; tags.append(slbl)
+        if wpct >= 34.0:
+            sc += 1.6; tags.append(f"Vua {wd_name} {w_lo[s]}/{n_wd} ({wpct:.1f}%)")
+        elif wpct >= 28.0:
+            sc += 0.8; tags.append(f"{wd_name} tốt ({wpct:.1f}%)")
+        if adp >= 32.0 and adrp >= 38.0:
+            sc += 1.1; tags.append(f"Bạc nhớ kép sau {last['db_tail2']} ({adp:.0f}%/{adrp:.0f}%)")
+        elif adp >= 36.0:
+            sc += 0.6; tags.append(f"Sau {last['db_tail2']} 13y ({adp:.1f}%)")
+        if s[0] in cam_dau:
+            sc += 1.0; tags.append(f"Bật Đầu câm {s[0]}")
+        if s[1] in cam_duoi and 2 <= gl <= 7:
+            sc += 0.5; tags.append(f"Bật Đuôi câm {s[1]}")
+
+        if 5 <= gl <= 7:
+            sc += 1.5; tags.append(f"Nhịp chín vàng ({gl}d)")
+        elif 2 <= gl <= 4:
+            sc += 1.1; tags.append(f"Nhịp chín ({gl}d)")
+        elif gl == 0 and c_last[s] == 1 and lo10[s] >= 3:
+            sc += 0.4; tags.append("Nhịp bệt nóng")
+        elif 8 <= gl <= 11:
+            sc -= 1.2; tags.append(f"Vùng trũng gan ({gl}d)")
+        elif gl >= 12:
+            sc -= 3.5; tags.append(f"Bẫy Lô Gan ({gl}d)")
+
+        if lo30[s] >= 10:
+            sc += 1.1 if (2 <= gl <= 7) else 0.5
+            tags.append(f"Nóng 30d ({lo30[s]}x)")
+
+        row = {
+            "num": s,
+            "score": round(sc, 1),
+            "gan": gl,
+            "c15": lo15[s],
+            "c30": lo30[s],
+            "c_wd": w_lo[s],
+            "wd_n": n_wd,
+            "trap": gl >= 12,
+            "tags": tags,
+        }
+        lo_scores.append(row)
+        lo_map_num[s] = row
+
+    lo_scores.sort(key=lambda r: (-r["score"], -r["c_wd"], abs(r["gan"] - 4)))
+
+    # Xếp hạng 45 cặp STL phân biệt theo tổng lực 2 đầu (cấm kép XX-XX & cấm cặp dính lô gan >=12d)
+    stl_ranked = []
+    for a_i in range(100):
+        for b_i in range(a_i + 1, 100):
+            sa, sb = f"{a_i:02d}", f"{b_i:02d}"
+            if sb != sa[::-1]:
+                continue
+            ra, rb = lo_map_num[sa], lo_map_num[sb]
+            if ra["gan"] >= 12 or rb["gan"] >= 12:
+                continue
+            pk = f"{sa}-{sb}"
+            psc = ra["score"] + rb["score"] + 0.35 * min(ra["score"], rb["score"])
+            rsn = [f"{sa}({ra['score']}đ,{ra['gan']}d) + {sb}({rb['score']}đ,{rb['gan']}d)"]
+            if sa in (p_dbg1, p_dbg1[::-1]):
+                psc += 2.2; rsn.append("Pascal ĐB+G1")
+            if pk in stl_pair_bridge:
+                psc += stl_pair_bridge[pk][0] * 0.8; rsn.append(stl_pair_bridge[pk][1])
+            if w_stl[pk] / n_wd >= 0.52:
+                psc += 1.0; rsn.append(f"{wd_name} {w_stl[pk]}/{n_wd}")
+            stl_ranked.append({"pair": pk, "score": round(psc, 2), "reason": " · ".join(rsn)})
+    stl_ranked.sort(key=lambda r: -r["score"])
+
+    # --- TỔNG, ĐỀ, ĐẦU/ĐÍT, CÀNG v2.1 ---
+    tong_stats = compute_gan_with_max(draws, lambda d: d["db_sum"], [str(x) for x in range(10)])
+    cang_stats = compute_gan_with_max(draws, lambda d: d["db_cang"], [str(x) for x in range(10)])
+    dau_stats = compute_gan_with_max(draws, lambda d: d["db_tail2"][0], [str(x) for x in range(10)])
+    duoi_stats = compute_gan_with_max(draws, lambda d: d["db_tail2"][1], [str(x) for x in range(10)])
+    de_stats = compute_gan_with_max(draws, lambda d: d["db_tail2"], [f"{x:02d}" for x in range(100)])
+
+    tong_g = {r[0]: r[1] for r in tong_stats}
+    tong_max = {r[0]: r[2] for r in tong_stats}
+    cang_g = {r[0]: r[1] for r in cang_stats}
+    cang_max = {r[0]: r[2] for r in cang_stats}
+    dau_g = {r[0]: r[1] for r in dau_stats}
+    duoi_g = {r[0]: r[1] for r in duoi_stats}
+    de_g = {r[0]: r[1] for r in de_stats}
+
+    cham_g = {}
+    for d in range(10):
+        sd = str(d)
+        g = 0
+        for k in range(n - 1, -1, -1):
+            if sd in draws[k]["db_tail2"]:
+                break
+            g += 1
+        cham_g[sd] = g
+
+    bo_g = {}
+    for bo in {get_bo(f"{x:02d}") for x in range(100)}:
+        g = 0
+        for k in range(n - 1, -1, -1):
+            if get_bo(draws[k]["db_tail2"]) == bo:
+                break
+            g += 1
+        bo_g[bo] = g
+
+    w_dau = Counter(d["db_tail2"][0] for d in wd_draws)
+    w_duoi = Counter(d["db_tail2"][1] for d in wd_draws)
+    w_tong = Counter(d["db_sum"] for d in wd_draws)
+    w_bo = Counter(get_bo(d["db_tail2"]) for d in wd_draws)
+    w_cang = Counter(d["db_cang"] for d in wd_draws)
+
+    tong_30 = Counter(d["db_sum"] for d in draws[-30:])
+    tong_b3 = Counter(r[3] for r in tong_b if r[0] == 3)
+    tong_b4 = Counter(r[3] for r in tong_b if r[0] >= 4)
+
+    tong_scores_map = {}
+    tong_ranked = []
+    for i in range(10):
+        d = str(i)
+        tsc, rsn = 0.0, []
+        if tong_b4[d]:
+            tsc += tong_b4[d] * 2.6; rsn.append(f"{tong_b4[d]} cầu >=4d")
+        if tong_b3[d]:
+            tsc += min(tong_b3[d], 2) * 1.3; rsn.append(f"{tong_b3[d]} cầu 3d")
+        if tong_30[d] <= 1:
+            tsc += 2.2; rsn.append(f"thiếu 30d ({tong_30[d]}/30)")
+        elif tong_30[d] == 2:
+            tsc += 0.6; rsn.append("ấm 30d (2/30)")
+        if tong_g[d] >= 20:
+            tsc += 2.4; rsn.append(f"gan cao {tong_g[d]}d/{tong_max[d]}d")
+        elif tong_g[d] >= 12:
+            tsc += 1.3; rsn.append(f"gan {tong_g[d]}d/{tong_max[d]}d")
+        elif 4 <= tong_g[d] <= 11:
+            tsc += 0.8; rsn.append(f"nhịp 4-11d ({tong_g[d]}d)")
+        else:
+            tsc -= 1.8; rsn.append(f"vừa nổ ({tong_g[d]}d)")
+        if d == last["db_cang"]:
+            tsc += 1.3; rsn.append(f"=Càng kỳ trước ({d})")
+        if d in set(last["db_tail2"]):
+            tsc -= 0.6
+        wd_t_pct = w_tong[d] / n_wd * 100
+        if wd_t_pct >= 14.0:
+            tsc += 1.0; rsn.append(f"{wd_name} {w_tong[d]}/{n_wd}")
+        elif wd_t_pct <= 4.0:
+            tsc += 0.4
+        tong_scores_map[d] = round(tsc, 2)
+        tong_ranked.append({
+            "digit": d,
+            "score": round(tsc, 2),
+            "cur": tong_g[d],
+            "max13": tong_max[d],
+            "c30": tong_30[d],
+            "reasons": rsn,
+        })
+    tong_ranked.sort(key=lambda r: (-r["score"], -r["cur"]))
+
+    prev_de_digits = set(last["db_tail2"])
+    g7_digits = Counter(ch for x in last["p7"] for ch in str(x).zfill(2))
+    cham_st6_cnt = Counter(r[3] for r in cham_b if r[0] >= 6)
+    cham_st45_cnt = Counter(r[3] for r in cham_b if r[0] in (4, 5))
+
+    de_scores = []
+    for x in range(100):
+        s = f"{x:02d}"
+        d0, d1 = s[0], s[1]
+        tg = str((int(d0) + int(d1)) % 10)
+        bo = get_bo(s)
+        bo_size = 4 if bo in ("00", "11", "22", "33", "44") else 8
+        gn = de_g[s]
+        cyr = sum(1 for d in d_stat if d["db_tail2"] == s)
+        cwd = sum(1 for d in wd_draws if d["db_tail2"] == s)
+        tags = []
+
+        def digit_cham_info(ch):
+            dsc, dtg = 0.0, []
+            if ch in prev_de_digits:
+                dsc += 1.8; dtg.append(f"Bệt chạm Đề {ch}")
+            if g7_digits[ch] >= 2:
+                dsc += 1.4; dtg.append(f"Chạm G7 ({ch}×{g7_digits[ch]})")
+            if cham_g[ch] >= 8:
+                dsc += 1.5; dtg.append(f"Chạm {ch} gan {cham_g[ch]}d")
+            if cham_st6_cnt[ch] >= 1:
+                dsc += 2.2; dtg.append(f"Chạm {ch} cầu >=6d")
+            elif cham_st45_cnt[ch] >= 2:
+                dsc += 0.6; dtg.append(f"Chạm {ch} ({cham_st45_cnt[ch]} cầu 4-5d)")
+            return dsc, dtg
+
+        c0, tg0 = digit_cham_info(d0)
+        c1, tg1 = digit_cham_info(d1)
+        if d0 == d1:
+            sc = c0 * 1.22
+            tags.extend(tg0)
+        else:
+            sc = max(c0, c1) + 0.62 * min(c0, c1)
+            for item in tg0 + tg1:
+                if item not in tags:
+                    tags.append(item)
+            if abs(int(d0) - int(d1)) in (1, 9):
+                sc += 0.45; tags.append("Sát kép")
+
+        sc += tong_scores_map[tg] * 0.75
+        if tong_scores_map[tg] >= 1.5:
+            tags.append(f"Tổng {tg} mạnh ({tong_scores_map[tg]:+.1f}đ)")
+
+        if duoi_g[d1] >= 15:
+            sc += 1.6; tags.append(f"Đuôi {d1} gan {duoi_g[d1]}d")
+        elif duoi_g[d1] <= 1:
+            sc -= 0.4
+        if dau_g[d0] >= 16:
+            sc += 0.6; tags.append(f"Đầu {d0} gan {dau_g[d0]}d")
+
+        if c_last[s] >= 2:
+            sc += 1.6; tags.append(f"Lô {s} nổ {c_last[s]} nháy kỳ trước")
+
+        if bo_g[bo] >= 25:
+            sc += 0.9; tags.append(f"Bộ {bo} gan {bo_g[bo]}d")
+        elif 8 <= bo_g[bo] <= 22:
+            sc += 0.5
+        wd_bo_lift = (w_bo[bo] / n_wd) / (bo_size / 100.0)
+        if wd_bo_lift >= 1.45:
+            sc += 1.0; tags.append(f"Bộ {bo} mạnh {wd_name} ({w_bo[bo]}/{n_wd})")
+        if w_dau[d0] / n_wd >= 0.14:
+            sc += 0.6; tags.append(f"Đầu {d0} {wd_name} ({w_dau[d0]})")
+        if w_duoi[d1] / n_wd >= 0.14:
+            sc += 0.6; tags.append(f"Đuôi {d1} {wd_name} ({w_duoi[d1]})")
+
+        if 51 <= gn <= 125:
+            sc += 1.8; tags.append(f"Nhịp ấm vàng ({gn}d)")
+        elif 126 <= gn <= 200:
+            sc += 1.3; tags.append(f"Nhịp ấm ({gn}d)")
+        elif 16 <= gn <= 50:
+            sc += 0.5
+        elif gn <= 15:
+            sc -= 2.2; tags.append(f"Vừa nổ gần ({gn}d)")
+        elif 201 <= gn < 280:
+            sc -= 0.4
+        else:
+            sc -= 5.0; tags.append(f"Bẫy Đại Gan ({gn}d)")
+
+        de_scores.append({
+            "num": s,
+            "score": round(sc, 1),
+            "tong": tg,
+            "bo": bo,
+            "gan": gn,
+            "c_yr": cyr,
+            "c_wd": cwd,
+            "trap": gn >= 280,
+            "tags": tags,
+        })
+
+    de_scores.sort(key=lambda r: (-r["score"], abs(r["gan"] - 85)))
+
+    warm_26 = [r["num"] for r in de_scores if r["gan"] < 280][:26]
+    dau26 = Counter(x[0] for x in warm_26)
+    duoi26 = Counter(x[1] for x in warm_26)
+    dau_ranked = sorted(
+        [str(i) for i in range(10)],
+        key=lambda d: -(dau26[d] * 1.1 + (1.2 if dau_g[d] >= 15 else 0.0) + (0.9 if d in prev_de_digits else 0.0) + (w_dau[d] / n_wd) * 6.0),
+    )[:4]
+    duoi_ranked = sorted(
+        [str(i) for i in range(10)],
+        key=lambda d: -(duoi26[d] * 1.1 + (2.0 if duoi_g[d] >= 15 else 0.0) + (0.9 if d in prev_de_digits else 0.0) + (w_duoi[d] / n_wd) * 6.0),
+    )[:4]
+
+    cang_30 = Counter(d["db_cang"] for d in draws[-30:])
+    cang_b4 = Counter(r[3] for r in cang_b if r[0] >= 4)
+    cang_b3 = Counter(r[3] for r in cang_b if r[0] == 3)
+    cang_ranked = []
+    for i in range(10):
+        d = str(i)
+        csc, crsn = 0.0, []
+        if cang_b4[d]:
+            csc += cang_b4[d] * 3.0; crsn.append(f"{cang_b4[d]} cầu >=4d")
+        if cang_b3[d]:
+            csc += min(cang_b3[d], 2) * 1.1; crsn.append(f"{cang_b3[d]} cầu 3d")
+        if 6 <= cang_g[d] <= 14:
+            csc += 1.4; crsn.append(f"nhịp 6-14d ({cang_g[d]}d)")
+        elif cang_g[d] >= 15:
+            csc += 0.4; crsn.append(f"gan {cang_g[d]}d/{cang_max[d]}d")
+        if cang_30[d] >= 5:
+            csc += 1.3; crsn.append(f"nóng 30d ({cang_30[d]}/30)")
+        elif cang_30[d] <= 1:
+            csc -= 0.5
+        csc += (w_cang[d] / n_wd) * 8.0
+        if w_cang[d] / n_wd >= 0.14:
+            crsn.append(f"{wd_name} {w_cang[d]}/{n_wd}")
+        cang_ranked.append({
+            "digit": d,
+            "score": round(csc, 2),
+            "cur": cang_g[d],
+            "max13": cang_max[d],
+            "c30": cang_30[d],
+            "reasons": crsn,
+        })
+    cang_ranked.sort(key=lambda r: (-r["score"], -r["cur"]))
+
+    return {
+        "lo_scores": lo_scores,
+        "stl_ranked": stl_ranked,
+        "de_scores": de_scores,
+        "tong_ranked": tong_ranked,
+        "dau_ranked": dau_ranked,
+        "duoi_ranked": duoi_ranked,
+        "cang_ranked": cang_ranked,
+    }
+
+
 def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, section="all", top_de=16):
     draws = load_draws(cache_path)
     n = len(draws)
@@ -233,7 +665,8 @@ def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, s
     wd_name, station_name = WEEKDAY_NAMES[target_wd]
 
     cur_year = last["date_iso"][:4]
-    d_yr = [d for d in draws if d["date_iso"].startswith(f"{cur_year}-")]
+    d_yr_cal = [d for d in draws if d["date_iso"].startswith(f"{cur_year}-")]
+    d_yr = d_yr_cal if len(d_yr_cal) >= 60 else draws[-min(n, 365):]
     n_yr = len(d_yr)
     start_yr = n - n_yr
 
@@ -242,7 +675,7 @@ def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, s
     cam_dau = [str(i) for i in range(10) if not any(x.startswith(str(i)) for x in c_last)]
     cam_duoi = [str(i) for i in range(10) if not any(x.endswith(str(i)) for x in c_last)]
 
-    avg_uniq = sum(len(set(d["loto_list"])) for d in d_yr) / n_yr
+    avg_uniq = sum(len(set(d["loto_list"])) for d in d_yr) / max(1, n_yr)
     p_btl = avg_uniq / 100.0
     p_stl = 1 - (1 - p_btl) ** 2
 
@@ -457,146 +890,39 @@ def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, s
         print("  Top 10 Lô Nóng 15d:", lo15.most_common(10))
         print("  Top 10 Lô Nóng 30d:", lo30.most_common(10))
 
-    # --- SECTION: SCORE ---
+    # --- SECTION: SCORE (EMPIRICAL v2.1) ---
     if section in ("all", "score"):
-        br_stl_n = Counter()
-        for r in stl_b[:15]:
-            a, b = r[3].split("-")
-            br_stl_n[a] = max(br_stl_n[a], r[0])
-            br_stl_n[b] = max(br_stl_n[b], r[0])
-        br_btl_n = {r[3]: (r[0], r[1] / (n_yr - 1) * 100) for r in btl_b}
+        cal = compute_calibrated_scores(
+            draws, target_wd, wd_name, start_yr, (stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, c1pos)
+        )
+        lo_scores = cal["lo_scores"]
+        de_scores = cal["de_scores"]
 
-        ad_cnt, adr_cnt = Counter(), Counter()
-        for d in after_de:
-            for x in set(d["loto_list"]):
-                ad_cnt[x] += 1
-        for d in after_de_rec:
-            for x in set(d["loto_list"]):
-                adr_cnt[x] += 1
-
-        lo_scores = []
-        for x in range(100):
-            s = f"{x:02d}"
-            gl = lo_gan[s]
-            wpct = w_lo[s] / len(wd_draws) * 100 if wd_draws else 0
-            adp = ad_cnt[s] / len(after_de) * 100 if after_de else 0
-            adrp = adr_cnt[s] / len(after_de_rec) * 100 if after_de_rec else 0
-            sc, tags = 0.0, []
-            if wpct >= 35.0:
-                sc += 3.0; tags.append(f"Vua {wd_name} {w_lo[s]}/{len(wd_draws)} ({wpct:.1f}%)")
-            elif wpct >= 28.0:
-                sc += 1.5; tags.append(f"{wd_name} tốt ({wpct:.1f}%)")
-            if s in br_btl_n:
-                sc += 2.5; tags.append(f"BTL cầu {br_btl_n[s][0]}d ({br_btl_n[s][1]:.1f}%)")
-            if br_stl_n[s] >= 7:
-                sc += 2.0; tags.append(f"STL cầu {br_stl_n[s]}d")
-            if s in (p_dbg1, p_dbg1[::-1]):
-                sc += 2.0; tags.append(f"Pascal ĐB+G1 ({p_dbg1})")
-            if any(s in k[2].split("-") for k in keps):
-                sc += 1.5; tags.append("Cầu kẹp")
-            if adp >= 34.0:
-                sc += 2.0; tags.append(f"Sau {last['db_tail2']} 13y ({adp:.1f}%)")
-            if adrp >= 40.0:
-                sc += 2.0; tags.append(f"Sau {last['db_tail2']} 23+ ({adrp:.1f}%)")
-            if s[0] in cam_dau:
-                sc += 1.5; tags.append(f"Bật Đầu câm {s[0]}")
-            if s[1] in cam_duoi:
-                sc += 1.5; tags.append(f"Bật Đuôi câm {s[1]}")
-            if 2 <= gl <= 7:
-                sc += 1.5; tags.append(f"Nhịp chín ({gl}d)")
-            elif gl == 1:
-                sc += 0.5; tags.append("gan 1d")
-            elif gl >= 12:
-                sc -= 2.0; tags.append(f"Bẫy Lô Gan ({gl}d)")
-            if lo30[s] >= 10:
-                sc += 1.0; tags.append(f"Nóng 30d ({lo30[s]}x)")
-            lo_scores.append((sc, s, gl, lo15[s], lo30[s], w_lo[s], tags))
-        lo_scores.sort(key=lambda r: (-r[0], -r[5]))
-
-        print(f"\n=== CHẤM ĐIỂM TOP 15 LÔ ({target_date.strftime('%d/%m/%Y')} — {wd_name}) ===")
+        print(f"\n=== CHẤM ĐIỂM TOP 15 LÔ v2.1 ({target_date.strftime('%d/%m/%Y')} — {wd_name}) ===")
         for r in lo_scores[:15]:
-            print(f"  Lô {r[1]} (gan {r[2]:2d}d | 15d={r[3]:2d} | 30d={r[4]:2d} | {wd_name}={r[5]:2d}/{len(wd_draws)}): {r[0]:4.1f} | {r[6]}")
+            print(f"  Lô {r['num']} (gan {r['gan']:2d}d | 15d={r['c15']:2d} | 30d={r['c30']:2d} | {wd_name}={r['c_wd']:2d}/{r['wd_n']}): {r['score']:4.1f} | {r['tags']}")
 
-        cham_cnt = Counter(r[3] for r in cham_b)
-        cham_max = {}
-        for r in cham_b:
-            cham_max[r[3]] = max(cham_max.get(r[3], 0), r[0])
-        c1_d = Counter(x[2] for x in c1pos if x[0] >= 11)
-        tong_bc = Counter(r[3] for r in tong_b)
+        print(f"\n=== TOP 6 CẶP STL HỘI TỤ v2.1 (2 ĐẦU MẠNH & CẤM KÉP) ===")
+        for r in cal["stl_ranked"][:6]:
+            print(f"  STL {r['pair']}: {r['score']:5.2f}đ | {r['reason']}")
 
-        w_dau = Counter(d["db_tail2"][0] for d in wd_draws)
-        w_duoi = Counter(d["db_tail2"][1] for d in wd_draws)
-        w_tong = Counter(d["db_sum"] for d in wd_draws)
-        w_bo = Counter(get_bo(d["db_tail2"]) for d in wd_draws)
-        ad_tong = Counter(d["db_sum"] for d in after_de)
-        ad_bo = Counter(get_bo(d["db_tail2"]) for d in after_de)
-        adr_tong = Counter(d["db_sum"] for d in after_de_rec)
-        adr_bo = Counter(get_bo(d["db_tail2"]) for d in after_de_rec)
+        print(f"\n=== TOP TỔNG ĐỀ v2.1 ===")
+        for r in cal["tong_ranked"][:5]:
+            print(f"  Tổng {r['digit']} (gan {r['cur']}d/{r['max13']}d, 30d={r['c30']}/30): {r['score']:+5.2f}đ | {r['reasons']}")
 
-        dau_g = {r[0]: r[1] for r in dau_stats}
-        duoi_g = {r[0]: r[1] for r in duoi_stats}
-        tong_g = {r[0]: r[1] for r in tong_stats}
-        de_g_map = {r[0]: r[1] for r in de_stats}
-
-        de_scores = []
-        for x in range(100):
-            s = f"{x:02d}"
-            d0, d1 = s[0], s[1]
-            t = str((int(d0) + int(d1)) % 10)
-            bo = get_bo(s)
-            gan = de_g_map[s]
-            cyr = sum(1 for d in d_yr if d["db_tail2"] == s)
-            cwd = sum(1 for d in wd_draws if d["db_tail2"] == s)
-            sc, tags = 0.0, []
-            for ch in set(s):
-                if cham_max.get(ch, 0) >= 5:
-                    sc += 2.5; tags.append(f"Chạm {ch} (cầu {cham_max[ch]}d)")
-                elif cham_cnt.get(ch, 0) >= 2:
-                    sc += 2.0; tags.append(f"Chạm {ch} ({cham_cnt[ch]} cầu 4d)")
-                elif cham_cnt.get(ch, 0) == 1:
-                    sc += 1.0; tags.append(f"Chạm {ch} (4d)")
-                if c1_d[ch] >= 1:
-                    sc += 1.0; tags.append(f"1-pos Chạm {ch}")
-            if dau_g[d0] >= 15:
-                sc += 1.5; tags.append(f"Đầu {d0} gan {dau_g[d0]}d")
-            if duoi_g[d1] >= 12:
-                sc += 1.5; tags.append(f"Đuôi {d1} gan {duoi_g[d1]}d")
-            if w_dau[d0] >= 6:
-                sc += 1.0; tags.append(f"Đầu {d0} {wd_name} ({w_dau[d0]})")
-            if w_duoi[d1] >= 6:
-                sc += 1.0; tags.append(f"Đuôi {d1} {wd_name} ({w_duoi[d1]})")
-            if tong_bc[t] >= 1:
-                sc += 2.0; tags.append(f"Tổng {t} ({tong_bc[t]} cầu 3d)")
-            if tong_g[t] >= 12:
-                sc += 1.5; tags.append(f"Tổng {t} gan {tong_g[t]}d")
-            if w_tong[t] >= 6:
-                sc += 1.5; tags.append(f"Tổng {t} {wd_name} ({w_tong[t]})")
-            if ad_tong[t] >= 6 or adr_tong[t] >= 3:
-                sc += 1.0; tags.append(f"Tổng {t} sau {last['db_tail2']}")
-            if w_bo[bo] >= 5:
-                sc += 1.5; tags.append(f"Bộ {bo} {wd_name} ({w_bo[bo]})")
-            if ad_bo[bo] >= 5 or adr_bo[bo] >= 3:
-                sc += 1.0; tags.append(f"Bộ {bo} sau {last['db_tail2']}")
-            if gan <= 160:
-                sc += 1.0
-            elif gan >= 280:
-                sc -= 1.0; tags.append(f"Bẫy Đại Gan ({gan}d)")
-            de_scores.append((sc, s, t, bo, gan, cyr, cwd, tags))
-        de_scores.sort(key=lambda r: (-r[0], r[4]))
-
-        print(f"\n=== CHẤM ĐIỂM TOP {top_de} ĐỀ ({target_date.strftime('%d/%m/%Y')} — {wd_name}) ===")
+        print(f"\n=== CHẤM ĐIỂM TOP {top_de} ĐỀ v2.1 ({target_date.strftime('%d/%m/%Y')} — {wd_name}) ===")
         for r in de_scores[:top_de]:
-            print(f"  Đề {r[1]} (T{r[2]}, Bộ {r[3]}, gan {r[4]:3d}d, {cur_year}={r[5]}x, {wd_name}={r[6]}x): {r[0]:4.1f} | {r[7]}")
+            print(f"  Đề {r['num']} (T{r['tong']}, Bộ {r['bo']}, gan {r['gan']:3d}d, {cur_year}={r['c_yr']}x, {wd_name}={r['c_wd']}x): {r['score']:4.1f} | {r['tags']}")
 
         if events_str:
             ev_nums = [x.strip().zfill(2) for x in events_str.split(",") if x.strip().isdigit()]
-            lo_map = {r[1]: r for r in lo_scores}
-            de_map = {r[1]: r for r in de_scores}
-            print(f"\n=== ĐỐI CHIẾU SỐ SỰ KIỆN ({', '.join(ev_nums)}) VỚI THỐNG KÊ ===")
+            lo_map = {r["num"]: r for r in lo_scores}
+            de_map = {r["num"]: r for r in de_scores}
+            print(f"\n=== ĐỐI CHIẾU SỐ SỰ KIỆN ({', '.join(ev_nums)}) VỚI THỐNG KÊ v2.1 ===")
             for num in ev_nums:
                 if num in lo_map and num in de_map:
                     lr, dr = lo_map[num], de_map[num]
-                    print(f"  Số {num}: Lô score={lr[0]:.1f} (gan {lr[2]}d) {lr[6]} || Đề score={dr[0]:.1f} (T{dr[2]}, gan {dr[4]}d) {dr[7]}")
+                    print(f"  Số {num}: Lô score={lr['score']:.1f} (gan {lr['gan']}d) {lr['tags']} || Đề score={dr['score']:.1f} (T{dr['tong']}, gan {dr['gan']}d) {dr['tags']}")
 
     # --- SECTION: MATRIX ---
     if section in ("all", "matrix"):

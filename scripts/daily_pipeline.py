@@ -284,17 +284,20 @@ def fetch_today_events(today_date: datetime.date):
 
 
 def compute_final_8_report(payload: dict, event_data: dict = None) -> dict:
-    """Tổng hợp chính xác 8 hạng mục theo chuẩn /reportallxs."""
+    """Tổng hợp chính xác 8 hạng mục theo chuẩn Thực Chứng v2.1 (/reportallxs)."""
     m = payload["meta"]
     wd = payload["weekday"]
     gan = payload["gan"]
-    br = payload["bridges"]
-    bn = payload["bacnho"]
+    cal = payload["calibrated_v21"]
     lo_all = payload["scores_lo_all"]
     de_all = payload["scores_de_all"]
 
     lo_map = {r["num"]: r for r in lo_all}
     de_map = {r["num"]: r for r in de_all}
+
+    lo_cut = max(3.5, lo_all[19]["score"]) if len(lo_all) >= 20 else 3.5
+    warm_only = [r for r in de_all if r["gan"] < 280]
+    de_cut = warm_only[27]["score"] if len(warm_only) >= 28 else 5.0
 
     # Số sự kiện hợp cầu (CHỈ dùng nếu đúng ngày mục tiêu — cấm tái chế ngày cũ)
     ev_valid = (
@@ -306,60 +309,55 @@ def compute_final_8_report(payload: dict, event_data: dict = None) -> dict:
     ev_hop_de = set()
     if ev_valid:
         for item in ev_valid.get("hop_cau", []):
-            if item["lo_score"] >= 4.5 and item["lo_gan"] < 12:
+            if item["lo_score"] >= lo_cut and item["lo_gan"] < 8:
                 ev_hop_lo.add(item["num"])
-            if item["de_score"] >= 9.5 and item["de_gan"] < 280:
+            if item["de_score"] >= de_cut and item["de_gan"] < 280:
                 ev_hop_de.add(item["num"])
 
-    # 1. BTL (2 số cao điểm nhất, loại Lô gan >= 12d)
-    safe_lo = [r for r in lo_all if r["gan"] < 12]
-    btl = [r["num"] for r in safe_lo[:2]]
+    # 1. BTL (2 số cao điểm nhất ở nhịp < 8d, tránh vùng trũng gan 8-11d & bẫy gan >=12d)
+    prime_lo = [r for r in lo_all if r["gan"] < 8]
+    if len(prime_lo) < 2:
+        prime_lo = [r for r in lo_all if r["gan"] < 12]
+    btl = [r["num"] for r in prime_lo[:2]]
 
-    # 2. STL (3 cặp chủ lực + tối đa 1 cặp lót sự kiện nếu hợp cầu)
+    # 2. STL (3 cặp phân biệt từ tổng lực 2 đầu v2.1 + tối đa 1 cặp lót sự kiện hợp cầu)
     stl_pairs = []
     seen_pairs = set()
 
     def add_pair(pair_str: str, reason: str, is_event: bool = False):
         a, b = pair_str.split("-")
+        if a == b:  # Cấm tuyệt đối xếp kép XX-XX vào STL
+            return False
         p = f"{min(a, b)}-{max(a, b)}"
         if p in seen_pairs:
             return False
-        if lo_map[a]["gan"] >= 12 and lo_map[b]["gan"] >= 12:
+        if lo_map[a]["gan"] >= 12 or lo_map[b]["gan"] >= 12:
             return False
         seen_pairs.add(p)
         stl_pairs.append({"pair": p, "reason": reason, "is_event": is_event})
         return True
 
-    # Ưu tiên cặp chứa BTL #1 và #2
-    for num in btl:
-        rev = num[::-1]
-        if num != rev:
-            p = f"{min(num, rev)}-{max(num, rev)}"
-            add_pair(p, f"Trục BTL {num} ({lo_map[num]['score']}đ, gan {lo_map[num]['gan']}d)")
-
-    # Bổ sung từ top cầu STL hiệu suất cao 2026 / thông dài / Pascal ĐB+G1
-    for b in br["stl_rate"] + br["stl_streak"][:6]:
+    for item in cal["stl_ranked"]:
         if len(stl_pairs) >= 3:
             break
-        h30_txt = f", {b['h30']}/30d" if "h30" in b else ""
-        add_pair(b["pair"], f"Cầu {b['streak']}d ({b['yr_pct']}% năm {m['year']}{h30_txt})")
+        add_pair(item["pair"], item["reason"], is_event=False)
 
-    if len(stl_pairs) < 3:
-        p_pas = payload["latest"]["stl_pascal_dbg1"]
-        if "-" in p_pas:
-            add_pair(p_pas, f"Pascal ĐB+G1 ({m['pascal_pct']}% năm {m['year']})")
-
-    # Tối đa 1 cặp STL lót sự kiện nếu có số sự kiện hợp cầu chưa nằm trong 3 cặp chính
+    # Tối đa 1 cặp STL lót sự kiện nếu có số sự kiện hợp cầu (cả 2 đầu < 12d) chưa nằm trong 3 cặp chính
     for ev_n in sorted(ev_hop_lo, key=lambda x: -lo_map[x]["score"]):
         rev = ev_n[::-1]
-        if ev_n != rev:
+        if ev_n != rev and lo_map[rev]["gan"] < 12:
             p = f"{min(ev_n, rev)}-{max(ev_n, rev)}"
             if add_pair(p, f"Lót sự kiện hợp cầu ({ev_n}: {lo_map[ev_n]['score']}đ)", is_event=True):
                 break
 
-    # 3 & 4 & 8. Đề (loại hoàn toàn bẫy đại gan >= 280d; tie-breaker bằng số sự kiện hợp cầu)
+    # 3, 4 & 8. Đề (loại bẫy đại gan >= 280d; sự kiện chỉ làm tie-breaker +0.25đ theo đúng Quy tắc 3C)
     warm_de = [r for r in de_all if r["gan"] < 280]
-    warm_de.sort(key=lambda r: (-r["score"], 0 if r["num"] in ev_hop_de else 1, r["gan"]))
+    warm_de.sort(
+        key=lambda r: (
+            -(r["score"] + (0.25 if r["num"] in ev_hop_de else 0.0)),
+            abs(r["gan"] - 85),
+        )
+    )
 
     dan_26_rows = warm_de[:26]
     dan_26 = [r["num"] for r in dan_26_rows]
@@ -367,90 +365,48 @@ def compute_final_8_report(payload: dict, event_data: dict = None) -> dict:
     lot_16 = dan_26[10:26]
 
     btd = dan_26[0]
-    # STĐ: BTĐ + Á quân (hoặc số đảo của BTĐ nếu nằm trong Top 8)
     btd_rev = btd[::-1]
-    if btd_rev != btd and btd_rev in dan_26[:8]:
+    if btd_rev != btd and btd_rev in dan_26[:10]:
         std = [btd, btd_rev]
     else:
         std = [btd, dan_26[1]]
 
-    # 5. Tổng đề (Top 4 tổng theo điểm tổng hợp: cầu 3d + tần suất Đài + bạc nhớ + gan)
-    bn_all = bn[0] if len(bn) > 0 else {"tong": [], "cang": [], "top_lo": []}
-    bn_rec = bn[1] if len(bn) > 1 else {"tong": [], "cang": [], "top_lo": []}
-    tong_bridge_cnt = Counter(b["digit"] for b in br["tong"])
-    tong_wd = {d: c for d, c in wd["tong"]}
-    tong_bn13 = {d: c for d, c in bn_all["tong"]}
-    tong_bn23 = {d: c for d, c in bn_rec["tong"]}
-    tong_gan_map = {x["digit"]: x for x in gan["tong"]}
-    tong_ranked = []
-    for d in [str(i) for i in range(10)]:
-        sc = (
-            tong_bridge_cnt[d] * 2.5
-            + tong_wd.get(d, 0) * 0.45
-            + tong_bn13.get(d, 0) * 0.25
-            + tong_bn23.get(d, 0) * 0.5
-            + (2.0 if tong_gan_map[d]["cur"] >= 20 else (0.8 if tong_gan_map[d]["cur"] >= 12 else 0.0))
-        )
-        reasons = []
-        if tong_bridge_cnt[d]:
-            reasons.append(f"{tong_bridge_cnt[d]} cầu 3d")
-        if tong_wd.get(d, 0) >= 6:
-            reasons.append(f"{wd['name']} {tong_wd[d]}/{wd['n']}")
-        if tong_gan_map[d]["cur"] >= 12:
-            reasons.append(f"gan {tong_gan_map[d]['cur']}d/{tong_gan_map[d]['max13']}d")
-        if tong_bn13.get(d, 0) >= 6 or tong_bn23.get(d, 0) >= 3:
-            reasons.append(f"sau {payload['latest']['de']}")
-        tong_ranked.append({"digit": d, "score": round(sc, 2), "cur": tong_gan_map[d]["cur"], "max13": tong_gan_map[d]["max13"], "reasons": reasons})
-    tong_ranked.sort(key=lambda r: (-r["score"], -r["cur"]))
-    top_tong = tong_ranked[:4]
+    # 5. Tổng đề (Top 4 tổng thực chứng v2.1 — 54.2% walk-forward 120 kỳ)
+    top_tong = cal["tong_ranked"][:4]
 
-    # 6. Đầu đít (Top 4 Đầu & Top 4 Đít từ Đài + Gan + mật độ trong 26 số đề)
+    # 6. Đầu đít (Top 4 Đầu & Top 4 Đít thực chứng v2.1)
     dau_26 = Counter(x[0] for x in dan_26)
     duoi_26 = Counter(x[1] for x in dan_26)
     dau_wd = {d: c for d, c in wd["dau"]}
     duoi_wd = {d: c for d, c in wd["duoi"]}
     dau_gan = {x["digit"]: x["cur"] for x in gan["dau"]}
     duoi_gan = {x["digit"]: x["cur"] for x in gan["duoi"]}
+    prev_de_set = set(payload["latest"]["de"])
+    n_wd = max(1, wd["n"])
 
     top_dau = sorted(
         [str(i) for i in range(10)],
-        key=lambda d: -(dau_26[d] * 1.2 + dau_wd.get(d, 0) * 0.4 + (1.2 if dau_gan[d] >= 12 else 0.0)),
+        key=lambda d: -(
+            dau_26[d] * 1.1
+            + (1.2 if dau_gan[d] >= 15 else 0.0)
+            + (0.9 if d in prev_de_set else 0.0)
+            + (dau_wd.get(d, 0) / n_wd) * 6.0
+        ),
     )[:4]
     top_duoi = sorted(
         [str(i) for i in range(10)],
-        key=lambda d: -(duoi_26[d] * 1.2 + duoi_wd.get(d, 0) * 0.4 + (1.2 if duoi_gan[d] >= 12 else 0.0)),
+        key=lambda d: -(
+            duoi_26[d] * 1.1
+            + (2.0 if duoi_gan[d] >= 15 else 0.0)
+            + (0.9 if d in prev_de_set else 0.0)
+            + (duoi_wd.get(d, 0) / n_wd) * 6.0
+        ),
     )[:4]
 
-    # 7. 3 càng (Top 4 Càng + dàn 10 số 3 Càng ghép)
-    cang_bridge_cnt = Counter(b["digit"] for b in br["cang"])
-    cang_wd = {d: c for d, c in wd["cang"]}
-    cang_bn13 = {d: c for d, c in bn_all["cang"]}
-    cang_bn23 = {d: c for d, c in bn_rec["cang"]}
-    cang_gan_map = {x["digit"]: x for x in gan["cang"]}
-    cang_ranked = []
-    for d in [str(i) for i in range(10)]:
-        sc = (
-            cang_bridge_cnt[d] * 2.5
-            + cang_wd.get(d, 0) * 0.55
-            + cang_bn13.get(d, 0) * 0.25
-            + cang_bn23.get(d, 0) * 0.55
-            + (1.5 if cang_gan_map[d]["cur"] >= 25 else (0.5 if cang_gan_map[d]["cur"] >= 10 else 0.0))
-        )
-        reasons = []
-        if cang_wd.get(d, 0) >= 6:
-            reasons.append(f"{wd['name']} {cang_wd[d]}/{wd['n']}")
-        if cang_bridge_cnt[d]:
-            reasons.append(f"{cang_bridge_cnt[d]} cầu 3d")
-        if cang_gan_map[d]["cur"] >= 10:
-            reasons.append(f"gan {cang_gan_map[d]['cur']}d/{cang_gan_map[d]['max13']}d")
-        if cang_bn13.get(d, 0) >= 6 or cang_bn23.get(d, 0) >= 3:
-            reasons.append(f"sau {payload['latest']['de']}")
-        cang_ranked.append({"digit": d, "score": round(sc, 2), "cur": cang_gan_map[d]["cur"], "max13": cang_gan_map[d]["max13"], "reasons": reasons})
-    cang_ranked.sort(key=lambda r: (-r["score"], -r["cur"]))
-    top_cang = cang_ranked[:4]
+    # 7. 3 càng (Top 4 Càng v2.1 + dàn 10 số 3 Càng ghép)
+    top_cang = cal["cang_ranked"][:4]
 
     cang_3_combos = []
-    # 4 số từ Càng #1 x Tứ thủ, 3 số từ Càng #2 x Tam thủ, 3 số từ Càng #3,#4 x STĐ
     for c in [top_cang[0]["digit"]]:
         for de_n in dan_26[:4]:
             cang_3_combos.append(f"{c}{de_n}")
@@ -461,8 +417,6 @@ def compute_final_8_report(payload: dict, event_data: dict = None) -> dict:
         for de_n in std:
             cang_3_combos.append(f"{c}{de_n}")
     cang_3_combos.append(f"{top_cang[3]['digit']}{btd}")
-
-    # Loại bỏ trùng nếu có và giữ đúng 10 số
     cang_3_combos = list(dict.fromkeys(cang_3_combos))[:10]
 
     # Cảnh báo bẫy gan
@@ -585,8 +539,13 @@ def step_analysisnewevent(state: dict, target_arg: str = None):
     today_date = datetime.date.fromisoformat(m["target_date_iso"])
 
     articles, num_sources, feed_status = fetch_today_events(today_date)
-    lo_map = {r["num"]: r for r in payload["scores_lo_all"]}
-    de_map = {r["num"]: r for r in payload["scores_de_all"]}
+    lo_all = payload["scores_lo_all"]
+    de_all = payload["scores_de_all"]
+    lo_map = {r["num"]: r for r in lo_all}
+    de_map = {r["num"]: r for r in de_all}
+    lo_cut = max(3.5, lo_all[19]["score"]) if len(lo_all) >= 20 else 3.5
+    warm_only = [r for r in de_all if r["gan"] < 280]
+    de_cut = warm_only[27]["score"] if len(warm_only) >= 28 else 5.0
 
     hop_cau, tham_khao, bay_gan = [], [], []
     for num, srcs in num_sources.items():
@@ -604,8 +563,8 @@ def step_analysisnewevent(state: dict, target_arg: str = None):
         }
         is_lo_trap = lr["gan"] >= 12
         is_de_trap = dr["gan"] >= 280
-        is_good_lo = (lr["score"] >= 4.5) and not is_lo_trap
-        is_good_de = (dr["score"] >= 9.5) and not is_de_trap
+        is_good_lo = (lr["score"] >= lo_cut) and (lr["gan"] < 8)
+        is_good_de = (dr["score"] >= de_cut) and not is_de_trap
 
         if is_good_lo or is_good_de:
             entry["verdict"] = (

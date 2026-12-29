@@ -44,7 +44,8 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
     wd_name, station_name = eng.WEEKDAY_NAMES[target_wd]
 
     cur_year = last["date_iso"][:4]
-    d_yr = [d for d in draws if d["date_iso"].startswith(f"{cur_year}-")]
+    d_yr_cal = [d for d in draws if d["date_iso"].startswith(f"{cur_year}-")]
+    d_yr = d_yr_cal if len(d_yr_cal) >= 60 else draws[-min(n, 365):]
     n_yr = len(d_yr)
     start_yr = n - n_yr
 
@@ -53,7 +54,7 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
     cam_dau = [str(i) for i in range(10) if not any(x.startswith(str(i)) for x in c_last)]
     cam_duoi = [str(i) for i in range(10) if not any(x.endswith(str(i)) for x in c_last)]
 
-    avg_uniq = sum(len(set(d["loto_list"])) for d in d_yr) / n_yr
+    avg_uniq = sum(len(set(d["loto_list"])) for d in d_yr) / max(1, n_yr)
     p_btl = avg_uniq / 100.0
     p_stl = 1 - (1 - p_btl) ** 2
 
@@ -212,152 +213,12 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
         for x in d["loto_list"]:
             lo30[x] += 1
 
-    # Multi-factor Lô scoring (same exact formula as xsmb_engine.py)
-    br_stl_n = Counter()
-    for r in stl_b[:15]:
-        a, b = r[3].split("-")
-        br_stl_n[a] = max(br_stl_n[a], r[0])
-        br_stl_n[b] = max(br_stl_n[b], r[0])
-    br_btl_n = {r[3]: (r[0], r[1] / (n_yr - 1) * 100) for r in btl_b}
-
-    ad_cnt, adr_cnt = Counter(), Counter()
-    for d in after_de:
-        for x in set(d["loto_list"]):
-            ad_cnt[x] += 1
-    for d in after_de_rec:
-        for x in set(d["loto_list"]):
-            adr_cnt[x] += 1
-
-    lo_scores = []
-    for x in range(100):
-        s = f"{x:02d}"
-        gl = lo_gan[s]
-        wpct = w_lo[s] / len(wd_draws) * 100 if wd_draws else 0
-        adp = ad_cnt[s] / len(after_de) * 100 if after_de else 0
-        adrp = adr_cnt[s] / len(after_de_rec) * 100 if after_de_rec else 0
-        sc, tags = 0.0, []
-        if wpct >= 35.0:
-            sc += 3.0; tags.append(f"Vua {wd_name} {w_lo[s]}/{len(wd_draws)} ({wpct:.1f}%)")
-        elif wpct >= 28.0:
-            sc += 1.5; tags.append(f"{wd_name} tốt ({wpct:.1f}%)")
-        if s in br_btl_n:
-            sc += 2.5; tags.append(f"BTL cầu {br_btl_n[s][0]}d ({br_btl_n[s][1]:.1f}%)")
-        if br_stl_n[s] >= 7:
-            sc += 2.0; tags.append(f"STL cầu {br_stl_n[s]}d")
-        if s in (p_dbg1, p_dbg1[::-1]):
-            sc += 2.0; tags.append(f"Pascal ĐB+G1 ({p_dbg1})")
-        if any(s in k["pair"].split("-") for k in keps):
-            sc += 1.5; tags.append("Cầu kẹp")
-        if adp >= 34.0:
-            sc += 2.0; tags.append(f"Sau {last['db_tail2']} 13y ({adp:.1f}%)")
-        if adrp >= 40.0:
-            sc += 2.0; tags.append(f"Sau {last['db_tail2']} 23+ ({adrp:.1f}%)")
-        if s[0] in cam_dau:
-            sc += 1.5; tags.append(f"Bật Đầu câm {s[0]}")
-        if s[1] in cam_duoi:
-            sc += 1.5; tags.append(f"Bật Đuôi câm {s[1]}")
-        if 2 <= gl <= 7:
-            sc += 1.5; tags.append(f"Nhịp chín ({gl}d)")
-        elif gl == 1:
-            sc += 0.5; tags.append("gan 1d")
-        elif gl >= 12:
-            sc -= 2.0; tags.append(f"Bẫy Lô Gan ({gl}d)")
-        if lo30[s] >= 10:
-            sc += 1.0; tags.append(f"Nóng 30d ({lo30[s]}x)")
-        lo_scores.append(
-            {
-                "num": s,
-                "score": round(sc, 1),
-                "gan": gl,
-                "c15": lo15[s],
-                "c30": lo30[s],
-                "c_wd": w_lo[s],
-                "wd_n": len(wd_draws),
-                "trap": gl >= 12,
-                "tags": tags,
-            }
-        )
-    lo_scores.sort(key=lambda r: (-r["score"], -r["c_wd"], r["gan"]))
-
-    # Multi-factor Đề scoring (same exact formula as xsmb_engine.py)
-    cham_cnt = Counter(r[3] for r in cham_b)
-    cham_max = {}
-    for r in cham_b:
-        cham_max[r[3]] = max(cham_max.get(r[3], 0), r[0])
-    c1_d = Counter(x[2] for x in c1pos if x[0] >= 11)
-    tong_bc = Counter(r[3] for r in tong_b)
-
-    w_dau = Counter(d["db_tail2"][0] for d in wd_draws)
-    w_duoi = Counter(d["db_tail2"][1] for d in wd_draws)
-    w_tong = Counter(d["db_sum"] for d in wd_draws)
-    w_bo = Counter(eng.get_bo(d["db_tail2"]) for d in wd_draws)
-    ad_tong = Counter(d["db_sum"] for d in after_de)
-    ad_bo = Counter(eng.get_bo(d["db_tail2"]) for d in after_de)
-    adr_tong = Counter(d["db_sum"] for d in after_de_rec)
-    adr_bo = Counter(eng.get_bo(d["db_tail2"]) for d in after_de_rec)
-
-    dau_g = {r[0]: r[1] for r in dau_stats}
-    duoi_g = {r[0]: r[1] for r in duoi_stats}
-    tong_g = {r[0]: r[1] for r in tong_stats}
-    de_g_map = {r[0]: r[1] for r in de_stats}
-
-    de_scores = []
-    for x in range(100):
-        s = f"{x:02d}"
-        d0, d1 = s[0], s[1]
-        t = str((int(d0) + int(d1)) % 10)
-        bo = eng.get_bo(s)
-        gan = de_g_map[s]
-        cyr = sum(1 for d in d_yr if d["db_tail2"] == s)
-        cwd = sum(1 for d in wd_draws if d["db_tail2"] == s)
-        sc, tags = 0.0, []
-        for ch in set(s):
-            if cham_max.get(ch, 0) >= 5:
-                sc += 2.5; tags.append(f"Chạm {ch} (cầu {cham_max[ch]}d)")
-            elif cham_cnt.get(ch, 0) >= 2:
-                sc += 2.0; tags.append(f"Chạm {ch} ({cham_cnt[ch]} cầu 4d)")
-            elif cham_cnt.get(ch, 0) == 1:
-                sc += 1.0; tags.append(f"Chạm {ch} (4d)")
-            if c1_d[ch] >= 1:
-                sc += 1.0; tags.append(f"1-pos Chạm {ch}")
-        if dau_g[d0] >= 15:
-            sc += 1.5; tags.append(f"Đầu {d0} gan {dau_g[d0]}d")
-        if duoi_g[d1] >= 12:
-            sc += 1.5; tags.append(f"Đuôi {d1} gan {duoi_g[d1]}d")
-        if w_dau[d0] >= 6:
-            sc += 1.0; tags.append(f"Đầu {d0} {wd_name} ({w_dau[d0]})")
-        if w_duoi[d1] >= 6:
-            sc += 1.0; tags.append(f"Đuôi {d1} {wd_name} ({w_duoi[d1]})")
-        if tong_bc[t] >= 1:
-            sc += 2.0; tags.append(f"Tổng {t} ({tong_bc[t]} cầu 3d)")
-        if tong_g[t] >= 12:
-            sc += 1.5; tags.append(f"Tổng {t} gan {tong_g[t]}d")
-        if w_tong[t] >= 6:
-            sc += 1.5; tags.append(f"Tổng {t} {wd_name} ({w_tong[t]})")
-        if ad_tong[t] >= 6 or adr_tong[t] >= 3:
-            sc += 1.0; tags.append(f"Tổng {t} sau {last['db_tail2']}")
-        if w_bo[bo] >= 5:
-            sc += 1.5; tags.append(f"Bộ {bo} {wd_name} ({w_bo[bo]})")
-        if ad_bo[bo] >= 5 or adr_bo[bo] >= 3:
-            sc += 1.0; tags.append(f"Bộ {bo} sau {last['db_tail2']}")
-        if gan <= 160:
-            sc += 1.0
-        elif gan >= 280:
-            sc -= 1.0; tags.append(f"Bẫy Đại Gan ({gan}d)")
-        de_scores.append(
-            {
-                "num": s,
-                "score": round(sc, 1),
-                "tong": t,
-                "bo": bo,
-                "gan": gan,
-                "c_yr": cyr,
-                "c_wd": cwd,
-                "trap": gan >= 280,
-                "tags": tags,
-            }
-        )
-    de_scores.sort(key=lambda r: (-r["score"], r["gan"]))
+    # Shared Empirical v2.1 scoring engine (single source of truth with xsmb_engine.py)
+    cal_v21 = eng.compute_calibrated_scores(
+        draws, target_wd, wd_name, start_yr, (stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, c1pos)
+    )
+    lo_scores = cal_v21["lo_scores"]
+    de_scores = cal_v21["de_scores"]
 
     weekday_matrix = []
     for w, (wn, stn) in enumerate(eng.WEEKDAY_NAMES):
@@ -575,6 +436,13 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
         },
         "scores_lo_all": lo_scores,
         "scores_de_all": de_scores,
+        "calibrated_v21": {
+            "stl_ranked": cal_v21["stl_ranked"][:12],
+            "tong_ranked": cal_v21["tong_ranked"],
+            "dau_ranked": cal_v21["dau_ranked"],
+            "duoi_ranked": cal_v21["duoi_ranked"],
+            "cang_ranked": cal_v21["cang_ranked"],
+        },
         "weekday_matrix": weekday_matrix,
         "weekly_matrix": weekly_matrix,
         "recent_30": recent_30,
