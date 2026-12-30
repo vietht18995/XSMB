@@ -7,9 +7,9 @@
       "status": "ok"
     },
     "analysisnewxs": {
-      "last_run": "29/12/2026 17:00 UTC+7",
-      "target_date": "29/12/2026",
-      "target_date_iso": "2026-12-29",
+      "last_run": "30/12/2026 09:01 UTC+7",
+      "target_date": "30/12/2026",
+      "target_date_iso": "2026-12-30",
       "status": "ok"
     },
     "analysisnewevent": {
@@ -3791,507 +3791,492 @@
     }
   },
   "analysis_xs": {
-    "generated_at": "29/12/2026 17:00 UTC+7",
-    "target_date": "29/12/2026",
-    "target_date_iso": "2026-12-29",
-    "target_weekday": "Thứ Ba",
-    "target_station": "Quảng Ninh",
+    "generated_at": "30/12/2026 09:01 UTC+7",
+    "target_date": "30/12/2026",
+    "target_date_iso": "2026-12-30",
+    "target_weekday": "Thứ Tư",
+    "target_station": "Bắc Ninh",
     "top_lo": [
       {
-        "num": "71",
-        "score": 8.2,
-        "gan": 3,
-        "c15": 6,
-        "c30": 12,
+        "num": "41",
+        "score": 5.9,
+        "gan": 1,
+        "c15": 8,
+        "c30": 11,
+        "c_wd": 15,
+        "wd_n": 50,
+        "trap": false,
+        "tags": [
+          "BTL cầu 5d (26.0%)",
+          "Cầu STL 6d (43.0%)",
+          "Thứ Tư tốt (30.0%)",
+          "Bật Đầu câm 4",
+          "Nóng 30d (11x)"
+        ]
+      },
+      {
+        "num": "18",
+        "score": 5.8,
+        "gan": 5,
+        "c15": 2,
+        "c30": 7,
+        "c_wd": 12,
+        "wd_n": 50,
+        "trap": false,
+        "tags": [
+          "Pascal G1 (81)",
+          "Lô kẹp khe (17·19)",
+          "BTL cầu 5d (25.4%)",
+          "Nhịp chín vàng (5d)"
+        ]
+      },
+      {
+        "num": "68",
+        "score": 5.5,
+        "gan": 0,
+        "c15": 3,
+        "c30": 8,
         "c_wd": 14,
         "wd_n": 50,
         "trap": false,
         "tags": [
-          "Pascal ĐB+G1 lộn (17→71)",
-          "BTL cầu 5d (25.2%)",
-          "Thứ Ba tốt (28.0%)",
-          "Nhịp chín (3d)",
-          "Nóng 30d (12x)"
+          "Pascal ĐB+G1 lộn (86→68)",
+          "Thứ Tư tốt (28.0%)",
+          "Bạc nhớ kép sau 54 (34%/40%)",
+          "Nhịp bệt nóng"
         ]
       },
       {
-        "num": "91",
-        "score": 5.0,
-        "gan": 4,
-        "c15": 3,
-        "c30": 6,
+        "num": "42",
+        "score": 5.2,
+        "gan": 5,
+        "c15": 4,
+        "c30": 10,
         "c_wd": 17,
         "wd_n": 50,
         "trap": false,
         "tags": [
-          "Cầu kẹp X-AB-X",
-          "Pascal G1 (19)",
-          "Vua Thứ Ba 17/50 (34.0%)",
-          "Nhịp chín (4d)"
+          "Vua Thứ Tư 17/50 (34.0%)",
+          "Bật Đầu câm 4",
+          "Nhịp chín vàng (5d)",
+          "Nóng 30d (10x)"
         ]
       },
       {
-        "num": "75",
+        "num": "79",
         "score": 4.8,
         "gan": 0,
-        "c15": 5,
-        "c30": 9,
-        "c_wd": 15,
-        "wd_n": 50,
-        "trap": false,
-        "tags": [
-          "BTL cầu 5d (24.9%)",
-          "Cầu STL 6d (43.7%)",
-          "Thứ Ba tốt (30.0%)",
-          "Nhịp bệt nóng"
-        ]
-      },
-      {
-        "num": "10",
-        "score": 4.7,
-        "gan": 4,
-        "c15": 2,
-        "c30": 5,
-        "c_wd": 16,
-        "wd_n": 50,
-        "trap": false,
-        "tags": [
-          "BTL cầu 7d (31.1%)",
-          "Cầu STL 7d (45.4%)",
-          "Thứ Ba tốt (32.0%)",
-          "Nhịp chín (4d)"
-        ]
-      },
-      {
-        "num": "14",
-        "score": 4.6,
-        "gan": 2,
-        "c15": 7,
-        "c30": 10,
-        "c_wd": 15,
-        "wd_n": 50,
-        "trap": false,
-        "tags": [
-          "Cầu STL 6d (43.1%)",
-          "Thứ Ba tốt (30.0%)",
-          "Nhịp chín (2d)",
-          "Nóng 30d (10x)"
-        ]
-      },
-      {
-        "num": "97",
-        "score": 4.5,
-        "gan": 5,
-        "c15": 8,
-        "c30": 16,
-        "c_wd": 13,
-        "wd_n": 50,
-        "trap": false,
-        "tags": [
-          "Lô kẹp khe (96·98)",
-          "Bật Đuôi câm 7",
-          "Nhịp chín vàng (5d)",
-          "Nóng 30d (16x)"
-        ]
-      },
-      {
-        "num": "70",
-        "score": 4.4,
-        "gan": 0,
-        "c15": 3,
-        "c30": 9,
-        "c_wd": 17,
-        "wd_n": 50,
-        "trap": false,
-        "tags": [
-          "BTL cầu 5d (28.6%)",
-          "Vua Thứ Ba 17/50 (34.0%)",
-          "Nhịp bệt nóng"
-        ]
-      },
-      {
-        "num": "23",
-        "score": 4.4,
-        "gan": 2,
-        "c15": 8,
-        "c30": 10,
-        "c_wd": 14,
-        "wd_n": 50,
-        "trap": false,
-        "tags": [
-          "Lô kẹp khe (22·24)",
-          "Thứ Ba tốt (28.0%)",
-          "Nhịp chín (2d)",
-          "Nóng 30d (10x)"
-        ]
-      },
-      {
-        "num": "77",
-        "score": 4.2,
-        "gan": 6,
         "c15": 4,
         "c30": 7,
         "c_wd": 16,
         "wd_n": 50,
         "trap": false,
         "tags": [
-          "Lô kẹp khe (76·78)",
-          "Thứ Ba tốt (32.0%)",
-          "Bật Đuôi câm 7",
-          "Nhịp chín vàng (6d)"
+          "BTL cầu 5d (26.3%)",
+          "Cầu STL 6d (43.3%)",
+          "Thứ Tư tốt (32.0%)",
+          "Nhịp bệt nóng"
+        ]
+      },
+      {
+        "num": "56",
+        "score": 4.5,
+        "gan": 0,
+        "c15": 5,
+        "c30": 10,
+        "c_wd": 8,
+        "wd_n": 50,
+        "trap": false,
+        "tags": [
+          "BTL cầu 5d (24.3%)",
+          "Cầu STL 7d (43.9%)",
+          "Nhịp bệt nóng",
+          "Nóng 30d (10x)"
+        ]
+      },
+      {
+        "num": "97",
+        "score": 4.2,
+        "gan": 6,
+        "c15": 7,
+        "c30": 16,
+        "c_wd": 11,
+        "wd_n": 50,
+        "trap": false,
+        "tags": [
+          "Cầu STL 6d (43.3%)",
+          "Nhịp chín vàng (6d)",
+          "Nóng 30d (16x)"
+        ]
+      },
+      {
+        "num": "88",
+        "score": 4.1,
+        "gan": 2,
+        "c15": 4,
+        "c30": 9,
+        "c_wd": 17,
+        "wd_n": 50,
+        "trap": false,
+        "tags": [
+          "Lô kẹp khe (87·89)",
+          "Vua Thứ Tư 17/50 (34.0%)",
+          "Nhịp chín (2d)"
         ]
       },
       {
         "num": "86",
         "score": 4.1,
-        "gan": 2,
+        "gan": 3,
         "c15": 3,
-        "c30": 6,
-        "c_wd": 15,
+        "c30": 5,
+        "c_wd": 13,
         "wd_n": 50,
         "trap": false,
         "tags": [
-          "BTL cầu 6d (27.7%)",
-          "Thứ Ba tốt (30.0%)",
-          "Bật Đầu câm 8",
-          "Nhịp chín (2d)"
+          "Pascal ĐB+G1 (86)",
+          "Nhịp chín (3d)"
+        ]
+      },
+      {
+        "num": "47",
+        "score": 4.1,
+        "gan": 5,
+        "c15": 4,
+        "c30": 7,
+        "c_wd": 9,
+        "wd_n": 50,
+        "trap": false,
+        "tags": [
+          "Cầu STL 6d (45.3%)",
+          "Bật Đầu câm 4",
+          "Nhịp chín vàng (5d)"
         ]
       }
     ],
     "top_de_warm": [
       {
-        "num": "87",
-        "score": 10.5,
-        "tong": "5",
-        "bo": "23",
-        "gan": 77,
-        "c_yr": 4,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Chạm 8 (2 cầu 4-5d)",
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×3)",
-          "Sát kép",
-          "Tổng 5 mạnh (+2.6đ)",
-          "Đầu 8 gan 20d",
-          "Bộ 23 mạnh Thứ Ba (7/50)",
-          "Đầu 8 Thứ Ba (9)",
-          "Nhịp ấm vàng (77d)"
-        ]
-      },
-      {
-        "num": "99",
-        "score": 9.9,
-        "tong": "8",
-        "bo": "44",
-        "gan": 106,
-        "c_yr": 2,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Tổng 8 mạnh (+2.5đ)",
-          "Lô 99 nổ 2 nháy kỳ trước",
-          "Đuôi 9 Thứ Ba (7)",
-          "Nhịp ấm vàng (106d)"
-        ]
-      },
-      {
-        "num": "90",
-        "score": 9.6,
-        "tong": "9",
-        "bo": "04",
-        "gan": 70,
-        "c_yr": 4,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Chạm 0 gan 10d",
-          "Chạm 0 (4 cầu 4-5d)",
-          "Sát kép",
-          "Đuôi 0 gan 24d",
-          "Nhịp ấm vàng (70d)"
-        ]
-      },
-      {
-        "num": "96",
-        "score": 8.9,
-        "tong": "5",
-        "bo": "14",
-        "gan": 95,
-        "c_yr": 3,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Bệt chạm Đề 6",
-          "Tổng 5 mạnh (+2.6đ)",
-          "Bộ 14 mạnh Thứ Ba (6/50)",
-          "Nhịp ấm vàng (95d)"
-        ]
-      },
-      {
-        "num": "29",
-        "score": 8.9,
-        "tong": "1",
-        "bo": "24",
-        "gan": 47,
-        "c_yr": 4,
-        "c_wd": 2,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Tổng 1 mạnh (+3.7đ)",
-          "Bộ 24 mạnh Thứ Ba (6/50)",
-          "Đầu 2 Thứ Ba (8)",
-          "Đuôi 9 Thứ Ba (7)"
-        ]
-      },
-      {
-        "num": "80",
-        "score": 8.9,
-        "tong": "8",
-        "bo": "03",
-        "gan": 125,
-        "c_yr": 4,
-        "c_wd": 2,
-        "trap": false,
-        "tags": [
-          "Chạm 8 (2 cầu 4-5d)",
-          "Chạm 0 gan 10d",
-          "Chạm 0 (4 cầu 4-5d)",
-          "Tổng 8 mạnh (+2.5đ)",
-          "Đuôi 0 gan 24d",
-          "Đầu 8 gan 20d",
-          "Đầu 8 Thứ Ba (9)",
-          "Nhịp ấm vàng (125d)"
-        ]
-      },
-      {
-        "num": "97",
-        "score": 8.8,
-        "tong": "6",
-        "bo": "24",
-        "gan": 175,
-        "c_yr": 3,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×3)",
-          "Bộ 24 mạnh Thứ Ba (6/50)",
-          "Nhịp ấm (175d)"
-        ]
-      },
-      {
-        "num": "09",
-        "score": 8.6,
-        "tong": "9",
-        "bo": "04",
-        "gan": 69,
-        "c_yr": 2,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Chạm 0 gan 10d",
-          "Chạm 0 (4 cầu 4-5d)",
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Sát kép",
-          "Đuôi 9 Thứ Ba (7)",
-          "Nhịp ấm vàng (69d)"
-        ]
-      },
-      {
-        "num": "69",
-        "score": 8.6,
-        "tong": "5",
-        "bo": "14",
-        "gan": 28,
-        "c_yr": 4,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Bệt chạm Đề 6",
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Tổng 5 mạnh (+2.6đ)",
-          "Bộ 14 mạnh Thứ Ba (6/50)",
-          "Đuôi 9 Thứ Ba (7)"
-        ]
-      },
-      {
-        "num": "14",
-        "score": 8.4,
-        "tong": "5",
-        "bo": "14",
-        "gan": 51,
-        "c_yr": 6,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm 4 gan 9d",
-          "Tổng 5 mạnh (+2.6đ)",
-          "Đuôi 4 gan 26d",
-          "Bộ 14 mạnh Thứ Ba (6/50)",
-          "Nhịp ấm vàng (51d)"
-        ]
-      },
-      {
-        "num": "73",
-        "score": 8.3,
+        "num": "46",
+        "score": 11.7,
         "tong": "0",
-        "bo": "23",
-        "gan": 92,
-        "c_yr": 1,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×3)",
-          "Tổng 0 mạnh (+2.4đ)",
-          "Bộ 23 mạnh Thứ Ba (7/50)",
-          "Nhịp ấm vàng (92d)"
-        ]
-      },
-      {
-        "num": "10",
-        "score": 8.2,
-        "tong": "1",
-        "bo": "01",
-        "gan": 150,
-        "c_yr": 1,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm 0 gan 10d",
-          "Chạm 0 (4 cầu 4-5d)",
-          "Sát kép",
-          "Tổng 1 mạnh (+3.7đ)",
-          "Đuôi 0 gan 24d",
-          "Nhịp ấm (150d)"
-        ]
-      },
-      {
-        "num": "00",
-        "score": 8.2,
-        "tong": "0",
-        "bo": "00",
-        "gan": 153,
+        "bo": "14",
+        "gan": 55,
         "c_yr": 3,
         "c_wd": 1,
         "trap": false,
         "tags": [
-          "Chạm 0 gan 10d",
-          "Chạm 0 (4 cầu 4-5d)",
-          "Tổng 0 mạnh (+2.4đ)",
-          "Đuôi 0 gan 24d",
-          "Bộ 00 gan 153d",
-          "Nhịp ấm (153d)"
-        ]
-      },
-      {
-        "num": "19",
-        "score": 8.1,
-        "tong": "0",
-        "bo": "14",
-        "gan": 166,
-        "c_yr": 2,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (9×2)",
-          "Chạm 9 gan 8d",
-          "Tổng 0 mạnh (+2.4đ)",
-          "Bộ 14 mạnh Thứ Ba (6/50)",
-          "Đuôi 9 Thứ Ba (7)",
-          "Nhịp ấm (166d)"
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Chạm G7 (6×2)",
+          "Tổng 0 mạnh (+4.5đ)",
+          "Bộ 14 mạnh Thứ Tư (6/50)",
+          "Đầu 4 Thứ Tư (7)",
+          "Nhịp ấm vàng (55d)"
         ]
       },
       {
         "num": "84",
-        "score": 7.8,
+        "score": 9.9,
         "tong": "2",
         "bo": "34",
-        "gan": 195,
+        "gan": 196,
         "c_yr": 2,
-        "c_wd": 1,
+        "c_wd": 0,
         "trap": false,
         "tags": [
-          "Chạm 8 (2 cầu 4-5d)",
-          "Chạm 4 gan 9d",
-          "Đuôi 4 gan 26d",
-          "Đầu 8 gan 20d",
-          "Bộ 34 gan 27d",
-          "Đầu 8 Thứ Ba (9)",
-          "Nhịp ấm (195d)"
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Tổng 2 mạnh (+3.9đ)",
+          "Đầu 8 gan 21d",
+          "Bộ 34 gan 28d",
+          "Đầu 8 Thứ Tư (7)",
+          "Nhịp ấm (196d)"
         ]
       },
       {
-        "num": "01",
-        "score": 7.7,
+        "num": "00",
+        "score": 9.7,
+        "tong": "0",
+        "bo": "00",
+        "gan": 154,
+        "c_yr": 3,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm 0 gan 11d",
+          "Chạm 0 (2 cầu 4-5d)",
+          "Tổng 0 mạnh (+4.5đ)",
+          "Đuôi 0 gan 25d",
+          "Bộ 00 gan 154d",
+          "Nhịp ấm (154d)"
+        ]
+      },
+      {
+        "num": "64",
+        "score": 9.5,
+        "tong": "0",
+        "bo": "14",
+        "gan": 240,
+        "c_yr": 2,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm G7 (6×2)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Tổng 0 mạnh (+4.5đ)",
+          "Bộ 14 mạnh Thứ Tư (6/50)",
+          "Đầu 6 Thứ Tư (7)"
+        ]
+      },
+      {
+        "num": "42",
+        "score": 9.1,
+        "tong": "6",
+        "bo": "24",
+        "gan": 72,
+        "c_yr": 6,
+        "c_wd": 2,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Tổng 6 mạnh (+2.9đ)",
+          "Đầu 4 Thứ Tư (7)",
+          "Nhịp ấm vàng (72d)"
+        ]
+      },
+      {
+        "num": "10",
+        "score": 9.1,
         "tong": "1",
         "bo": "01",
-        "gan": 60,
+        "gan": 151,
+        "c_yr": 1,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm 0 gan 11d",
+          "Chạm 0 (2 cầu 4-5d)",
+          "Sát kép",
+          "Tổng 1 mạnh (+4.0đ)",
+          "Đuôi 0 gan 25d",
+          "Đầu 1 Thứ Tư (7)",
+          "Nhịp ấm (151d)"
+        ]
+      },
+      {
+        "num": "19",
+        "score": 8.9,
+        "tong": "0",
+        "bo": "14",
+        "gan": 167,
+        "c_yr": 2,
+        "c_wd": 2,
+        "trap": false,
+        "tags": [
+          "Chạm 9 gan 9d",
+          "Tổng 0 mạnh (+4.5đ)",
+          "Bộ 14 mạnh Thứ Tư (6/50)",
+          "Đầu 1 Thứ Tư (7)",
+          "Đuôi 9 Thứ Tư (8)",
+          "Nhịp ấm (167d)"
+        ]
+      },
+      {
+        "num": "65",
+        "score": 8.8,
+        "tong": "1",
+        "bo": "01",
+        "gan": 42,
         "c_yr": 4,
         "c_wd": 0,
         "trap": false,
         "tags": [
-          "Chạm 0 gan 10d",
-          "Chạm 0 (4 cầu 4-5d)",
+          "Chạm G7 (6×2)",
+          "Bệt chạm Đề 5",
           "Sát kép",
-          "Tổng 1 mạnh (+3.7đ)",
-          "Đuôi 1 Thứ Ba (8)",
-          "Nhịp ấm vàng (60d)"
+          "Tổng 1 mạnh (+4.0đ)",
+          "Lô 65 nổ 2 nháy kỳ trước",
+          "Đầu 6 Thứ Tư (7)"
+        ]
+      },
+      {
+        "num": "48",
+        "score": 8.6,
+        "tong": "2",
+        "bo": "34",
+        "gan": 251,
+        "c_yr": 5,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Tổng 2 mạnh (+3.9đ)",
+          "Bộ 34 gan 28d",
+          "Đầu 4 Thứ Tư (7)",
+          "Đuôi 8 Thứ Tư (7)"
+        ]
+      },
+      {
+        "num": "44",
+        "score": 8.5,
+        "tong": "8",
+        "bo": "44",
+        "gan": 104,
+        "c_yr": 4,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Tổng 8 mạnh (+2.1đ)",
+          "Đầu 4 Thứ Tư (7)",
+          "Nhịp ấm vàng (104d)"
+        ]
+      },
+      {
+        "num": "80",
+        "score": 8.3,
+        "tong": "8",
+        "bo": "03",
+        "gan": 126,
+        "c_yr": 4,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm 0 gan 11d",
+          "Chạm 0 (2 cầu 4-5d)",
+          "Tổng 8 mạnh (+2.1đ)",
+          "Đuôi 0 gan 25d",
+          "Đầu 8 gan 21d",
+          "Đầu 8 Thứ Tư (7)",
+          "Nhịp ấm (126d)"
+        ]
+      },
+      {
+        "num": "43",
+        "score": 8.3,
+        "tong": "7",
+        "bo": "34",
+        "gan": 132,
+        "c_yr": 3,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Sát kép",
+          "Bộ 34 gan 28d",
+          "Đầu 4 Thứ Tư (7)",
+          "Nhịp ấm (132d)"
+        ]
+      },
+      {
+        "num": "14",
+        "score": 8.0,
+        "tong": "5",
+        "bo": "14",
+        "gan": 52,
+        "c_yr": 6,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 4",
+          "Chạm 4 cầu >=6d",
+          "Bộ 14 mạnh Thứ Tư (6/50)",
+          "Đầu 1 Thứ Tư (7)",
+          "Nhịp ấm vàng (52d)"
+        ]
+      },
+      {
+        "num": "20",
+        "score": 8.0,
+        "tong": "2",
+        "bo": "02",
+        "gan": 25,
+        "c_yr": 2,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm 0 gan 11d",
+          "Chạm 0 (2 cầu 4-5d)",
+          "Tổng 2 mạnh (+3.9đ)",
+          "Đuôi 0 gan 25d",
+          "Bộ 02 gan 25d"
+        ]
+      },
+      {
+        "num": "60",
+        "score": 7.8,
+        "tong": "6",
+        "bo": "01",
+        "gan": 39,
+        "c_yr": 4,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Chạm G7 (6×2)",
+          "Chạm 0 gan 11d",
+          "Chạm 0 (2 cầu 4-5d)",
+          "Tổng 6 mạnh (+2.9đ)",
+          "Đuôi 0 gan 25d",
+          "Đầu 6 Thứ Tư (7)"
+        ]
+      },
+      {
+        "num": "55",
+        "score": 7.8,
+        "tong": "0",
+        "bo": "00",
+        "gan": 193,
+        "c_yr": 4,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 5",
+          "Tổng 0 mạnh (+4.5đ)",
+          "Bộ 00 gan 154d",
+          "Nhịp ấm (193d)"
         ]
       }
     ],
     "summary_pillars": {
       "cam_dau": [
-        "8"
+        "4"
       ],
-      "cam_duoi": [
-        "7"
-      ],
-      "pascal_dbg1": "17",
-      "stl_pascal": "17-71",
-      "pascal_pct": 47.9,
+      "cam_duoi": [],
+      "pascal_dbg1": "86",
+      "stl_pascal": "68-86",
+      "pascal_pct": 48.04,
       "keps": [
-        "58-85",
-        "56-65",
-        "19-91",
-        "09-90"
+        "22-22",
+        "89-98"
       ],
       "top_stl_bridges": [
-        "04-40 (10d)",
-        "58-85 (9d)",
-        "67-76 (9d)",
-        "24-42 (8d)",
-        "01-10 (7d)"
+        "49-94 (10d)",
+        "78-87 (8d)",
+        "01-10 (8d)",
+        "14-41 (8d)",
+        "56-65 (7d)"
       ],
       "top_cham": [
-        "Chạm 0 (4 cầu)",
-        "Chạm 8 (2 cầu)",
-        "Chạm 5 (1 cầu)",
-        "Chạm 7 (1 cầu)"
+        "Chạm 4 (2 cầu)",
+        "Chạm 0 (2 cầu)",
+        "Chạm 6 (1 cầu)",
+        "Chạm 2 (1 cầu)",
+        "Chạm 5 (1 cầu)"
       ],
       "top_tong_gan": [
-        "T2 (16d/64d)",
-        "T5 (13d/58d)",
-        "T6 (12d/66d)"
+        "T2 (17d/64d)",
+        "T5 (14d/58d)",
+        "T6 (13d/66d)"
       ],
       "top_cang_gan": [
-        "C8 (17d/48d)",
-        "C0 (15d/59d)",
-        "C2 (10d/78d)"
+        "C8 (18d/48d)",
+        "C0 (16d/59d)",
+        "C2 (11d/78d)"
       ]
     }
   },
