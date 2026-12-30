@@ -1,5 +1,5 @@
 # CẬP NHẬT DỮ LIỆU XSMB MỚI NHẤT (`/updatenewxs` — 19:00 UTC+7)
-- **Thời gian đồng bộ:** `30/12/2026 02:52 UTC+7`
+- **Thời gian đồng bộ:** `30/12/2026 17:07 UTC+7`
 - **Kỳ quay mới nhất:** **Thứ Ba 29/12/2026 — Đài Quảng Ninh**
 - **Giải ĐB:** **`83154`** → Đề **`54`** | Càng **`1`** | Tổng **`9`** | Bộ **`04`**
 - **Giải Nhất:** `44021`
