@@ -1,40 +1,46 @@
 # PHÂN TÍCH DÒNG SỰ KIỆN & SỐ THAM CHIẾU (`/analysisnewevent` — 16:00 UTC+7)
-- **Thời gian quét:** `30/12/2026 17:07 UTC+7` | **Ngày mục tiêu:** **Thứ Tư 30/12/2026 (Đài Bắc Ninh)**
-- **Nguồn RSS đã quét:** VnExpress(12), VnExpress Thời sự(8), VnExpress Kinh doanh(12), Tuổi Trẻ(12), VietNamNet(12), Dân Trí(12)
+- **Thời gian quét:** `31/12/2026 16:58 UTC+7` | **Ngày mục tiêu:** **Thứ Năm 31/12/2026 (Đài Hà Nội)**
+- **Nguồn RSS đã quét:** VnExpress(12), VnExpress Thời sự(12), VnExpress Kinh doanh(12), VnExpress Thể thao(12), Tuổi Trẻ(12), VietNamNet(12), Dân Trí(12)
 
 ## 1. Dòng Sự Kiện Nổi Bật Đúng Ngày Hôm Nay
-- **[VietNamNet 17:04]** Vụ người đàn ông tử vong trong phòng ngủ: Nghi phạm dùng 5 cọc tiền âm phủ lừa nạn nhân — Số rút ra: `00`
-- **[VietNamNet 17:00]** Phương Trang mở rộng buýt điện Kim Long trên 7 tuyến tại TPHCM — Số rút ra: `80`
-- **[Tuổi Trẻ 16:50]** Gen Z hô hào 'manifest' cho năm 2027, Gen X-Y nhắc nhở bằng 'định luật Murphy'
-- **[Tuổi Trẻ 16:49]** Bắt 2 người làm thịt bò giả, mỗi ngày giao hơn 100kg cho sạp thịt, quán ăn ở TP.HCM
-- **[Tuổi Trẻ 16:49]** Thông báo cho thuê trụ sở Văn phòng UBND tỉnh Sóc Trăng cũ gần 3,5 tỉ đồng/năm
-- **[Tuổi Trẻ 16:48]** Vụ hủy hôn sát ngày cưới tại Đắk Lắk: Cô dâu mong cộng đồng mạng ngừng lan truyền
-- **[VietNamNet 16:43]** Danh tính 2 đối tượng &apos;biến&apos; 54 tấn thịt heo thành thịt bò, bán ra thị trường — Số rút ra: `54`
-- **[Tuổi Trẻ 16:40]** Nam A Bank - thương hiệu tiên phong Sao vàng Đất Việt 2026 — Số rút ra: `29, 12, 30`
-- **[Tuổi Trẻ 16:35]** Phát hiện loài cua mới 'chưa từng được ghi nhận ở vùng Đông Dương' trong rừng Phong Nha
-- **[VietNamNet 16:33]** Thiếu tướng Cao Minh Huyền công khai số điện thoại, &apos;gỡ vướng&apos; xuất nhập cảnh
-- **[Dân Trí 16:27]** Viettel IDC Cloud: Làm chủ công nghệ mở trong kỷ nguyên đa đám mây
-- **[Dân Trí 16:27]** Tư lệnh Ukraine phát cảnh báo quan trọng về Starlink
+- **[Tuổi Trẻ 16:49]** Công an TP.HCM cảnh báo không chia sẻ video, bài viết vi phạm của Tần Nguyễn
+- **[Dân Trí 16:32]** Chuyển tiền đặt du thuyền đón năm mới ở TPHCM, đến nơi mới biết bị lừa
+- **[Dân Trí 16:30]** HD SAISON chia cổ tức bằng tiền tỷ lệ 55% — Số rút ra: `55`
+- **[Dân Trí 16:30]** Gợi ý loạt AI TV vừa đẹp mắt, vừa hiểu ý cả nhà
+- **[Dân Trí 16:28]** Thế giới chuẩn bị đón năm mới 2027
+- **[Dân Trí 16:28]** Ép nhân viên đi làm ngày nghỉ Tết, doanh nghiệp bị phạt tới 40 triệu đồng — Số rút ra: `40, 83, 10, 20`
+- **[Tuổi Trẻ 16:27]** Mỹ chính thức rút khỏi UNESCO, để lại khoản nợ hơn 750 triệu USD — Số rút ra: `50`
+- **[Dân Trí 16:26]** Chứng khoán tăng phiên cuối năm 2026, cổ phiếu ngân hàng hút dòng tiền — Số rút ra: `31, 12, 80, 17`
+- **[Tuổi Trẻ 16:24]** Đình Bắc, Lê Giang Patrik đua Quả bóng vàng: Thước đo nào cho giá trị thực?
+- **[VnExpress Kinh doanh 16:20]** Ông Trump ký luật cấm ôtô Trung Quốc — Số rút ra: `30, 12`
+- **[Dân Trí 16:20]** Trường ĐH Kinh tế - Luật: IELTS từ 6.0 được quy đổi thành 10 điểm tiếng Anh — Số rút ra: `10, 30`
+- **[Dân Trí 16:19]** Hà Nội tạm cấm, hạn chế phương tiện nhiều tuyến đường trong đêm giao thừa — Số rút ra: `18, 31, 12, 30`
 
 ## 2. Kiểm Định Chéo Bộ Số Sự Kiện Qua `xsmb_engine.py`
 ### Tầng 1 — Hợp Cầu Mạnh (Đủ chuẩn làm tie-breaker cho `/reportallxs`)
 | Số | Nguồn sự kiện | Lô (v2) | Đề (v2) | Kết luận lọc |
 | :---: | :--- | :---: | :---: | :--- |
-| **`10`** | [Tuổi Trẻ 16:17] 'Cùng em tiến bước' lọt top 10 công trình thanh niên tiêu biểu toàn quốc | `1.5đ` (`5d`) | `9.1đ` (`T1, 151d`) | **Hợp cầu Đề** |
-| **`70`** | [Dân Trí 16:24] Vé máy bay Tết 70 triệu đồng, gia đình thuê ôtô tiết kiệm nửa tiền | `0.0đ` (`1d`) | `7.0đ` (`T7, 161d`) | **Hợp cầu Đề** |
+| **`20`** | [VnExpress Thời sự 16:17] Hà Nội gỡ vướng mặt bằng gần 20 năm trong 20 ngày | `5.9đ` (`3d`) | `7.5đ` (`T2, 26d`) | **Hợp cầu cả Lô & Đề** |
+| **`50`** | [Tuổi Trẻ 16:27] Mỹ chính thức rút khỏi UNESCO, để lại khoản nợ hơn 750 triệu USD | `0.0đ` (`0d`) | `8.7đ` (`T5, 216d`) | **Hợp cầu Đề** |
+| **`86`** | [VnExpress Thể thao 11:54] Lautaro Martinez: 'Bàn thắng của tôi sẽ được nhớ mãi như Maradona năm 1986' | `5.3đ` (`4d`) | `0.7đ` (`T4, 38d`) | **Hợp cầu Lô** |
+| **`10`** | [Dân Trí 16:20] Trường ĐH Kinh tế - Luật: IELTS từ 6.0 được quy đổi thành 10 điểm tiếng Anh | `0.0đ` (`0d`) | `7.2đ` (`T1, 152d`) | **Hợp cầu Đề** |
+| **`05`** | [VnExpress Kinh doanh 15:55] Chứng khoán giảm gần 205 điểm trong năm 2026 | `-1.2đ` (`10d`) | `6.0đ` (`T5, 205d`) | **Hợp cầu Đề** |
+| **`11`** | [VnExpress Thời sự 15:16] Công trường APEC Phú Quốc cần thêm 11.000 lao động | `1.1đ` (`2d`) | `5.8đ` (`T2, 18d`) | **Hợp cầu Đề** |
 
 ### Tầng 2 — Tham Khảo Phụ
 | Số | Nguồn sự kiện | Lô (v2) | Đề (v2) |
 | :---: | :--- | :---: | :---: |
-| `29` | [VnExpress Kinh doanh 11:32] Đà Nẵng tăng trưởng 11,29% năm 2026 | `2.2đ` (`2d`) | `6.1đ` (`48d`) |
-| `53` | [Tuổi Trẻ 16:18] Đầu năm 2027, hơn 5.000 vận động viên từ 53 quốc gia sẽ đến Đà Lạt trong một giải chạy | `0.5đ` (`1d`) | `5.7đ` (`80d`) |
-| `13` | [VietNamNet 16:16] Hình ảnh hàng trăm công an vận chuyển 13 con hổ khỏi hai nhà dân | `3.4đ` (`4d`) | `1.9đ` (`129d`) |
-| `15` | [VnExpress 13:52] Tỷ phú Mexico nhận mình 'ngu ngốc' sau thương vụ 415 triệu USD | `3.1đ` (`2d`) | `5.1đ` (`41d`) |
-| `54` | [VietNamNet 16:43] Danh tính 2 đối tượng &apos;biến&apos; 54 tấn thịt heo thành thịt bò, bán ra thị trường | `3.3đ` (`0d`) | `2.1đ` (`0d`) |
-| `25` | [VietNamNet 14:07] Không khí lạnh tăng cường dịp Tết Dương lịch 2027, 25 địa phương sẵn sàng ứng phó | `1.1đ` (`2d`) | `4.2đ` (`44d`) |
-| `11` | [VnExpress Kinh doanh 11:32] Đà Nẵng tăng trưởng 11,29% năm 2026 | `0.8đ` (`1d`) | `4.0đ` (`17d`) |
-| `21` | [VnExpress 14:22] Man Utd không giữ nguyên bộ tứ vệ suốt 21 trận | `0.8đ` (`0d`) | `3.5đ` (`33d`) |
+| `19` | [VietNamNet 14:25] Cô gái 19 tuổi bị đánh khi đi bộ trên vỉa hè ở Hà Nội | `0.5đ` (`1d`) | `5.2đ` (`168d`) |
+| `55` | [Dân Trí 16:30] HD SAISON chia cổ tức bằng tiền tỷ lệ 55% | `1.5đ` (`7d`) | `4.1đ` (`194d`) |
+| `26` | [VietNamNet 16:01] 26 người Thái Lan thuê chung cư ở Hà Nội để hoạt động cá độ bóng đá | `2.1đ` (`5d`) | `3.8đ` (`52d`) |
+| `72` | [VietNamNet 15:44] Từ di vật mang dòng chữ Việt, Đội K72 lần tìm hài cốt liệt sĩ ở Campuchia | `0.0đ` (`0d`) | `3.6đ` (`51d`) |
+| `52` | [VnExpress 13:20] Vingroup đăng ký thêm 36.252 tỷ đồng tri ân người có công | `2.3đ` (`5d`) | `2.4đ` (`110d`) |
+| `40` | [Dân Trí 16:28] Ép nhân viên đi làm ngày nghỉ Tết, doanh nghiệp bị phạt tới 40 triệu đồng | `1.1đ` (`2d`) | `2.6đ` (`237d`) |
+| `13` | [VnExpress 14:00] Coca-Cola Foodmarks vinh danh 13 hàng quán giữ tinh hoa ẩm thực Huế | `1.5đ` (`5d`) | `0.9đ` (`130d`) |
+| `36` | [Tuổi Trẻ 16:00] Vingroup đề xuất bổ sung kinh phí đền ơn đáp nghĩa thêm hơn 36.000 tỉ đồng | `1.1đ` (`4d`) | `-2.1đ` (`4d`) |
+| `37` | [Tuổi Trẻ 16:10] CSGT TP.HCM xử lý 337 trường hợp xe khách vi phạm dịp cận Tết | `0.8đ` (`1d`) | `1.0đ` (`13d`) |
 
 ### Tầng 3 — Bẫy Gan / Ngược Cầu (CẤM ép)
-- **`30`** (Ngày 30/12/2026): **Bẫy Gan: Đề đại gan 314d**
-- **`12`** (Tháng 12): **Bẫy Gan: Lô gan 24d**
+- **`31`** (Ngày 31/12/2026): **Bẫy Gan: Đề đại gan 472d**
+- **`12`** (Tháng 12): **Bẫy Gan: Lô gan 25d**
+- **`30`** ([VnExpress Thời sự 12:49] TP HCM hạn chế xe gần 30 đường để bắn pháo hoa): **Bẫy Gan: Đề đại gan 315d**
