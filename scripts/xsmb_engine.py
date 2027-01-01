@@ -774,7 +774,7 @@ def run_analysis(cache_path, target_str=None, events_str=None, audit_str=None, s
                     ss = {x[idx_pos] for x in draws[i]["loto_list"]}
                     if ch not in ss:
                         all_c.append(draws[i + 1])
-                        if draws[i]["date_iso"].startswith(f"{cur_year}-"):
+                        if i >= start_yr:
                             yr_c.append(draws[i + 1])
                         if datetime.date.fromisoformat(draws[i + 1]["date_iso"]).weekday() == target_wd:
                             wd_c.append(draws[i + 1])

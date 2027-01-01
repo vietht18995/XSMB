@@ -835,6 +835,158 @@ def step_updatenewxs(state: dict):
         "total_draws": len(draws),
         "audit": audit,
     }
+    sync_long_term_matrices(dash.build_payload(CACHE_PATH))
+
+
+def sync_long_term_matrices(payload: dict):
+    """Tự động đồng bộ 2 ma trận dài hạn trong docs/ theo chuẩn GEMINI.md."""
+    m = payload["meta"]
+    L = payload["latest"]
+    wks = payload["weekly_matrix"]
+    wd_mx = payload["weekday_matrix"]
+    gan_c = payload["gan"]["cang"]
+    gan_t = payload["gan"]["tong"]
+    cal = payload["calibrated_v21"]
+    rec = payload["recent_30"]
+
+    cang_rank_map = {r["digit"]: r for r in cal["cang_ranked"]}
+    tong_rank_map = {r["digit"]: r for r in cal["tong_ranked"]}
+
+    # 1. docs/ma_tran_cang_3_lich_su.md
+    c_lines = [
+        f"# BẢNG MA TRẬN CÀNG 3 ĐẶC BIỆT LỊCH SỬ ({m['year']})",
+        f"### *Cơ sở dữ liệu: {m['year_draws']} kỳ khung hoạt động & {m['total_draws']:,} kỳ lịch sử (2014 – {m['year']}) — Cập nhật đến {m['latest_date']}*",
+        "",
+        "---",
+        "",
+        f"## 1. MA TRẬN {len(wks)} TUẦN CÀNG 3 ĐẶC BIỆT",
+        "",
+        "| Tuần | Khoảng thời gian | T2 (HN) | T3 (QN) | T4 (BN) | T5 (HN) | T6 (HP) | T7 (NĐ) | CN (TB) | Ghi chú hình thế Càng |",
+        "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+    ]
+    for w in wks:
+        cells = []
+        for idx, cell in enumerate(w["days"]):
+            if cell:
+                cells.append(f"**{cell['cang']}**" if w["is_current"] else cell["cang"])
+            elif w["is_current"] and idx == w["target_wd"]:
+                cells.append("**[ ? ]**")
+            else:
+                cells.append("-")
+        note = w["note_cang"] or (f"Mục tiêu: {m['target_weekday']} {m['target_date']} ({m['target_station']})" if w["is_current"] else "")
+        c_lines.append(f"| **{w.get('label', f'T{w['week']:02d}')}** | {w['range']} | {' | '.join(cells)} | {note} |")
+
+    c_lines += [
+        "",
+        "---",
+        "",
+        f"## 2. BẢNG THỐNG KÊ GAN CÀNG ĐỀ & ĐIỂM v2.1 (TÍNH ĐẾN {m['latest_date']})",
+        "",
+        "| Hạng Gan | Càng | Mức Gan Hiện Tại | Kỷ Lục Max 13 Năm | Lần Về Gần Nhất | Điểm & Tín Hiệu Thực Chứng v2.1 |",
+        "| :---: | :---: | :---: | :---: | :---: | :--- |",
+    ]
+    for idx, g in enumerate(gan_c, 1):
+        cr = cang_rank_map[g["digit"]]
+        rsn = ", ".join(cr["reasons"]) or "Nhịp trung tính"
+        c_lines.append(
+            f"| {idx} | **Càng `{g['digit']}`** | **`{g['cur']}` ngày** | `{g['max13']}` ngày | {g['last_date']} (ĐB `{g['last_db']}`) | `{cr['score']:+.2f}đ` — {rsn} |"
+        )
+
+    c_lines += [
+        "",
+        "---",
+        "",
+        f"## 3. TẦN SUẤT CÀNG THEO THỨ TRONG TUẦN ({m['year_draws']} KỲ GẦN NHẤT)",
+        "",
+        "| Thứ trong tuần | Nhà đài | Top 1 Càng | Top 2 Càng | Top 3 Càng |",
+        "| :--- | :--- | :---: | :---: | :---: |",
+    ]
+    for wm in wd_mx:
+        tc = wm["top_cang"]
+        t1 = f"**Càng {tc[0][0]}** ({tc[0][1]}x)" if len(tc) > 0 else "-"
+        t2 = f"Càng {tc[1][0]} ({tc[1][1]}x)" if len(tc) > 1 else "-"
+        t3 = f"Càng {tc[2][0]} ({tc[2][1]}x)" if len(tc) > 2 else "-"
+        c_lines.append(f"| **{wm['weekday']}** (`N={wm['n']}`) | **{wm['station']}** | {t1} | {t2} | {t3} |")
+
+    top4_c = ", ".join(f"Càng {r['digit']} ({r['score']:+.2f}đ, gan {r['cur']}d/{r['max13']}d)" for r in cal["cang_ranked"][:4])
+    c_lines += [
+        "",
+        "---",
+        "",
+        f"## 4. TRỤC CÀNG ƯU TIÊN KỲ {m['target_date']} ({m['target_weekday'].upper()} — ĐÀI {m['target_station'].upper()})",
+        f"- **Kỳ gần nhất ({L['date']}):** ĐB `{L['db']}` → Càng `{L['cang']}`, Đề `{L['de']}`, Tổng `{L['tong']}`.",
+        f"- **Top 4 Càng Thực Chứng v2.1:** **{top4_c}**.",
+        "",
+    ]
+    cang_doc_path = os.path.join(REPO_ROOT, "docs", "ma_tran_cang_3_lich_su.md")
+    with open(cang_doc_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(c_lines))
+
+    # 2. docs/so_do_tong_the_su_kien_trung_hop.md
+    t_lines = [
+        "# BẢN ĐỒ MA TRẬN TỔNG ĐẶC BIỆT & SƠ ĐỒ DÒNG CHẢY THỰC CHỨNG v2.1",
+        f"### *Cơ sở dữ liệu: {len(wks)} tuần ({m['year_draws']} kỳ hoạt động) & {m['total_draws']:,} kỳ lịch sử (2014 – {m['year']}) — Cập nhật đến {m['latest_date']}*",
+        "",
+        "---",
+        "",
+        f"## 1. MA TRẬN {len(wks)} TUẦN TỔNG ĐẶC BIỆT",
+        "",
+        "| Tuần | Khoảng thời gian | T2 | T3 | T4 | T5 | T6 | T7 | CN | Ghi chú hình thế Tổng |",
+        "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+    ]
+    for w in wks:
+        cells = []
+        for idx, cell in enumerate(w["days"]):
+            if cell:
+                cells.append(f"**{cell['tong']}**" if w["is_current"] else cell["tong"])
+            elif w["is_current"] and idx == w["target_wd"]:
+                cells.append("**[ ? ]**")
+            else:
+                cells.append("-")
+        note = w["note_tong"] or (f"Mục tiêu: {m['target_weekday']} {m['target_date']} ({m['target_station']})" if w["is_current"] else "")
+        t_lines.append(f"| **{w.get('label', f'T{w['week']:02d}')}** | {w['range']} | {' | '.join(cells)} | {note} |")
+
+    r2, r1, r0 = rec[2], rec[1], rec[0]
+    t4 = cal["tong_ranked"][:4]
+    c4 = cal["cang_ranked"][:4]
+    t4_lbl = " - ".join(x["digit"] for x in t4)
+    c4_lbl = " - ".join(x["digit"] for x in c4)
+
+    t_lines += [
+        "",
+        "---",
+        "",
+        "## 2. SƠ ĐỒ DÒNG CHẢY KỲ GẦN NHẤT & HỘI TỤ THỰC CHỨNG v2.1",
+        "",
+        "```mermaid",
+        "flowchart TD",
+        f'    A["{r2["date"]}: ĐB {r2["db"]} (Đề {r2["de"]}, Tổng {r2["tong"]}, Càng {r2["cang"]})"] --> B["{r1["date"]}: ĐB {r1["db"]} (Đề {r1["de"]}, Tổng {r1["tong"]}, Càng {r1["cang"]})"]',
+        f'    B --> C["{r0["date"]}: ĐB {r0["db"]} (Đề {r0["de"]}, Tổng {r0["tong"]}, Càng {r0["cang"]})"]',
+        f'    C --> D1["Top 1 Tổng {t4[0]["digit"]} ({t4[0]["score"]:+.2f}đ, gan {t4[0]["cur"]}d/{t4[0]["max13"]}d)"]',
+        f'    C --> D2["Top 2 Tổng {t4[1]["digit"]} ({t4[1]["score"]:+.2f}đ, gan {t4[1]["cur"]}d/{t4[1]["max13"]}d)"]',
+        f'    C --> D3["Top 3-4 Tổng {t4[2]["digit"]}, {t4[3]["digit"]}"]',
+        f'    D1 --> E["Hội tụ {m["target_date"]} ({m["target_weekday"]} - {m["target_station"]}): Tổng {t4_lbl} | Càng {c4_lbl}"]',
+        "    D2 --> E",
+        "    D3 --> E",
+        "```",
+        "",
+        "---",
+        "",
+        f"## 3. BẢNG THỐNG KÊ GAN TỔNG ĐỀ & ĐIỂM v2.1 (TÍNH ĐẾN {m['latest_date']})",
+        "",
+        "| Hạng Gan | Tổng Đề | Mức Gan Hiện Tại | Kỷ Lục Max 13 Năm | Lần Về Gần Nhất | Điểm & Tín Hiệu Thực Chứng v2.1 |",
+        "| :---: | :---: | :---: | :---: | :---: | :--- |",
+    ]
+    for idx, g in enumerate(gan_t, 1):
+        tr = tong_rank_map[g["digit"]]
+        rsn = ", ".join(tr["reasons"]) or "Nhịp trung tính"
+        t_lines.append(
+            f"| {idx} | **Tổng `{g['digit']}`** | **`{g['cur']}` ngày** | `{g['max13']}` ngày | {g['last_date']} (ĐB `{g['last_db']}`) | `{tr['score']:+.2f}đ` — {rsn} |"
+        )
+    t_lines.append("")
+    tong_doc_path = os.path.join(REPO_ROOT, "docs", "so_do_tong_the_su_kien_trung_hop.md")
+    with open(tong_doc_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(t_lines))
 
 
 def resolve_target_date_iso(target_arg: str = None) -> str:

@@ -100,7 +100,7 @@ jobs:
             fi
           fi
 
-          git add data/xsmb_2014_2026_cache.json data/daily_state.json docs/daily/ index.html
+          git add data/xsmb_2014_2026_cache.json data/daily_state.json docs/daily/ docs/ma_tran_cang_3_lich_su.md docs/so_do_tong_the_su_kien_trung_hop.md index.html
           if git diff --cached --quiet; then
             echo "Không có thay đổi mới (hoặc đã bỏ qua chạy trùng/chạy trễ) — bỏ qua commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"

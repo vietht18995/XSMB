@@ -102,7 +102,7 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
                 ss = {x[idx_pos] for x in draws[i]["loto_list"]}
                 if ch not in ss:
                     all_c.append(draws[i + 1])
-                    if draws[i]["date_iso"].startswith(f"{cur_year}-"):
+                    if i >= start_yr:
                         yr_c.append(draws[i + 1])
                     if datetime.date.fromisoformat(draws[i + 1]["date_iso"]).weekday() == target_wd:
                         wd_c.append(draws[i + 1])
@@ -239,8 +239,13 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
             }
         )
 
-    # Build weekly calendar matrix for the current ISO year (Mon..Sun per week)
-    yr_int = int(cur_year)
+    # Build weekly calendar matrix across active ISO weeks in d_yr + target_date (smooth 2026/2027 W53->W01 rollover)
+    t_iso_yr, t_iso_wk, t_iso_wd = target_date.isocalendar()
+    active_iso_wks = {
+        datetime.date.fromisoformat(d["date_iso"]).isocalendar()[:2] for d in d_yr
+    } | {(t_iso_yr, t_iso_wk)}
+    multi_iso_yr = len({yr for yr, _ in active_iso_wks}) > 1
+
     iso_weeks = {}
     prev_tong, prev_cang = None, None
     for d in draws:
@@ -249,18 +254,21 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
         is_rep_t = prev_tong is not None and d["db_sum"] == prev_tong
         is_rep_c = prev_cang is not None and d["db_cang"] == prev_cang
         prev_tong, prev_cang = d["db_sum"], d["db_cang"]
-        if iso_yr != yr_int:
+        key = (iso_yr, iso_wk)
+        if key not in active_iso_wks:
             continue
-        if iso_wk not in iso_weeks:
+        if key not in iso_weeks:
             mon = dt - datetime.timedelta(days=iso_wd - 1)
             sun = mon + datetime.timedelta(days=6)
-            iso_weeks[iso_wk] = {
+            iso_weeks[key] = {
+                "iso_year": iso_yr,
                 "week": iso_wk,
+                "label": f"{str(iso_yr)[-2:]}/T{iso_wk:02d}" if multi_iso_yr else f"T{iso_wk:02d}",
                 "range": f"{mon.strftime('%d/%m')}–{sun.strftime('%d/%m')}",
                 "mon_iso": mon.isoformat(),
                 "days": [None] * 7,
             }
-        iso_weeks[iso_wk]["days"][iso_wd - 1] = {
+        iso_weeks[key]["days"][iso_wd - 1] = {
             "date": d["date"][:5],
             "full_date": d["date"],
             "db": d["db"],
@@ -272,25 +280,27 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
         }
 
     # Ensure target_date's week exists (in case target_date starts a brand new Monday)
-    t_iso_yr, t_iso_wk, t_iso_wd = target_date.isocalendar()
-    if t_iso_yr == yr_int and t_iso_wk not in iso_weeks:
+    t_key = (t_iso_yr, t_iso_wk)
+    if t_key not in iso_weeks:
         mon = target_date - datetime.timedelta(days=t_iso_wd - 1)
         sun = mon + datetime.timedelta(days=6)
-        iso_weeks[t_iso_wk] = {
+        iso_weeks[t_key] = {
+            "iso_year": t_iso_yr,
             "week": t_iso_wk,
+            "label": f"{str(t_iso_yr)[-2:]}/T{t_iso_wk:02d}" if multi_iso_yr else f"T{t_iso_wk:02d}",
             "range": f"{mon.strftime('%d/%m')}–{sun.strftime('%d/%m')}",
             "mon_iso": mon.isoformat(),
             "days": [None] * 7,
         }
 
     weekly_matrix = []
-    for wk_num in sorted(iso_weeks.keys()):
-        wobj = iso_weeks[wk_num]
+    for key in sorted(iso_weeks.keys()):
+        wobj = iso_weeks[key]
         days = wobj["days"]
         t_vals = [x["tong"] for x in days if x]
         c_vals = [x["cang"] for x in days if x]
         notes_t, notes_c = [], []
-        if len(t_vals) < 7 and wk_num != t_iso_wk:
+        if len(t_vals) < 7 and key != t_key:
             notes_t.append("Nghỉ lễ/Tết")
             notes_c.append("Nghỉ lễ/Tết")
         # Detect consecutive runs (Kép / Tam hoa) inside the week
@@ -313,7 +323,7 @@ def build_payload(cache_path: str, target_str: str = None) -> dict:
                 nlist.append(f"{lbl} {mc[0][0]} ({mc[0][1]}x)")
         wobj["note_tong"] = " · ".join(notes_t)
         wobj["note_cang"] = " · ".join(notes_c)
-        wobj["is_current"] = (t_iso_yr == yr_int and wk_num == t_iso_wk)
+        wobj["is_current"] = key == t_key
         wobj["target_wd"] = (t_iso_wd - 1) if wobj["is_current"] else -1
         weekly_matrix.append(wobj)
 
@@ -1461,7 +1471,7 @@ function buildSingleMatrixCard(kind, weeks) {
     const note = isComb
       ? [w.note_cang, w.note_tong].filter(Boolean).join(" | ")
       : (isTong ? w.note_tong : w.note_cang);
-    const wkLabel = `T${String(w.week).padStart(2, "0")}`;
+    const wkLabel = w.label || `T${String(w.week).padStart(2, "0")}`;
     return `<tr>
       <td class="wk-col">${wkLabel}</td>
       <td class="rng-col">${esc(w.range)}</td>
