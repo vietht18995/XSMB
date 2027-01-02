@@ -1,5 +1,5 @@
 # CẬP NHẬT DỮ LIỆU XSMB MỚI NHẤT (`/updatenewxs` — 19:00 UTC+7)
-- **Thời gian đồng bộ:** `02/01/2027 02:44 UTC+7`
+- **Thời gian đồng bộ:** `02/01/2027 17:12 UTC+7`
 - **Kỳ quay mới nhất:** **Thứ Sáu 01/01/2027 — Đài Hải Phòng**
 - **Giải ĐB:** **`62747`** → Đề **`47`** | Càng **`7`** | Tổng **`1`** | Bộ **`24`**
 - **Giải Nhất:** `19949`
