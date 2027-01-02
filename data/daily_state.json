@@ -1,7 +1,7 @@
 {
   "steps": {
     "updatenewxs": {
-      "last_run": "02/01/2027 18:42 UTC+7",
+      "last_run": "03/01/2027 01:12 UTC+7",
       "latest_date": "02/01/2027",
       "latest_date_iso": "2027-01-02",
       "status": "ok"
@@ -6349,7 +6349,7 @@
     }
   },
   "latest_update": {
-    "generated_at": "02/01/2027 18:42 UTC+7",
+    "generated_at": "03/01/2027 01:12 UTC+7",
     "date": "02/01/2027",
     "date_iso": "2027-01-02",
     "weekday": "Thứ Bảy",
