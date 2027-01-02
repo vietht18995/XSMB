@@ -7,19 +7,19 @@
       "status": "ok"
     },
     "analysisnewxs": {
-      "last_run": "02/01/2027 17:12 UTC+7",
+      "last_run": "02/01/2027 17:28 UTC+7",
       "target_date": "02/01/2027",
       "target_date_iso": "2027-01-02",
       "status": "ok"
     },
     "analysisnewevent": {
-      "last_run": "02/01/2027 17:12 UTC+7",
+      "last_run": "02/01/2027 17:28 UTC+7",
       "target_date": "02/01/2027",
       "target_date_iso": "2027-01-02",
       "status": "ok"
     },
     "reportallxs": {
-      "last_run": "02/01/2027 17:12 UTC+7",
+      "last_run": "02/01/2027 17:28 UTC+7",
       "target_date": "02/01/2027",
       "target_date_iso": "2027-01-02",
       "status": "ok"
@@ -5018,7 +5018,7 @@
       ]
     },
     "2027-01-02": {
-      "generated_at": "02/01/2027 17:12 UTC+7",
+      "generated_at": "02/01/2027 17:28 UTC+7",
       "target_date": "02/01/2027",
       "target_date_iso": "2027-01-02",
       "target_weekday": "Thứ Bảy",
@@ -5032,12 +5032,12 @@
           "60"
         ],
         "de": [
-          "01",
           "02",
-          "14",
+          "12",
           "17",
-          "19",
-          "20"
+          "20",
+          "39",
+          "84"
         ]
       },
       "btl": [
@@ -5088,43 +5088,78 @@
         }
       ],
       "btd": {
-        "num": "32",
-        "score": 11.4,
-        "gan": 69,
-        "tong": "5",
-        "bo": "23",
+        "num": "20",
+        "score": 12.3,
+        "gan": 28,
+        "tong": "2",
+        "bo": "02",
         "tags": [
-          "Chạm 3 (2 cầu 4-5d)",
-          "Chạm G7 (2×2)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
-          "Sát kép",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Bộ 23 mạnh Thứ Bảy (10/52)",
-          "Đầu 3 Thứ Bảy (9)",
-          "Đuôi 2 Thứ Bảy (8)",
-          "Nhịp ấm vàng (69d)"
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 0 gan 28d"
         ]
       },
       "std": [
         {
-          "num": "32",
-          "score": 11.4,
-          "gan": 69,
-          "tong": "5",
-          "bo": "23"
+          "num": "20",
+          "score": 12.3,
+          "gan": 28,
+          "tong": "2",
+          "bo": "02"
         },
         {
-          "num": "23",
-          "score": 9.5,
-          "gan": 25,
+          "num": "14",
+          "score": 12.4,
+          "gan": 55,
           "tong": "5",
-          "bo": "23"
+          "bo": "14"
         }
       ],
       "tong_de": [
         {
+          "digit": "2",
+          "score": 4.6,
+          "cur": 20,
+          "max13": 64,
+          "c30": 2,
+          "reasons": [
+            "ấm 30d (2/30)",
+            "gan cao 20d/64d",
+            "Đảo bệt 5d Tổng Lẻ->Chẵn"
+          ]
+        },
+        {
+          "digit": "6",
+          "score": 3.7,
+          "cur": 16,
+          "max13": 66,
+          "c30": 2,
+          "reasons": [
+            "ấm 30d (2/30)",
+            "gan 16d/66d",
+            "Đảo bệt 5d Tổng Lẻ->Chẵn"
+          ]
+        },
+        {
+          "digit": "0",
+          "score": 3.7,
+          "cur": 15,
+          "max13": 67,
+          "c30": 2,
+          "reasons": [
+            "ấm 30d (2/30)",
+            "gan 15d/67d",
+            "Đảo bệt 5d Tổng Lẻ->Chẵn"
+          ]
+        },
+        {
           "digit": "5",
-          "score": 4.2,
+          "score": 3.5,
           "cur": 17,
           "max13": 58,
           "c30": 2,
@@ -5132,53 +5167,21 @@
             "1 cầu 3d",
             "ấm 30d (2/30)",
             "gan 17d/58d",
-            "Thứ Bảy 8/52"
-          ]
-        },
-        {
-          "digit": "2",
-          "score": 3.0,
-          "cur": 20,
-          "max13": 64,
-          "c30": 2,
-          "reasons": [
-            "ấm 30d (2/30)",
-            "gan cao 20d/64d"
-          ]
-        },
-        {
-          "digit": "6",
-          "score": 1.9,
-          "cur": 16,
-          "max13": 66,
-          "c30": 2,
-          "reasons": [
-            "ấm 30d (2/30)",
-            "gan 16d/66d"
-          ]
-        },
-        {
-          "digit": "0",
-          "score": 1.9,
-          "cur": 15,
-          "max13": 67,
-          "c30": 2,
-          "reasons": [
-            "ấm 30d (2/30)",
-            "gan 15d/67d"
+            "Thứ Bảy 8/52",
+            "Ngược chuỗi 5d Tổng Lẻ"
           ]
         }
       ],
       "dau_de": [
-        "7",
         "1",
-        "2",
-        "0"
+        "4",
+        "7",
+        "9"
       ],
       "duoi_de": [
-        "1",
-        "7",
         "2",
+        "1",
+        "3",
         "0"
       ],
       "cang_top": [
@@ -5226,191 +5229,159 @@
         }
       ],
       "cang_3_combos": [
-        "432",
-        "487",
+        "420",
         "414",
-        "441",
-        "932",
-        "987",
+        "432",
+        "497",
+        "920",
         "914",
-        "232",
-        "223",
-        "732"
+        "932",
+        "220",
+        "214",
+        "720"
       ],
       "dan_26_de": [
-        "32",
-        "87",
-        "14",
-        "41",
-        "23",
-        "73",
-        "78",
         "20",
-        "42",
-        "11",
-        "71",
+        "14",
+        "32",
+        "97",
         "19",
-        "28",
         "84",
+        "00",
+        "91",
+        "11",
+        "42",
         "17",
         "02",
-        "75",
-        "97",
+        "23",
+        "41",
+        "73",
+        "71",
+        "79",
+        "12",
+        "82",
         "72",
-        "21",
-        "01",
-        "00",
-        "57",
-        "91",
-        "51",
-        "79"
+        "13",
+        "93",
+        "40",
+        "39",
+        "43",
+        "28"
       ],
       "core_10_de": [
-        "32",
-        "87",
-        "14",
-        "41",
-        "23",
-        "73",
-        "78",
         "20",
-        "42",
-        "11"
+        "14",
+        "32",
+        "97",
+        "19",
+        "84",
+        "00",
+        "91",
+        "11",
+        "42"
       ],
       "lot_16_de": [
-        "71",
-        "19",
-        "28",
-        "84",
         "17",
         "02",
-        "75",
-        "97",
+        "23",
+        "41",
+        "73",
+        "71",
+        "79",
+        "12",
+        "82",
         "72",
-        "21",
-        "01",
-        "00",
-        "57",
-        "91",
-        "51",
-        "79"
+        "13",
+        "93",
+        "40",
+        "39",
+        "43",
+        "28"
       ],
       "dan_26_detail": [
         {
-          "num": "32",
-          "score": 11.4,
-          "gan": 69,
-          "tong": "5",
-          "bo": "23",
-          "is_event": false
-        },
-        {
-          "num": "87",
-          "score": 10.3,
-          "gan": 81,
-          "tong": "5",
-          "bo": "23",
-          "is_event": false
-        },
-        {
-          "num": "14",
-          "score": 10.0,
-          "gan": 55,
-          "tong": "5",
-          "bo": "14",
-          "is_event": true
-        },
-        {
-          "num": "41",
-          "score": 10.1,
-          "gan": 17,
-          "tong": "5",
-          "bo": "14",
-          "is_event": false
-        },
-        {
-          "num": "23",
-          "score": 9.5,
-          "gan": 25,
-          "tong": "5",
-          "bo": "23",
-          "is_event": false
-        },
-        {
-          "num": "73",
-          "score": 8.9,
-          "gan": 96,
-          "tong": "0",
-          "bo": "23",
-          "is_event": false
-        },
-        {
-          "num": "78",
-          "score": 8.8,
-          "gan": 43,
-          "tong": "5",
-          "bo": "23",
-          "is_event": false
-        },
-        {
           "num": "20",
-          "score": 8.1,
+          "score": 12.3,
           "gan": 28,
           "tong": "2",
           "bo": "02",
           "is_event": true
         },
         {
-          "num": "42",
-          "score": 8.2,
-          "gan": 75,
+          "num": "14",
+          "score": 12.4,
+          "gan": 55,
+          "tong": "5",
+          "bo": "14",
+          "is_event": false
+        },
+        {
+          "num": "32",
+          "score": 12.0,
+          "gan": 69,
+          "tong": "5",
+          "bo": "23",
+          "is_event": false
+        },
+        {
+          "num": "97",
+          "score": 12.0,
+          "gan": 179,
           "tong": "6",
           "bo": "24",
           "is_event": false
         },
         {
+          "num": "19",
+          "score": 11.9,
+          "gan": 170,
+          "tong": "0",
+          "bo": "14",
+          "is_event": false
+        },
+        {
+          "num": "84",
+          "score": 11.5,
+          "gan": 199,
+          "tong": "2",
+          "bo": "34",
+          "is_event": true
+        },
+        {
+          "num": "00",
+          "score": 11.7,
+          "gan": 157,
+          "tong": "0",
+          "bo": "00",
+          "is_event": false
+        },
+        {
+          "num": "91",
+          "score": 11.7,
+          "gan": 34,
+          "tong": "0",
+          "bo": "14",
+          "is_event": false
+        },
+        {
           "num": "11",
-          "score": 8.2,
+          "score": 11.7,
           "gan": 20,
           "tong": "2",
           "bo": "11",
           "is_event": false
         },
         {
-          "num": "71",
-          "score": 7.9,
-          "gan": 21,
-          "tong": "8",
-          "bo": "12",
-          "is_event": false
-        },
-        {
-          "num": "19",
-          "score": 7.6,
-          "gan": 170,
-          "tong": "0",
-          "bo": "14",
-          "is_event": true
-        },
-        {
-          "num": "28",
-          "score": 7.6,
-          "gan": 68,
-          "tong": "0",
-          "bo": "23",
-          "is_event": false
-        },
-        {
-          "num": "84",
-          "score": 7.6,
-          "gan": 199,
-          "tong": "2",
-          "bo": "34",
+          "num": "42",
+          "score": 11.6,
+          "gan": 75,
+          "tong": "6",
+          "bo": "24",
           "is_event": false
         },
         {
           "num": "17",
-          "score": 7.2,
+          "score": 11.3,
           "gan": 61,
           "tong": "8",
           "bo": "12",
@@ -5418,90 +5389,122 @@
         },
         {
           "num": "02",
-          "score": 7.1,
+          "score": 11.3,
           "gan": 37,
           "tong": "2",
           "bo": "02",
           "is_event": true
         },
         {
-          "num": "75",
-          "score": 7.2,
-          "gan": 65,
-          "tong": "2",
-          "bo": "02",
+          "num": "23",
+          "score": 11.5,
+          "gan": 25,
+          "tong": "5",
+          "bo": "23",
           "is_event": false
         },
         {
-          "num": "97",
-          "score": 7.1,
-          "gan": 179,
+          "num": "41",
+          "score": 11.5,
+          "gan": 17,
+          "tong": "5",
+          "bo": "14",
+          "is_event": false
+        },
+        {
+          "num": "73",
+          "score": 10.8,
+          "gan": 96,
+          "tong": "0",
+          "bo": "23",
+          "is_event": false
+        },
+        {
+          "num": "71",
+          "score": 10.8,
+          "gan": 21,
+          "tong": "8",
+          "bo": "12",
+          "is_event": false
+        },
+        {
+          "num": "79",
+          "score": 10.7,
+          "gan": 16,
           "tong": "6",
           "bo": "24",
           "is_event": false
         },
         {
+          "num": "12",
+          "score": 10.2,
+          "gan": 33,
+          "tong": "3",
+          "bo": "12",
+          "is_event": true
+        },
+        {
+          "num": "82",
+          "score": 10.4,
+          "gan": 269,
+          "tong": "0",
+          "bo": "23",
+          "is_event": false
+        },
+        {
           "num": "72",
-          "score": 7.0,
+          "score": 10.2,
           "gan": 53,
           "tong": "9",
           "bo": "22",
           "is_event": false
         },
         {
-          "num": "21",
-          "score": 7.0,
-          "gan": 36,
-          "tong": "3",
-          "bo": "12",
+          "num": "13",
+          "score": 9.9,
+          "gan": 132,
+          "tong": "4",
+          "bo": "13",
           "is_event": false
         },
         {
-          "num": "01",
-          "score": 6.7,
-          "gan": 64,
-          "tong": "1",
-          "bo": "01",
+          "num": "93",
+          "score": 9.8,
+          "gan": 48,
+          "tong": "2",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "40",
+          "score": 9.8,
+          "gan": 239,
+          "tong": "4",
+          "bo": "04",
+          "is_event": false
+        },
+        {
+          "num": "39",
+          "score": 9.5,
+          "gan": 31,
+          "tong": "2",
+          "bo": "34",
           "is_event": true
         },
         {
-          "num": "00",
-          "score": 6.9,
-          "gan": 157,
+          "num": "43",
+          "score": 9.3,
+          "gan": 135,
+          "tong": "7",
+          "bo": "34",
+          "is_event": false
+        },
+        {
+          "num": "28",
+          "score": 9.3,
+          "gan": 68,
           "tong": "0",
-          "bo": "00",
-          "is_event": false
-        },
-        {
-          "num": "57",
-          "score": 6.8,
-          "gan": 62,
-          "tong": "2",
-          "bo": "02",
-          "is_event": false
-        },
-        {
-          "num": "91",
-          "score": 6.8,
-          "gan": 34,
-          "tong": "0",
-          "bo": "14",
-          "is_event": false
-        },
-        {
-          "num": "51",
-          "score": 6.8,
-          "gan": 22,
-          "tong": "6",
-          "bo": "01",
-          "is_event": false
-        },
-        {
-          "num": "79",
-          "score": 6.7,
-          "gan": 16,
-          "tong": "6",
-          "bo": "24",
+          "bo": "23",
           "is_event": false
         }
       ],
@@ -5884,7 +5887,7 @@
     }
   },
   "analysis_xs": {
-    "generated_at": "02/01/2027 17:12 UTC+7",
+    "generated_at": "02/01/2027 17:28 UTC+7",
     "target_date": "02/01/2027",
     "target_date_iso": "2027-01-02",
     "target_weekday": "Thứ Bảy",
@@ -6053,8 +6056,52 @@
     ],
     "top_de_warm": [
       {
+        "num": "14",
+        "score": 12.4,
+        "tong": "5",
+        "bo": "14",
+        "gan": 55,
+        "c_yr": 6,
+        "c_wd": 2,
+        "trap": false,
+        "tags": [
+          "Chạm kép G6 (1×4)",
+          "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 (3 cầu 4-5d)",
+          "Khép G6+G7",
+          "Tổng 5 mạnh (+3.5đ)",
+          "Đuôi 4 khan 30d (2/30)",
+          "Bộ 14 nguội 30d (1/30)",
+          "Đầu 1 Thứ Bảy (8)",
+          "Đuôi 4 Thứ Bảy (8)",
+          "Nhịp ấm vàng (55d)"
+        ]
+      },
+      {
+        "num": "20",
+        "score": 12.3,
+        "tong": "2",
+        "bo": "02",
+        "gan": 28,
+        "c_yr": 2,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm kép G7 (2×2)",
+          "Chạm 2 gan 9d",
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 0 gan 28d"
+        ]
+      },
+      {
         "num": "32",
-        "score": 11.4,
+        "score": 12.0,
         "tong": "5",
         "bo": "23",
         "gan": 69,
@@ -6063,10 +6110,13 @@
         "trap": false,
         "tags": [
           "Chạm 3 (2 cầu 4-5d)",
-          "Chạm G7 (2×2)",
+          "Cầu chạm nóng 30d (3)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
-          "Sát kép",
-          "Tổng 5 mạnh (+4.2đ)",
+          "Khép G6+G7",
+          "Lộn Lô 23 kỳ trước",
+          "Tổng 5 mạnh (+3.5đ)",
+          "Đuôi 2 khan 30d (2/30)",
           "Bộ 23 mạnh Thứ Bảy (10/52)",
           "Đầu 3 Thứ Bảy (9)",
           "Đuôi 2 Thứ Bảy (8)",
@@ -6074,119 +6124,116 @@
         ]
       },
       {
-        "num": "87",
-        "score": 10.3,
-        "tong": "5",
-        "bo": "23",
-        "gan": 81,
-        "c_yr": 4,
-        "c_wd": 1,
+        "num": "97",
+        "score": 12.0,
+        "tong": "6",
+        "bo": "24",
+        "gan": 179,
+        "c_yr": 3,
+        "c_wd": 0,
         "trap": false,
         "tags": [
+          "Chạm 9 khan 30d (4x)",
+          "Cầu chạm nóng 30d (9)",
           "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
-          "Sát kép",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Đầu 8 gan 24d",
-          "Bộ 23 mạnh Thứ Bảy (10/52)",
-          "Nhịp ấm vàng (81d)"
+          "Chạm kép G7 (7×2)",
+          "Khép G6+G7",
+          "Lô 97 nổ 2 nháy kỳ trước",
+          "Tổng 6 mạnh (+3.7đ)",
+          "Đầu 9 khan 30d (2/30)",
+          "Nhịp ấm 126-205d (179d)"
         ]
       },
       {
-        "num": "41",
-        "score": 10.1,
-        "tong": "5",
+        "num": "19",
+        "score": 11.9,
+        "tong": "0",
         "bo": "14",
-        "gan": 17,
+        "gan": 170,
         "c_yr": 2,
         "c_wd": 0,
         "trap": false,
         "tags": [
-          "Bệt chạm Đề 4",
-          "Chạm 4 (3 cầu 4-5d)",
+          "Chạm kép G6 (1×4)",
           "Chạm 1 cầu >=6d",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Đuôi 1 gan 17d",
-          "Đuôi 1 Thứ Bảy (8)"
+          "Cầu chạm nóng 30d (1)",
+          "Chạm 9 khan 30d (4x)",
+          "Cầu chạm nóng 30d (9)",
+          "Khép G6+G7",
+          "Tổng 0 mạnh (+3.7đ)",
+          "Đuôi 9 gan 16d",
+          "Bộ 14 nguội 30d (1/30)",
+          "Đầu 1 Thứ Bảy (8)",
+          "Nhịp ấm 126-205d (170d)"
         ]
       },
       {
-        "num": "14",
-        "score": 10.0,
-        "tong": "5",
+        "num": "00",
+        "score": 11.7,
+        "tong": "0",
+        "bo": "00",
+        "gan": 157,
+        "c_yr": 3,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 0 mạnh (+3.7đ)",
+          "Đuôi 0 gan 28d",
+          "Bộ 00 nguội 30d (0/30)",
+          "Nhịp ấm 126-205d (157d)"
+        ]
+      },
+      {
+        "num": "91",
+        "score": 11.7,
+        "tong": "0",
         "bo": "14",
-        "gan": 55,
+        "gan": 34,
         "c_yr": 6,
         "c_wd": 2,
         "trap": false,
         "tags": [
+          "Chạm 9 khan 30d (4x)",
+          "Cầu chạm nóng 30d (9)",
+          "Chạm kép G6 (1×4)",
           "Chạm 1 cầu >=6d",
-          "Bệt chạm Đề 4",
-          "Chạm 4 (3 cầu 4-5d)",
-          "Tổng 5 mạnh (+4.2đ)",
+          "Cầu chạm nóng 30d (1)",
+          "Khép G6+G7",
+          "Tổng 0 mạnh (+3.7đ)",
+          "Đuôi 1 gan 17d",
+          "Đầu 9 khan 30d (2/30)",
+          "Bộ 14 nguội 30d (1/30)",
+          "Đuôi 1 Thứ Bảy (8)"
+        ]
+      },
+      {
+        "num": "11",
+        "score": 11.7,
+        "tong": "2",
+        "bo": "11",
+        "gan": 20,
+        "c_yr": 3,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Chạm kép G6 (1×4)",
+          "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 1 gan 17d",
           "Đầu 1 Thứ Bảy (8)",
-          "Đuôi 4 Thứ Bảy (8)",
-          "Nhịp ấm vàng (55d)"
-        ]
-      },
-      {
-        "num": "23",
-        "score": 9.5,
-        "tong": "5",
-        "bo": "23",
-        "gan": 25,
-        "c_yr": 6,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (2×2)",
-          "Chạm 2 gan 9d",
-          "Chạm 3 (2 cầu 4-5d)",
-          "Sát kép",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Bộ 23 mạnh Thứ Bảy (10/52)",
-          "Đuôi 3 Thứ Bảy (9)"
-        ]
-      },
-      {
-        "num": "73",
-        "score": 8.9,
-        "tong": "0",
-        "bo": "23",
-        "gan": 96,
-        "c_yr": 1,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
-          "Chạm 3 (2 cầu 4-5d)",
-          "Tổng 0 mạnh (+1.9đ)",
-          "Bộ 23 mạnh Thứ Bảy (10/52)",
-          "Đuôi 3 Thứ Bảy (9)",
-          "Nhịp ấm vàng (96d)"
-        ]
-      },
-      {
-        "num": "78",
-        "score": 8.8,
-        "tong": "5",
-        "bo": "23",
-        "gan": 43,
-        "c_yr": 5,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
-          "Sát kép",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Bộ 23 mạnh Thứ Bảy (10/52)"
+          "Đuôi 1 Thứ Bảy (8)"
         ]
       },
       {
         "num": "42",
-        "score": 8.2,
+        "score": 11.6,
         "tong": "6",
         "bo": "24",
         "gan": 75,
@@ -6196,50 +6243,150 @@
         "tags": [
           "Bệt chạm Đề 4",
           "Chạm 4 (3 cầu 4-5d)",
-          "Chạm G7 (2×2)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
-          "Tổng 6 mạnh (+1.9đ)",
+          "Khép G6+G7",
+          "Lộn Lô 24 kỳ trước",
+          "Tổng 6 mạnh (+3.7đ)",
+          "Đuôi 2 khan 30d (2/30)",
           "Đuôi 2 Thứ Bảy (8)",
           "Nhịp ấm vàng (75d)"
         ]
       },
       {
-        "num": "11",
-        "score": 8.2,
-        "tong": "2",
-        "bo": "11",
-        "gan": 20,
-        "c_yr": 3,
+        "num": "23",
+        "score": 11.5,
+        "tong": "5",
+        "bo": "23",
+        "gan": 25,
+        "c_yr": 6,
         "c_wd": 1,
         "trap": false,
         "tags": [
-          "Chạm 1 cầu >=6d",
-          "Tổng 2 mạnh (+3.0đ)",
-          "Đuôi 1 gan 17d",
-          "Đầu 1 Thứ Bảy (8)",
-          "Đuôi 1 Thứ Bảy (8)"
+          "Chạm kép G7 (2×2)",
+          "Chạm 2 gan 9d",
+          "Chạm 3 (2 cầu 4-5d)",
+          "Cầu chạm nóng 30d (3)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 5 mạnh (+3.5đ)",
+          "Đuôi 3 khan 30d (2/30)",
+          "Bộ 23 mạnh Thứ Bảy (10/52)",
+          "Đuôi 3 Thứ Bảy (9)"
         ]
       },
       {
-        "num": "20",
-        "score": 8.1,
-        "tong": "2",
-        "bo": "02",
-        "gan": 28,
+        "num": "41",
+        "score": 11.5,
+        "tong": "5",
+        "bo": "14",
+        "gan": 17,
         "c_yr": 2,
         "c_wd": 0,
         "trap": false,
         "tags": [
-          "Chạm G7 (2×2)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 (3 cầu 4-5d)",
+          "Chạm kép G6 (1×4)",
+          "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
+          "Khép G6+G7",
+          "Tổng 5 mạnh (+3.5đ)",
+          "Đuôi 1 gan 17d",
+          "Bộ 14 nguội 30d (1/30)",
+          "Đuôi 1 Thứ Bảy (8)"
+        ]
+      },
+      {
+        "num": "84",
+        "score": 11.5,
+        "tong": "2",
+        "bo": "34",
+        "gan": 199,
+        "c_yr": 2,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm 8 khan 30d (4x)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 (3 cầu 4-5d)",
+          "Khép G6+G7",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 4 khan 30d (2/30)",
+          "Đầu 8 gan 24d",
+          "Bộ 34 nguội 30d (0/30)",
+          "Đuôi 4 Thứ Bảy (8)",
+          "Nhịp ấm 126-205d (199d)"
+        ]
+      },
+      {
+        "num": "17",
+        "score": 11.3,
+        "tong": "8",
+        "bo": "12",
+        "gan": 61,
+        "c_yr": 6,
+        "c_wd": 1,
+        "trap": false,
+        "tags": [
+          "Chạm kép G6 (1×4)",
+          "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
+          "Bệt chạm Đề 7",
+          "Chạm kép G7 (7×2)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 8 mạnh (+2.4đ)",
+          "Đầu 1 Thứ Bảy (8)",
+          "Nhịp ấm vàng (61d)"
+        ]
+      },
+      {
+        "num": "02",
+        "score": 11.3,
+        "tong": "2",
+        "bo": "02",
+        "gan": 37,
+        "c_yr": 2,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
-          "Chạm G7 (0×2)",
-          "Tổng 2 mạnh (+3.0đ)",
-          "Đuôi 0 gan 28d"
+          "Khép G6+G7",
+          "Lộn Lô 20 kỳ trước",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 2 khan 30d (2/30)",
+          "Đuôi 2 Thứ Bảy (8)"
+        ]
+      },
+      {
+        "num": "73",
+        "score": 10.8,
+        "tong": "0",
+        "bo": "23",
+        "gan": 96,
+        "c_yr": 1,
+        "c_wd": 0,
+        "trap": false,
+        "tags": [
+          "Bệt chạm Đề 7",
+          "Chạm kép G7 (7×2)",
+          "Chạm 3 (2 cầu 4-5d)",
+          "Cầu chạm nóng 30d (3)",
+          "Khép G6+G7",
+          "Tổng 0 mạnh (+3.7đ)",
+          "Đuôi 3 khan 30d (2/30)",
+          "Bộ 23 mạnh Thứ Bảy (10/52)",
+          "Đuôi 3 Thứ Bảy (9)",
+          "Nhịp ấm vàng (96d)"
         ]
       },
       {
         "num": "71",
-        "score": 7.9,
+        "score": 10.8,
         "tong": "8",
         "bo": "12",
         "gan": 21,
@@ -6248,96 +6395,15 @@
         "trap": false,
         "tags": [
           "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
+          "Chạm kép G7 (7×2)",
+          "Chạm kép G6 (1×4)",
           "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
+          "Khép G6+G7",
+          "Lộn Lô 17 kỳ trước",
+          "Tổng 8 mạnh (+2.4đ)",
           "Đuôi 1 gan 17d",
           "Đuôi 1 Thứ Bảy (8)"
-        ]
-      },
-      {
-        "num": "28",
-        "score": 7.6,
-        "tong": "0",
-        "bo": "23",
-        "gan": 68,
-        "c_yr": 5,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Chạm G7 (2×2)",
-          "Chạm 2 gan 9d",
-          "Tổng 0 mạnh (+1.9đ)",
-          "Bộ 23 mạnh Thứ Bảy (10/52)",
-          "Nhịp ấm vàng (68d)"
-        ]
-      },
-      {
-        "num": "19",
-        "score": 7.6,
-        "tong": "0",
-        "bo": "14",
-        "gan": 170,
-        "c_yr": 2,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Chạm 1 cầu >=6d",
-          "Tổng 0 mạnh (+1.9đ)",
-          "Đuôi 9 gan 16d",
-          "Đầu 1 Thứ Bảy (8)",
-          "Nhịp ấm (170d)"
-        ]
-      },
-      {
-        "num": "84",
-        "score": 7.6,
-        "tong": "2",
-        "bo": "34",
-        "gan": 199,
-        "c_yr": 2,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Bệt chạm Đề 4",
-          "Chạm 4 (3 cầu 4-5d)",
-          "Tổng 2 mạnh (+3.0đ)",
-          "Đầu 8 gan 24d",
-          "Bộ 34 gan 31d",
-          "Đuôi 4 Thứ Bảy (8)",
-          "Nhịp ấm (199d)"
-        ]
-      },
-      {
-        "num": "75",
-        "score": 7.2,
-        "tong": "2",
-        "bo": "02",
-        "gan": 65,
-        "c_yr": 3,
-        "c_wd": 0,
-        "trap": false,
-        "tags": [
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
-          "Tổng 2 mạnh (+3.0đ)",
-          "Nhịp ấm vàng (65d)"
-        ]
-      },
-      {
-        "num": "17",
-        "score": 7.2,
-        "tong": "8",
-        "bo": "12",
-        "gan": 61,
-        "c_yr": 6,
-        "c_wd": 1,
-        "trap": false,
-        "tags": [
-          "Chạm 1 cầu >=6d",
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
-          "Đầu 1 Thứ Bảy (8)",
-          "Nhịp ấm vàng (61d)"
         ]
       }
     ],
@@ -6382,7 +6448,7 @@
     }
   },
   "analysis_event": {
-    "generated_at": "02/01/2027 17:12 UTC+7",
+    "generated_at": "02/01/2027 17:28 UTC+7",
     "target_date": "02/01/2027",
     "target_date_iso": "2027-01-02",
     "target_weekday": "Thứ Bảy",
@@ -6426,6 +6492,38 @@
     ],
     "articles": [
       {
+        "source": "Tuổi Trẻ",
+        "time_vn": "17:12",
+        "date_vn": "02/01/2027",
+        "title": "Kép cải lương Trọng Nhân lại tiếp tục hát Lương Sơn Bá trong Gánh hát về khuya",
+        "link": "https://tuoitre.vn/kep-cai-luong-trong-nhan-lai-tiep-tuc-hat-luong-son-ba-trong-ganh-hat-ve-khuya-100270102165517896.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "17:09",
+        "date_vn": "02/01/2027",
+        "title": "Viện kiểm sát nhân dân tối cao nói gì về đề xuất xét xử trực tuyến cả những vụ án hàng trăm bị cáo?",
+        "link": "https://tuoitre.vn/vien-kiem-sat-nhan-dan-toi-cao-noi-gi-ve-de-xuat-xet-xu-truc-tuyen-ca-nhung-vu-an-hang-tram-bi-cao-100270102153203907.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "17:08",
+        "date_vn": "02/01/2027",
+        "title": "Mỹ và Israel không kích Iran: Nhiều đường bay ở Trung Đông tê liệt",
+        "link": "https://tuoitre.vn/my-va-israel-khong-kich-iran-nhieu-duong-bay-o-trung-dong-te-liet-100270102165611016.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "17:02",
+        "date_vn": "02/01/2027",
+        "title": "Họa sĩ Nguyễn Văn Thiệu và những thanh nhã còn lại",
+        "link": "https://tuoitre.vn/hoa-si-nguyen-van-thieu-va-nhung-thanh-nha-con-lai-100270102101409536.htm",
+        "numbers": []
+      },
+      {
         "source": "VnExpress Thời sự",
         "time_vn": "17:00",
         "date_vn": "02/01/2027",
@@ -6433,6 +6531,24 @@
         "link": "https://vnexpress.net/nguoi-ke-chuyen-duoi-day-bien-bang-anh-5162604.html",
         "numbers": [
           "10"
+        ]
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "16:50",
+        "date_vn": "02/01/2027",
+        "title": "Thanh niên TP.HCM xóa quảng cáo trái phép, làm đẹp phố phường chào năm mới",
+        "link": "https://tuoitre.vn/thanh-nien-tphcm-xoa-quang-cao-trai-phep-lam-dep-pho-phuong-chao-nam-moi-100270102161634368.htm",
+        "numbers": []
+      },
+      {
+        "source": "Tuổi Trẻ",
+        "time_vn": "16:49",
+        "date_vn": "02/01/2027",
+        "title": "Bắt tạm giam bị can khai thác cát trái phép trên sông Thu Bồn",
+        "link": "https://tuoitre.vn/bat-tam-giam-bi-can-khai-thac-cat-trai-phep-tren-song-thu-bon-100270102162116471.htm",
+        "numbers": [
+          "32"
         ]
       },
       {
@@ -6477,84 +6593,9 @@
         "title": "Chỉ đạo mới về điều chỉnh thời gian thực hiện dự án sân bay Long Thành",
         "link": "https://dantri.com.vn/thoi-su/chi-dao-moi-ve-dieu-chinh-thoi-gian-thuc-hien-du-an-san-bay-long-thanh-20270102154832823.htm",
         "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "16:27",
-        "date_vn": "02/01/2027",
-        "title": "Người phụ nữ được tỷ phú Elon Musk nắm tay, dự tiệc của Tổng thống Mỹ",
-        "link": "https://dantri.com.vn/doi-song/nguoi-phu-nu-duoc-ty-phu-elon-musk-nam-tay-du-tiec-cua-tong-thong-my-20270102130354071.htm",
-        "numbers": []
-      },
-      {
-        "source": "VietNamNet",
-        "time_vn": "16:26",
-        "date_vn": "02/01/2027",
-        "title": "Công an điều tra vụ 2 người tử vong trong hầm nước thải ở TPHCM",
-        "link": "https://vietnamnet.vn/cong-an-dieu-tra-vu-2-nguoi-tu-vong-trong-ham-nuoc-thai-o-tphcm-2590782.html",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "16:23",
-        "date_vn": "02/01/2027",
-        "title": "Bí mật về chiếc dép của nam sinh được tiết lộ và chuyện cảm động phía sau",
-        "link": "https://dantri.com.vn/giao-duc/bi-mat-ve-chiec-dep-cua-nam-sinh-duoc-tiet-lo-va-chuyen-cam-dong-phia-sau-20270102123829492.htm",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "16:16",
-        "date_vn": "02/01/2027",
-        "title": "Khởi tố 5 người xô xát, đánh nhau tại quán bia",
-        "link": "https://dantri.com.vn/phap-luat/khoi-to-5-nguoi-xo-xat-danh-nhau-tai-quan-bia-20270102161235920.htm",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "16:07",
-        "date_vn": "02/01/2027",
-        "title": "\"Mẹ của mọi loại bom\": Vũ khí phi hạt nhân mạnh nhất Mỹ ném xuống Iran",
-        "link": "https://dantri.com.vn/the-gioi/me-cua-moi-loai-bom-vu-khi-phi-hat-nhan-manh-nhat-my-nem-xuong-iran-20270102155915042.htm",
-        "numbers": []
-      },
-      {
-        "source": "Dân Trí",
-        "time_vn": "16:02",
-        "date_vn": "02/01/2027",
-        "title": "Thuế mới có hiệu lực, giá bia và nước ngọt chịu áp lực tăng trước Tết Nguyên đán",
-        "link": "https://dantri.com.vn/kinh-doanh/thue-moi-co-hieu-luc-gia-bia-va-nuoc-ngot-chiu-ap-luc-tang-truoc-tet-nguyen-dan-20270102154822932.htm",
-        "numbers": [
-          "70"
-        ]
       }
     ],
     "hop_cau": [
-      {
-        "num": "14",
-        "sources": [
-          "[Tuổi Trẻ 14:25] Tìm thấy hộp cơm khắc chữ 'Quốc Hùng, Bàn, B14-18' tại nơi khai quật hài cốt liệt sĩ ở Đà Nẵng"
-        ],
-        "lo_score": 3.1,
-        "lo_gan": 6,
-        "lo_tags": [
-          "Vua Thứ Bảy 20/52 (38.5%)",
-          "Nhịp chín vàng (6d)"
-        ],
-        "de_score": 10.0,
-        "de_gan": 55,
-        "de_tong": "5",
-        "de_tags": [
-          "Chạm 1 cầu >=6d",
-          "Bệt chạm Đề 4",
-          "Chạm 4 (3 cầu 4-5d)",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Đầu 1 Thứ Bảy (8)",
-          "Đuôi 4 Thứ Bảy (8)",
-          "Nhịp ấm vàng (55d)"
-        ],
-        "verdict": "Hợp cầu Đề"
-      },
       {
         "num": "20",
         "sources": [
@@ -6565,84 +6606,47 @@
         "lo_tags": [
           "Nhịp bệt nóng"
         ],
-        "de_score": 8.1,
+        "de_score": 12.3,
         "de_gan": 28,
         "de_tong": "2",
         "de_tags": [
-          "Chạm G7 (2×2)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
-          "Chạm G7 (0×2)",
-          "Tổng 2 mạnh (+3.0đ)",
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 2 mạnh (+4.6đ)",
           "Đuôi 0 gan 28d"
         ],
         "verdict": "Hợp cầu Đề"
       },
       {
-        "num": "19",
+        "num": "84",
         "sources": [
-          "[Tuổi Trẻ 14:21] Hơn 1,19 triệu thí sinh thi sát hạch lái xe tại TP.HCM năm 2026, tỉ lệ đạt 62%"
+          "[Tuổi Trẻ 16:16] Hà Nội đính chính kết quả xét thăng hạng giáo viên: 84 người đỗ thành trượt, 74 người trượt thành đỗ"
         ],
-        "lo_score": 2.2,
-        "lo_gan": 3,
+        "lo_score": -3.5,
+        "lo_gan": 12,
         "lo_tags": [
-          "Nhịp chín (3d)",
-          "Nóng 30d (14x)"
+          "Bẫy Lô Gan (12d)"
         ],
-        "de_score": 7.6,
-        "de_gan": 170,
-        "de_tong": "0",
+        "de_score": 11.5,
+        "de_gan": 199,
+        "de_tong": "2",
         "de_tags": [
-          "Chạm 1 cầu >=6d",
-          "Tổng 0 mạnh (+1.9đ)",
-          "Đuôi 9 gan 16d",
-          "Đầu 1 Thứ Bảy (8)",
-          "Nhịp ấm (170d)"
+          "Chạm 8 khan 30d (4x)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 (3 cầu 4-5d)",
+          "Khép G6+G7",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 4 khan 30d (2/30)",
+          "Đầu 8 gan 24d",
+          "Bộ 34 nguội 30d (0/30)",
+          "Đuôi 4 Thứ Bảy (8)",
+          "Nhịp ấm 126-205d (199d)"
         ],
-        "verdict": "Hợp cầu Đề"
-      },
-      {
-        "num": "38",
-        "sources": [
-          "[VietNamNet 05:02] TPHCM dự kiến khởi công 12 dự án vốn hơn 38.600 tỷ đồng đầu năm mới 2027"
-        ],
-        "lo_score": 5.0,
-        "lo_gan": 7,
-        "lo_tags": [
-          "BTL cầu 5d (26.1%)",
-          "Bật Đầu câm 3",
-          "Bật Đuôi câm 8",
-          "Nhịp chín vàng (7d)"
-        ],
-        "de_score": 2.5,
-        "de_gan": 76,
-        "de_tong": "1",
-        "de_tags": [
-          "Chạm 3 (2 cầu 4-5d)",
-          "Bộ 33 gan 52d",
-          "Đầu 3 Thứ Bảy (9)",
-          "Nhịp ấm vàng (76d)"
-        ],
-        "verdict": "Hợp cầu Lô"
-      },
-      {
-        "num": "17",
-        "sources": [
-          "[Dân Trí 16:37] Chàng trai viết đơn ra trận năm 17 tuổi “đi vẻ vang, về vinh quang”"
-        ],
-        "lo_score": 0.0,
-        "lo_gan": 0,
-        "lo_tags": [],
-        "de_score": 7.2,
-        "de_gan": 61,
-        "de_tong": "8",
-        "de_tags": [
-          "Chạm 1 cầu >=6d",
-          "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
-          "Đầu 1 Thứ Bảy (8)",
-          "Nhịp ấm vàng (61d)"
-        ],
-        "verdict": "Hợp cầu Đề"
+        "verdict": "Hợp cầu Đề (CẤM Lô gan)"
       },
       {
         "num": "02",
@@ -6654,36 +6658,96 @@
         "lo_tags": [
           "Nhịp chín (2d)"
         ],
-        "de_score": 7.1,
+        "de_score": 11.3,
         "de_gan": 37,
         "de_tong": "2",
         "de_tags": [
-          "Chạm G7 (0×2)",
-          "Chạm G7 (2×2)",
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
-          "Tổng 2 mạnh (+3.0đ)",
+          "Khép G6+G7",
+          "Lộn Lô 20 kỳ trước",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 2 khan 30d (2/30)",
           "Đuôi 2 Thứ Bảy (8)"
         ],
         "verdict": "Hợp cầu Đề"
       },
       {
-        "num": "01",
+        "num": "17",
         "sources": [
-          "Tháng 01"
+          "[Dân Trí 16:37] Chàng trai viết đơn ra trận năm 17 tuổi “đi vẻ vang, về vinh quang”"
         ],
         "lo_score": 0.0,
-        "lo_gan": 1,
+        "lo_gan": 0,
         "lo_tags": [],
-        "de_score": 6.7,
-        "de_gan": 64,
-        "de_tong": "1",
+        "de_score": 11.3,
+        "de_gan": 61,
+        "de_tong": "8",
         "de_tags": [
-          "Chạm G7 (0×2)",
+          "Chạm kép G6 (1×4)",
           "Chạm 1 cầu >=6d",
-          "Sát kép",
-          "Đuôi 1 gan 17d",
-          "Đuôi 1 Thứ Bảy (8)",
-          "Nhịp ấm vàng (64d)"
+          "Cầu chạm nóng 30d (1)",
+          "Bệt chạm Đề 7",
+          "Chạm kép G7 (7×2)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Tổng 8 mạnh (+2.4đ)",
+          "Đầu 1 Thứ Bảy (8)",
+          "Nhịp ấm vàng (61d)"
+        ],
+        "verdict": "Hợp cầu Đề"
+      },
+      {
+        "num": "12",
+        "sources": [
+          "[VietNamNet 05:02] TPHCM dự kiến khởi công 12 dự án vốn hơn 38.600 tỷ đồng đầu năm mới 2027"
+        ],
+        "lo_score": 0.0,
+        "lo_gan": 0,
+        "lo_tags": [],
+        "de_score": 10.2,
+        "de_gan": 33,
+        "de_tong": "3",
+        "de_tags": [
+          "Chạm kép G6 (1×4)",
+          "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
+          "Chạm kép G7 (2×2)",
+          "Chạm 2 gan 9d",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Đuôi 2 khan 30d (2/30)",
+          "Đầu 1 Thứ Bảy (8)",
+          "Đuôi 2 Thứ Bảy (8)"
+        ],
+        "verdict": "Hợp cầu Đề"
+      },
+      {
+        "num": "39",
+        "sources": [
+          "[VietNamNet 15:37] Bán trọn cây 160 vé số ở Tây Ninh, khách trúng 39,2 tỷ đồng"
+        ],
+        "lo_score": 1.5,
+        "lo_gan": 1,
+        "lo_tags": [
+          "Bật Đầu câm 3",
+          "Nóng 30d (12x)"
+        ],
+        "de_score": 9.5,
+        "de_gan": 31,
+        "de_tong": "2",
+        "de_tags": [
+          "Chạm 3 (2 cầu 4-5d)",
+          "Cầu chạm nóng 30d (3)",
+          "Chạm 9 khan 30d (4x)",
+          "Cầu chạm nóng 30d (9)",
+          "Khép G6+G7",
+          "Tổng 2 mạnh (+4.6đ)",
+          "Đuôi 9 gan 16d",
+          "Bộ 34 nguội 30d (0/30)",
+          "Đầu 3 Thứ Bảy (9)"
         ],
         "verdict": "Hợp cầu Đề"
       },
@@ -6699,77 +6763,117 @@
           "Bật Đầu câm 6",
           "Nhịp chín (2d)"
         ],
-        "de_score": 5.4,
+        "de_score": 8.3,
         "de_gan": 42,
         "de_tong": "6",
         "de_tags": [
-          "Chạm G7 (0×2)",
-          "Tổng 6 mạnh (+1.9đ)",
-          "Đuôi 0 gan 28d"
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Lộn Lô 06 kỳ trước",
+          "Tổng 6 mạnh (+3.7đ)",
+          "Đuôi 0 gan 28d",
+          "Đầu 6 khan 30d (2/30)"
+        ],
+        "verdict": "Hợp cầu Lô"
+      },
+      {
+        "num": "38",
+        "sources": [
+          "[VietNamNet 05:02] TPHCM dự kiến khởi công 12 dự án vốn hơn 38.600 tỷ đồng đầu năm mới 2027"
+        ],
+        "lo_score": 5.0,
+        "lo_gan": 7,
+        "lo_tags": [
+          "BTL cầu 5d (26.1%)",
+          "Bật Đầu câm 3",
+          "Bật Đuôi câm 8",
+          "Nhịp chín vàng (7d)"
+        ],
+        "de_score": 5.0,
+        "de_gan": 76,
+        "de_tong": "1",
+        "de_tags": [
+          "Chạm 3 (2 cầu 4-5d)",
+          "Cầu chạm nóng 30d (3)",
+          "Chạm 8 khan 30d (4x)",
+          "Khép G6+G7",
+          "Bộ 33 nguội 30d (0/30)",
+          "Đầu 3 Thứ Bảy (9)",
+          "Nhịp ấm vàng (76d)"
         ],
         "verdict": "Hợp cầu Lô"
       }
     ],
     "tham_khao": [
       {
-        "num": "39",
+        "num": "04",
         "sources": [
-          "[VietNamNet 15:37] Bán trọn cây 160 vé số ở Tây Ninh, khách trúng 39,2 tỷ đồng"
+          "[Tuổi Trẻ 16:14] Những cách đón năm 2027 kỳ lạ: Lao xuống biển lạnh 4 độ C, tiễn mặt trời đi, ‘đốt cháy lâu đài’"
         ],
-        "lo_score": 1.5,
-        "lo_gan": 1,
+        "lo_score": 3.0,
+        "lo_gan": 2,
         "lo_tags": [
-          "Bật Đầu câm 3",
-          "Nóng 30d (12x)"
+          "Thứ Bảy tốt (32.7%)",
+          "Nhịp chín (2d)",
+          "Nóng 30d (15x)"
         ],
-        "de_score": 6.5,
-        "de_gan": 31,
-        "de_tong": "2",
+        "de_score": 9.1,
+        "de_gan": 30,
+        "de_tong": "4",
         "de_tags": [
-          "Chạm 3 (2 cầu 4-5d)",
-          "Tổng 2 mạnh (+3.0đ)",
-          "Đuôi 9 gan 16d",
-          "Bộ 34 gan 31d",
-          "Đầu 3 Thứ Bảy (9)"
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 (3 cầu 4-5d)",
+          "Khép G6+G7",
+          "Lộn Lô 40 kỳ trước",
+          "Tổng 4 mạnh (+1.9đ)",
+          "Đuôi 4 khan 30d (2/30)",
+          "Đuôi 4 Thứ Bảy (8)"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
       {
-        "num": "12",
+        "num": "01",
         "sources": [
-          "[VietNamNet 05:02] TPHCM dự kiến khởi công 12 dự án vốn hơn 38.600 tỷ đồng đầu năm mới 2027"
-        ],
-        "lo_score": 0.0,
-        "lo_gan": 0,
-        "lo_tags": [],
-        "de_score": 6.0,
-        "de_gan": 33,
-        "de_tong": "3",
-        "de_tags": [
-          "Chạm 1 cầu >=6d",
-          "Chạm G7 (2×2)",
-          "Chạm 2 gan 9d",
-          "Sát kép",
-          "Đầu 1 Thứ Bảy (8)",
-          "Đuôi 2 Thứ Bảy (8)"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "18",
-        "sources": [
-          "[Tuổi Trẻ 14:25] Tìm thấy hộp cơm khắc chữ 'Quốc Hùng, Bàn, B14-18' tại nơi khai quật hài cốt liệt sĩ ở Đà Nẵng"
+          "Tháng 01"
         ],
         "lo_score": 0.0,
         "lo_gan": 1,
         "lo_tags": [],
-        "de_score": 3.7,
-        "de_gan": 80,
-        "de_tong": "9",
+        "de_score": 8.4,
+        "de_gan": 64,
+        "de_tong": "1",
         "de_tags": [
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Chạm kép G6 (1×4)",
           "Chạm 1 cầu >=6d",
-          "Đầu 1 Thứ Bảy (8)",
-          "Nhịp ấm vàng (80d)"
+          "Cầu chạm nóng 30d (1)",
+          "Khép G6+G7",
+          "Đuôi 1 gan 17d",
+          "Đuôi 1 Thứ Bảy (8)",
+          "Nhịp ấm vàng (64d)"
+        ],
+        "verdict": "Tham khảo phụ (không ép chủ lực)"
+      },
+      {
+        "num": "25",
+        "sources": [
+          "[VnExpress Thể thao 15:16] Cuộc cải cách lớn nhất của FIFA về chuyển nhượng trong 25 năm"
+        ],
+        "lo_score": 1.1,
+        "lo_gan": 2,
+        "lo_tags": [
+          "Nhịp chín (2d)"
+        ],
+        "de_score": 4.4,
+        "de_gan": 47,
+        "de_tong": "7",
+        "de_tags": [
+          "Chạm kép G7 (2×2)",
+          "Chạm 2 gan 9d",
+          "Khép G6+G7"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       },
@@ -6784,59 +6888,45 @@
           "Nhịp chín (3d)",
           "Nóng 30d (10x)"
         ],
-        "de_score": -0.2,
+        "de_score": 2.4,
         "de_gan": 7,
         "de_tong": "7",
         "de_tags": [
+          "Chạm kép G6 (1×4)",
           "Chạm 1 cầu >=6d",
+          "Cầu chạm nóng 30d (1)",
           "Đầu 1 Thứ Bảy (8)",
           "Vừa nổ gần (7d)"
-        ],
-        "verdict": "Tham khảo phụ (không ép chủ lực)"
-      },
-      {
-        "num": "25",
-        "sources": [
-          "[VnExpress Thể thao 15:16] Cuộc cải cách lớn nhất của FIFA về chuyển nhượng trong 25 năm"
-        ],
-        "lo_score": 1.1,
-        "lo_gan": 2,
-        "lo_tags": [
-          "Nhịp chín (2d)"
-        ],
-        "de_score": 2.6,
-        "de_gan": 47,
-        "de_tong": "7",
-        "de_tags": [
-          "Chạm G7 (2×2)",
-          "Chạm 2 gan 9d"
         ],
         "verdict": "Tham khảo phụ (không ép chủ lực)"
       }
     ],
     "bay_gan": [
       {
-        "num": "62",
+        "num": "74",
         "sources": [
-          "[Tuổi Trẻ 14:21] Hơn 1,19 triệu thí sinh thi sát hạch lái xe tại TP.HCM năm 2026, tỉ lệ đạt 62%"
+          "[Tuổi Trẻ 16:16] Hà Nội đính chính kết quả xét thăng hạng giáo viên: 84 người đỗ thành trượt, 74 người trượt thành đỗ"
         ],
-        "lo_score": 3.3,
-        "lo_gan": 5,
+        "lo_score": 0.4,
+        "lo_gan": 0,
         "lo_tags": [
-          "Thứ Bảy tốt (28.8%)",
-          "Bật Đầu câm 6",
-          "Nhịp chín vàng (5d)"
+          "Nhịp bệt nóng"
         ],
-        "de_score": -0.9,
-        "de_gan": 338,
-        "de_tong": "8",
+        "de_score": 1.6,
+        "de_gan": 336,
+        "de_tong": "1",
         "de_tags": [
-          "Chạm G7 (2×2)",
-          "Chạm 2 gan 9d",
-          "Đuôi 2 Thứ Bảy (8)",
-          "Bẫy Đại Gan (338d)"
+          "Bệt chạm Đề 7",
+          "Chạm kép G7 (7×2)",
+          "Bệt chạm Đề 4",
+          "Chạm 4 (3 cầu 4-5d)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
+          "Đuôi 4 khan 30d (2/30)",
+          "Đuôi 4 Thứ Bảy (8)",
+          "Bẫy Đại Gan (336d)"
         ],
-        "verdict": "Bẫy Gan: Đề đại gan 338d"
+        "verdict": "Bẫy Gan: Đề đại gan 336d"
       },
       {
         "num": "05",
@@ -6848,13 +6938,16 @@
         "lo_tags": [
           "Bẫy Lô Gan (12d)"
         ],
-        "de_score": 5.1,
+        "de_score": 7.3,
         "de_gan": 207,
         "de_tong": "5",
         "de_tags": [
-          "Chạm G7 (0×2)",
-          "Tổng 5 mạnh (+4.2đ)",
-          "Bộ 00 gan 157d"
+          "Chạm kép G7 (0×2)",
+          "Chạm 0 khan 30d (4x)",
+          "Khép G6+G7",
+          "Tổng 5 mạnh (+3.5đ)",
+          "Bộ 00 nguội 30d (0/30)",
+          "Nhịp 206-279d (207d)"
         ],
         "verdict": "Bẫy Gan: Lô gan 12d"
       },
@@ -6871,14 +6964,16 @@
           "Nhịp bệt nóng",
           "Nóng 30d (10x)"
         ],
-        "de_score": -0.8,
+        "de_score": 1.2,
         "de_gan": 349,
         "de_tong": "9",
         "de_tags": [
-          "Chạm G7 (2×2)",
+          "Chạm kép G7 (2×2)",
           "Chạm 2 gan 9d",
           "Bệt chạm Đề 7",
-          "Chạm G7 (7×2)",
+          "Chạm kép G7 (7×2)",
+          "Khép G6+G7",
+          "Rơi thẳng Lô kỳ trước",
           "Bẫy Đại Gan (349d)"
         ],
         "verdict": "Bẫy Gan: Đề đại gan 349d"
@@ -6886,7 +6981,7 @@
     ]
   },
   "report_all": {
-    "generated_at": "02/01/2027 17:12 UTC+7",
+    "generated_at": "02/01/2027 17:28 UTC+7",
     "target_date": "02/01/2027",
     "target_date_iso": "2027-01-02",
     "target_weekday": "Thứ Bảy",
@@ -6900,12 +6995,12 @@
         "60"
       ],
       "de": [
-        "01",
         "02",
-        "14",
+        "12",
         "17",
-        "19",
-        "20"
+        "20",
+        "39",
+        "84"
       ]
     },
     "btl": [
@@ -6956,43 +7051,78 @@
       }
     ],
     "btd": {
-      "num": "32",
-      "score": 11.4,
-      "gan": 69,
-      "tong": "5",
-      "bo": "23",
+      "num": "20",
+      "score": 12.3,
+      "gan": 28,
+      "tong": "2",
+      "bo": "02",
       "tags": [
-        "Chạm 3 (2 cầu 4-5d)",
-        "Chạm G7 (2×2)",
+        "Chạm kép G7 (2×2)",
         "Chạm 2 gan 9d",
-        "Sát kép",
-        "Tổng 5 mạnh (+4.2đ)",
-        "Bộ 23 mạnh Thứ Bảy (10/52)",
-        "Đầu 3 Thứ Bảy (9)",
-        "Đuôi 2 Thứ Bảy (8)",
-        "Nhịp ấm vàng (69d)"
+        "Chạm kép G7 (0×2)",
+        "Chạm 0 khan 30d (4x)",
+        "Khép G6+G7",
+        "Rơi thẳng Lô kỳ trước",
+        "Tổng 2 mạnh (+4.6đ)",
+        "Đuôi 0 gan 28d"
       ]
     },
     "std": [
       {
-        "num": "32",
-        "score": 11.4,
-        "gan": 69,
-        "tong": "5",
-        "bo": "23"
+        "num": "20",
+        "score": 12.3,
+        "gan": 28,
+        "tong": "2",
+        "bo": "02"
       },
       {
-        "num": "23",
-        "score": 9.5,
-        "gan": 25,
+        "num": "14",
+        "score": 12.4,
+        "gan": 55,
         "tong": "5",
-        "bo": "23"
+        "bo": "14"
       }
     ],
     "tong_de": [
       {
+        "digit": "2",
+        "score": 4.6,
+        "cur": 20,
+        "max13": 64,
+        "c30": 2,
+        "reasons": [
+          "ấm 30d (2/30)",
+          "gan cao 20d/64d",
+          "Đảo bệt 5d Tổng Lẻ->Chẵn"
+        ]
+      },
+      {
+        "digit": "6",
+        "score": 3.7,
+        "cur": 16,
+        "max13": 66,
+        "c30": 2,
+        "reasons": [
+          "ấm 30d (2/30)",
+          "gan 16d/66d",
+          "Đảo bệt 5d Tổng Lẻ->Chẵn"
+        ]
+      },
+      {
+        "digit": "0",
+        "score": 3.7,
+        "cur": 15,
+        "max13": 67,
+        "c30": 2,
+        "reasons": [
+          "ấm 30d (2/30)",
+          "gan 15d/67d",
+          "Đảo bệt 5d Tổng Lẻ->Chẵn"
+        ]
+      },
+      {
         "digit": "5",
-        "score": 4.2,
+        "score": 3.5,
         "cur": 17,
         "max13": 58,
         "c30": 2,
@@ -7000,53 +7130,21 @@
           "1 cầu 3d",
           "ấm 30d (2/30)",
           "gan 17d/58d",
-          "Thứ Bảy 8/52"
-        ]
-      },
-      {
-        "digit": "2",
-        "score": 3.0,
-        "cur": 20,
-        "max13": 64,
-        "c30": 2,
-        "reasons": [
-          "ấm 30d (2/30)",
-          "gan cao 20d/64d"
-        ]
-      },
-      {
-        "digit": "6",
-        "score": 1.9,
-        "cur": 16,
-        "max13": 66,
-        "c30": 2,
-        "reasons": [
-          "ấm 30d (2/30)",
-          "gan 16d/66d"
-        ]
-      },
-      {
-        "digit": "0",
-        "score": 1.9,
-        "cur": 15,
-        "max13": 67,
-        "c30": 2,
-        "reasons": [
-          "ấm 30d (2/30)",
-          "gan 15d/67d"
+          "Thứ Bảy 8/52",
+          "Ngược chuỗi 5d Tổng Lẻ"
         ]
       }
     ],
     "dau_de": [
-      "7",
       "1",
-      "2",
-      "0"
+      "4",
+      "7",
+      "9"
     ],
     "duoi_de": [
-      "1",
-      "7",
       "2",
+      "1",
+      "3",
       "0"
     ],
     "cang_top": [
@@ -7094,191 +7192,159 @@
       }
     ],
     "cang_3_combos": [
-      "432",
-      "487",
+      "420",
       "414",
-      "441",
-      "932",
-      "987",
+      "432",
+      "497",
+      "920",
       "914",
-      "232",
-      "223",
-      "732"
+      "932",
+      "220",
+      "214",
+      "720"
     ],
     "dan_26_de": [
-      "32",
-      "87",
-      "14",
-      "41",
-      "23",
-      "73",
-      "78",
       "20",
-      "42",
-      "11",
-      "71",
+      "14",
+      "32",
+      "97",
       "19",
-      "28",
       "84",
+      "00",
+      "91",
+      "11",
+      "42",
       "17",
       "02",
-      "75",
-      "97",
+      "23",
+      "41",
+      "73",
+      "71",
+      "79",
+      "12",
+      "82",
       "72",
-      "21",
-      "01",
-      "00",
-      "57",
-      "91",
-      "51",
-      "79"
+      "13",
+      "93",
+      "40",
+      "39",
+      "43",
+      "28"
     ],
     "core_10_de": [
-      "32",
-      "87",
-      "14",
-      "41",
-      "23",
-      "73",
-      "78",
       "20",
-      "42",
-      "11"
+      "14",
+      "32",
+      "97",
+      "19",
+      "84",
+      "00",
+      "91",
+      "11",
+      "42"
     ],
     "lot_16_de": [
-      "71",
-      "19",
-      "28",
-      "84",
       "17",
       "02",
-      "75",
-      "97",
+      "23",
+      "41",
+      "73",
+      "71",
+      "79",
+      "12",
+      "82",
       "72",
-      "21",
-      "01",
-      "00",
-      "57",
-      "91",
-      "51",
-      "79"
+      "13",
+      "93",
+      "40",
+      "39",
+      "43",
+      "28"
     ],
     "dan_26_detail": [
       {
-        "num": "32",
-        "score": 11.4,
-        "gan": 69,
-        "tong": "5",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "87",
-        "score": 10.3,
-        "gan": 81,
-        "tong": "5",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "14",
-        "score": 10.0,
-        "gan": 55,
-        "tong": "5",
-        "bo": "14",
-        "is_event": true
-      },
-      {
-        "num": "41",
-        "score": 10.1,
-        "gan": 17,
-        "tong": "5",
-        "bo": "14",
-        "is_event": false
-      },
-      {
-        "num": "23",
-        "score": 9.5,
-        "gan": 25,
-        "tong": "5",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "73",
-        "score": 8.9,
-        "gan": 96,
-        "tong": "0",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "78",
-        "score": 8.8,
-        "gan": 43,
-        "tong": "5",
-        "bo": "23",
-        "is_event": false
-      },
-      {
         "num": "20",
-        "score": 8.1,
+        "score": 12.3,
         "gan": 28,
         "tong": "2",
         "bo": "02",
         "is_event": true
       },
       {
-        "num": "42",
-        "score": 8.2,
-        "gan": 75,
+        "num": "14",
+        "score": 12.4,
+        "gan": 55,
+        "tong": "5",
+        "bo": "14",
+        "is_event": false
+      },
+      {
+        "num": "32",
+        "score": 12.0,
+        "gan": 69,
+        "tong": "5",
+        "bo": "23",
+        "is_event": false
+      },
+      {
+        "num": "97",
+        "score": 12.0,
+        "gan": 179,
         "tong": "6",
         "bo": "24",
         "is_event": false
       },
       {
+        "num": "19",
+        "score": 11.9,
+        "gan": 170,
+        "tong": "0",
+        "bo": "14",
+        "is_event": false
+      },
+      {
+        "num": "84",
+        "score": 11.5,
+        "gan": 199,
+        "tong": "2",
+        "bo": "34",
+        "is_event": true
+      },
+      {
+        "num": "00",
+        "score": 11.7,
+        "gan": 157,
+        "tong": "0",
+        "bo": "00",
+        "is_event": false
+      },
+      {
+        "num": "91",
+        "score": 11.7,
+        "gan": 34,
+        "tong": "0",
+        "bo": "14",
+        "is_event": false
+      },
+      {
         "num": "11",
-        "score": 8.2,
+        "score": 11.7,
         "gan": 20,
         "tong": "2",
         "bo": "11",
         "is_event": false
       },
       {
-        "num": "71",
-        "score": 7.9,
-        "gan": 21,
-        "tong": "8",
-        "bo": "12",
-        "is_event": false
-      },
-      {
-        "num": "19",
-        "score": 7.6,
-        "gan": 170,
-        "tong": "0",
-        "bo": "14",
-        "is_event": true
-      },
-      {
-        "num": "28",
-        "score": 7.6,
-        "gan": 68,
-        "tong": "0",
-        "bo": "23",
-        "is_event": false
-      },
-      {
-        "num": "84",
-        "score": 7.6,
-        "gan": 199,
-        "tong": "2",
-        "bo": "34",
+        "num": "42",
+        "score": 11.6,
+        "gan": 75,
+        "tong": "6",
+        "bo": "24",
         "is_event": false
       },
       {
         "num": "17",
-        "score": 7.2,
+        "score": 11.3,
         "gan": 61,
         "tong": "8",
         "bo": "12",
@@ -7286,90 +7352,122 @@
       },
       {
         "num": "02",
-        "score": 7.1,
+        "score": 11.3,
         "gan": 37,
         "tong": "2",
         "bo": "02",
         "is_event": true
       },
       {
-        "num": "75",
-        "score": 7.2,
-        "gan": 65,
-        "tong": "2",
-        "bo": "02",
+        "num": "23",
+        "score": 11.5,
+        "gan": 25,
+        "tong": "5",
+        "bo": "23",
         "is_event": false
       },
       {
-        "num": "97",
-        "score": 7.1,
-        "gan": 179,
+        "num": "41",
+        "score": 11.5,
+        "gan": 17,
+        "tong": "5",
+        "bo": "14",
+        "is_event": false
+      },
+      {
+        "num": "73",
+        "score": 10.8,
+        "gan": 96,
+        "tong": "0",
+        "bo": "23",
+        "is_event": false
+      },
+      {
+        "num": "71",
+        "score": 10.8,
+        "gan": 21,
+        "tong": "8",
+        "bo": "12",
+        "is_event": false
+      },
+      {
+        "num": "79",
+        "score": 10.7,
+        "gan": 16,
         "tong": "6",
         "bo": "24",
         "is_event": false
       },
       {
+        "num": "12",
+        "score": 10.2,
+        "gan": 33,
+        "tong": "3",
+        "bo": "12",
+        "is_event": true
+      },
+      {
+        "num": "82",
+        "score": 10.4,
+        "gan": 269,
+        "tong": "0",
+        "bo": "23",
+        "is_event": false
+      },
+      {
         "num": "72",
-        "score": 7.0,
+        "score": 10.2,
         "gan": 53,
         "tong": "9",
         "bo": "22",
         "is_event": false
       },
       {
-        "num": "21",
-        "score": 7.0,
-        "gan": 36,
-        "tong": "3",
-        "bo": "12",
+        "num": "13",
+        "score": 9.9,
+        "gan": 132,
+        "tong": "4",
+        "bo": "13",
         "is_event": false
       },
       {
-        "num": "01",
-        "score": 6.7,
-        "gan": 64,
-        "tong": "1",
-        "bo": "01",
+        "num": "93",
+        "score": 9.8,
+        "gan": 48,
+        "tong": "2",
+        "bo": "34",
+        "is_event": false
+      },
+      {
+        "num": "40",
+        "score": 9.8,
+        "gan": 239,
+        "tong": "4",
+        "bo": "04",
+        "is_event": false
+      },
+      {
+        "num": "39",
+        "score": 9.5,
+        "gan": 31,
+        "tong": "2",
+        "bo": "34",
         "is_event": true
       },
       {
-        "num": "00",
-        "score": 6.9,
-        "gan": 157,
+        "num": "43",
+        "score": 9.3,
+        "gan": 135,
+        "tong": "7",
+        "bo": "34",
+        "is_event": false
+      },
+      {
+        "num": "28",
+        "score": 9.3,
+        "gan": 68,
         "tong": "0",
-        "bo": "00",
-        "is_event": false
-      },
-      {
-        "num": "57",
-        "score": 6.8,
-        "gan": 62,
-        "tong": "2",
-        "bo": "02",
-        "is_event": false
-      },
-      {
-        "num": "91",
-        "score": 6.8,
-        "gan": 34,
-        "tong": "0",
-        "bo": "14",
-        "is_event": false
-      },
-      {
-        "num": "51",
-        "score": 6.8,
-        "gan": 22,
-        "tong": "6",
-        "bo": "01",
-        "is_event": false
-      },
-      {
-        "num": "79",
-        "score": 6.7,
-        "gan": 16,
-        "tong": "6",
-        "bo": "24",
+        "bo": "23",
         "is_event": false
       }
     ],

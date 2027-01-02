@@ -235,7 +235,7 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
     n = len(draws)
     last = draws[-1]
     yr_len = max(1, (n - 1) - start_yr)
-    stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, _ = bridges
+    stl_b, stl_rate, btl_b, cham_b, tong_b, cang_b, c1pos = bridges
 
     d_stat = draws[start_yr:]
     wd_draws = [d for d in d_stat if datetime.date.fromisoformat(d["date_iso"]).weekday() == target_wd]
@@ -453,7 +453,22 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
     w_bo = Counter(get_bo(d["db_tail2"]) for d in wd_draws)
     w_cang = Counter(d["db_cang"] for d in wd_draws)
 
-    tong_30 = Counter(d["db_sum"] for d in draws[-30:])
+    rec30 = draws[-30:]
+    tong_30 = Counter(d["db_sum"] for d in rec30)
+    dau30 = Counter(d["db_tail2"][0] for d in rec30)
+    duoi30 = Counter(d["db_tail2"][1] for d in rec30)
+    bo30 = Counter(get_bo(d["db_tail2"]) for d in rec30)
+    cham30 = Counter(ch for d in rec30 for ch in set(d["db_tail2"]))
+
+    # Consecutive Odd/Even Tong parity streak at end of draws (59.8% break after 5d Odd in 13y, 72.7% after >=5d Even in 365d)
+    last_is_odd = int(last["db_sum"]) % 2 == 1
+    p_streak = 0
+    for k in range(n - 1, -1, -1):
+        if (int(draws[k]["db_sum"]) % 2 == 1) == last_is_odd:
+            p_streak += 1
+        else:
+            break
+
     tong_b3 = Counter(r[3] for r in tong_b if r[0] == 3)
     tong_b4 = Counter(r[3] for r in tong_b if r[0] >= 4)
 
@@ -461,32 +476,47 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
     tong_ranked = []
     for i in range(10):
         d = str(i)
+        is_odd_d = (i % 2 == 1)
         tsc, rsn = 0.0, []
         if tong_b4[d]:
             tsc += tong_b4[d] * 2.6; rsn.append(f"{tong_b4[d]} cầu >=4d")
         if tong_b3[d]:
             tsc += min(tong_b3[d], 2) * 1.3; rsn.append(f"{tong_b3[d]} cầu 3d")
         if tong_30[d] <= 1:
-            tsc += 2.2; rsn.append(f"thiếu 30d ({tong_30[d]}/30)")
+            tsc += 2.0; rsn.append(f"thiếu 30d ({tong_30[d]}/30)")
         elif tong_30[d] == 2:
-            tsc += 0.6; rsn.append("ấm 30d (2/30)")
+            tsc += 0.7; rsn.append("ấm 30d (2/30)")
         if tong_g[d] >= 20:
-            tsc += 2.4; rsn.append(f"gan cao {tong_g[d]}d/{tong_max[d]}d")
+            tsc += 2.3; rsn.append(f"gan cao {tong_g[d]}d/{tong_max[d]}d")
         elif tong_g[d] >= 12:
-            tsc += 1.3; rsn.append(f"gan {tong_g[d]}d/{tong_max[d]}d")
+            tsc += 1.4; rsn.append(f"gan {tong_g[d]}d/{tong_max[d]}d")
         elif 4 <= tong_g[d] <= 11:
             tsc += 0.8; rsn.append(f"nhịp 4-11d ({tong_g[d]}d)")
         else:
-            tsc -= 1.8; rsn.append(f"vừa nổ ({tong_g[d]}d)")
+            tsc -= 1.5; rsn.append(f"vừa nổ ({tong_g[d]}d)")
         if d == last["db_cang"]:
-            tsc += 1.3; rsn.append(f"=Càng kỳ trước ({d})")
+            tsc += 1.1; rsn.append(f"=Càng kỳ trước ({d})")
         if d in set(last["db_tail2"]):
-            tsc -= 0.6
+            tsc -= 0.5
         wd_t_pct = w_tong[d] / n_wd * 100
         if wd_t_pct >= 14.0:
-            tsc += 1.0; rsn.append(f"{wd_name} {w_tong[d]}/{n_wd}")
-        elif wd_t_pct <= 4.0:
-            tsc += 0.4
+            tsc += 0.9; rsn.append(f"{wd_name} {w_tong[d]}/{n_wd}")
+
+        if p_streak >= 5:
+            if is_odd_d != last_is_odd:
+                tsc += 1.6
+                rsn.append(
+                    f"Đảo bệt {p_streak}d Tổng Lẻ->Chẵn"
+                    if last_is_odd
+                    else f"Đảo bệt {p_streak}d Tổng Chẵn->Lẻ"
+                )
+            else:
+                tsc -= 0.8
+                rsn.append(f"Ngược chuỗi {p_streak}d Tổng {'Lẻ' if last_is_odd else 'Chẵn'}")
+        elif p_streak == 4 and is_odd_d != last_is_odd:
+            tsc += 0.8
+            rsn.append(f"Đảo 4d Tổng {'Lẻ' if last_is_odd else 'Chẵn'}")
+
         tong_scores_map[d] = round(tsc, 2)
         tong_ranked.append({
             "digit": d,
@@ -499,9 +529,16 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
     tong_ranked.sort(key=lambda r: (-r["score"], -r["cur"]))
 
     prev_de_digits = set(last["db_tail2"])
-    g7_digits = Counter(ch for x in last["p7"] for ch in str(x).zfill(2))
+    g7_str = "".join(str(x).zfill(2) for x in last["p7"])
+    g7_digits = Counter(g7_str)
+    g7_set = set(g7_str)
+    g6_str = "".join(str(x).zfill(3) for x in last["p6"])
+    g6_digits = Counter(g6_str)
+    g6_set = set(g6_str)
     cham_st6_cnt = Counter(r[3] for r in cham_b if r[0] >= 6)
     cham_st45_cnt = Counter(r[3] for r in cham_b if r[0] in (4, 5))
+    cham_30_bridge = Counter(r[3] for r in cham_b if r[1] >= 12)
+    c1pos_top = Counter(x[2] for x in c1pos if x[0] >= 12)
 
     de_scores = []
     for x in range(100):
@@ -518,68 +555,91 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
         def digit_cham_info(ch):
             dsc, dtg = 0.0, []
             if ch in prev_de_digits:
-                dsc += 1.8; dtg.append(f"Bệt chạm Đề {ch}")
+                dsc += 1.6; dtg.append(f"Bệt chạm Đề {ch}")
             if g7_digits[ch] >= 2:
-                dsc += 1.4; dtg.append(f"Chạm G7 ({ch}×{g7_digits[ch]})")
+                dsc += 1.8; dtg.append(f"Chạm kép G7 ({ch}×{g7_digits[ch]})")
+            elif g7_digits[ch] == 1:
+                dsc += 0.35
+            if g6_digits[ch] >= 2:
+                dsc += 1.1; dtg.append(f"Chạm kép G6 ({ch}×{g6_digits[ch]})")
+            elif g6_digits[ch] == 1:
+                dsc += 0.45
             if cham_g[ch] >= 8:
-                dsc += 1.5; dtg.append(f"Chạm {ch} gan {cham_g[ch]}d")
+                dsc += 1.4; dtg.append(f"Chạm {ch} gan {cham_g[ch]}d")
+            elif cham30[ch] <= 4:
+                dsc += 0.7; dtg.append(f"Chạm {ch} khan 30d ({cham30[ch]}x)")
             if cham_st6_cnt[ch] >= 1:
-                dsc += 2.2; dtg.append(f"Chạm {ch} cầu >=6d")
+                dsc += 1.9; dtg.append(f"Chạm {ch} cầu >=6d")
             elif cham_st45_cnt[ch] >= 2:
-                dsc += 0.6; dtg.append(f"Chạm {ch} ({cham_st45_cnt[ch]} cầu 4-5d)")
+                dsc += 0.7; dtg.append(f"Chạm {ch} ({cham_st45_cnt[ch]} cầu 4-5d)")
+            if cham_30_bridge[ch] >= 1 or c1pos_top[ch] >= 1:
+                dsc += 0.5; dtg.append(f"Cầu chạm nóng 30d ({ch})")
             return dsc, dtg
 
         c0, tg0 = digit_cham_info(d0)
         c1, tg1 = digit_cham_info(d1)
         if d0 == d1:
-            sc = c0 * 1.22
+            sc = c0 * 1.15
             tags.extend(tg0)
         else:
-            sc = max(c0, c1) + 0.62 * min(c0, c1)
+            sc = max(c0, c1) + 0.65 * min(c0, c1)
             for item in tg0 + tg1:
                 if item not in tags:
                     tags.append(item)
-            if abs(int(d0) - int(d1)) in (1, 9):
-                sc += 0.45; tags.append("Sát kép")
 
-        sc += tong_scores_map[tg] * 0.75
-        if tong_scores_map[tg] >= 1.5:
+        # 30-day G6 law (30/30 = 100% in 30d and 112/120 = 93.3% in 120d shared >=1 digit with G6)
+        if not ({d0, d1} & g6_set):
+            sc -= 2.4; tags.append("Ngoài G6 kỳ trước")
+        elif (d0 in (g6_set | g7_set)) and (d1 in (g6_set | g7_set)):
+            sc += 0.7; tags.append("Khép G6+G7")
+
+        # 30-day #1 lift law: Lô kỳ trước rơi thẳng lên Đề (1.53x lift in 30d, 1.26x in 120d)
+        if c_last[s] >= 2:
+            sc += 2.4; tags.append(f"Lô {s} nổ {c_last[s]} nháy kỳ trước")
+        elif c_last[s] == 1:
+            sc += 1.5; tags.append("Rơi thẳng Lô kỳ trước")
+        elif s[::-1] != s and c_last[s[::-1]] >= 1:
+            sc += 0.55; tags.append(f"Lộn Lô {s[::-1]} kỳ trước")
+
+        sc += tong_scores_map[tg] * 0.52
+        if tong_scores_map[tg] >= 1.8:
             tags.append(f"Tổng {tg} mạnh ({tong_scores_map[tg]:+.1f}đ)")
 
         if duoi_g[d1] >= 15:
-            sc += 1.6; tags.append(f"Đuôi {d1} gan {duoi_g[d1]}d")
-        elif duoi_g[d1] <= 1:
-            sc -= 0.4
+            sc += 1.4; tags.append(f"Đuôi {d1} gan {duoi_g[d1]}d")
+        elif duoi30[d1] <= 2:
+            sc += 0.9; tags.append(f"Đuôi {d1} khan 30d ({duoi30[d1]}/30)")
         if dau_g[d0] >= 16:
-            sc += 0.6; tags.append(f"Đầu {d0} gan {dau_g[d0]}d")
+            sc += 0.8; tags.append(f"Đầu {d0} gan {dau_g[d0]}d")
+        elif dau30[d0] <= 2:
+            sc += 0.8; tags.append(f"Đầu {d0} khan 30d ({dau30[d0]}/30)")
 
-        if c_last[s] >= 2:
-            sc += 1.6; tags.append(f"Lô {s} nổ {c_last[s]} nháy kỳ trước")
+        # 30-day Bộ cooling / mean-reversion (Bộ >=4x in 30d drops to 0.23x lift in 30d & 0.78x in 365d)
+        if bo30[bo] <= 1:
+            sc += 1.1; tags.append(f"Bộ {bo} nguội 30d ({bo30[bo]}/30)")
+        elif bo30[bo] >= 4:
+            sc -= 1.6; tags.append(f"Bộ {bo} quá nóng 30d ({bo30[bo]}/30)")
 
-        if bo_g[bo] >= 25:
-            sc += 0.9; tags.append(f"Bộ {bo} gan {bo_g[bo]}d")
-        elif 8 <= bo_g[bo] <= 22:
-            sc += 0.5
         wd_bo_lift = (w_bo[bo] / n_wd) / (bo_size / 100.0)
-        if wd_bo_lift >= 1.45:
-            sc += 1.0; tags.append(f"Bộ {bo} mạnh {wd_name} ({w_bo[bo]}/{n_wd})")
+        if wd_bo_lift >= 1.45 and bo30[bo] < 4:
+            sc += 0.7; tags.append(f"Bộ {bo} mạnh {wd_name} ({w_bo[bo]}/{n_wd})")
         if w_dau[d0] / n_wd >= 0.14:
-            sc += 0.6; tags.append(f"Đầu {d0} {wd_name} ({w_dau[d0]})")
+            sc += 0.5; tags.append(f"Đầu {d0} {wd_name} ({w_dau[d0]})")
         if w_duoi[d1] / n_wd >= 0.14:
-            sc += 0.6; tags.append(f"Đuôi {d1} {wd_name} ({w_duoi[d1]})")
+            sc += 0.5; tags.append(f"Đuôi {d1} {wd_name} ({w_duoi[d1]})")
 
         if 51 <= gn <= 125:
-            sc += 1.8; tags.append(f"Nhịp ấm vàng ({gn}d)")
-        elif 126 <= gn <= 200:
-            sc += 1.3; tags.append(f"Nhịp ấm ({gn}d)")
+            sc += 1.6; tags.append(f"Nhịp ấm vàng ({gn}d)")
+        elif 126 <= gn <= 205:
+            sc += 1.7; tags.append(f"Nhịp ấm 126-205d ({gn}d)")
+        elif 206 <= gn < 280:
+            sc += 0.5; tags.append(f"Nhịp 206-279d ({gn}d)")
         elif 16 <= gn <= 50:
-            sc += 0.5
+            sc += 0.7
         elif gn <= 15:
-            sc -= 2.2; tags.append(f"Vừa nổ gần ({gn}d)")
-        elif 201 <= gn < 280:
-            sc -= 0.4
+            sc -= 0.7; tags.append(f"Vừa nổ gần ({gn}d)")
         else:
-            sc -= 5.0; tags.append(f"Bẫy Đại Gan ({gn}d)")
+            sc -= 6.0; tags.append(f"Bẫy Đại Gan ({gn}d)")
 
         de_scores.append({
             "num": s,
@@ -593,7 +653,7 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
             "tags": tags,
         })
 
-    de_scores.sort(key=lambda r: (-r["score"], abs(r["gan"] - 85)))
+    de_scores.sort(key=lambda r: (-r["score"], abs(r["gan"] - 105)))
 
     warm_26 = [r["num"] for r in de_scores if r["gan"] < 280][:26]
     dau26 = Counter(x[0] for x in warm_26)

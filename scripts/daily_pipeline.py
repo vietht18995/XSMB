@@ -355,7 +355,7 @@ def compute_final_8_report(payload: dict, event_data: dict = None) -> dict:
     warm_de.sort(
         key=lambda r: (
             -(r["score"] + (0.25 if r["num"] in ev_hop_de else 0.0)),
-            abs(r["gan"] - 85),
+            abs(r["gan"] - 105),
         )
     )
 
