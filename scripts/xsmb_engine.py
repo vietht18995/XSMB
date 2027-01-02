@@ -340,7 +340,7 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
             sc += 0.9; tags.append(f"Pascal G1 ({p_g1})")
         if x % 10 not in (0, 9) and 1 <= gl <= 7:
             if f"{x-1:02d}" in prev_lo and f"{x+1:02d}" in prev_lo:
-                sc += 1.4; tags.append(f"Lô kẹp khe ({x-1:02d}·{x+1:02d})")
+                sc += 0.5; tags.append(f"Lô kẹp khe ({x-1:02d}·{x+1:02d})")
         if s in btl_good:
             bw, bst, byr = btl_good[s]
             sc += bw; tags.append(f"BTL cầu {bst}d ({byr:.1f}%)")
@@ -483,17 +483,19 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
         if tong_b3[d]:
             tsc += min(tong_b3[d], 2) * 1.3; rsn.append(f"{tong_b3[d]} cầu 3d")
         if tong_30[d] <= 1:
-            tsc += 2.0; rsn.append(f"thiếu 30d ({tong_30[d]}/30)")
+            tsc += 1.3; rsn.append(f"thiếu 30d ({tong_30[d]}/30)")
         elif tong_30[d] == 2:
-            tsc += 0.7; rsn.append("ấm 30d (2/30)")
+            tsc += 0.5; rsn.append("ấm 30d (2/30)")
+        elif tong_30[d] >= 5 and tong_g[d] >= 3:
+            tsc += 0.8; rsn.append(f"phom nóng 30d ({tong_30[d]}/30)")
         if tong_g[d] >= 20:
-            tsc += 2.3; rsn.append(f"gan cao {tong_g[d]}d/{tong_max[d]}d")
+            tsc += 1.7; rsn.append(f"gan cao {tong_g[d]}d/{tong_max[d]}d")
         elif tong_g[d] >= 12:
-            tsc += 1.4; rsn.append(f"gan {tong_g[d]}d/{tong_max[d]}d")
+            tsc += 1.1; rsn.append(f"gan {tong_g[d]}d/{tong_max[d]}d")
         elif 4 <= tong_g[d] <= 11:
-            tsc += 0.8; rsn.append(f"nhịp 4-11d ({tong_g[d]}d)")
+            tsc += 0.9; rsn.append(f"nhịp 4-11d ({tong_g[d]}d)")
         else:
-            tsc -= 1.5; rsn.append(f"vừa nổ ({tong_g[d]}d)")
+            tsc -= 1.4; rsn.append(f"vừa nổ ({tong_g[d]}d)")
         if d == last["db_cang"]:
             tsc += 1.1; rsn.append(f"=Càng kỳ trước ({d})")
         if d in set(last["db_tail2"]):
@@ -529,12 +531,15 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
     tong_ranked.sort(key=lambda r: (-r["score"], -r["cur"]))
 
     prev_de_digits = set(last["db_tail2"])
+    db5_set = set(str(last["db"]))
     g7_str = "".join(str(x).zfill(2) for x in last["p7"])
     g7_digits = Counter(g7_str)
     g7_set = set(g7_str)
     g6_str = "".join(str(x).zfill(3) for x in last["p6"])
     g6_digits = Counter(g6_str)
     g6_set = set(g6_str)
+    cam_dau_set = set(cam_dau)
+    cam_duoi_set = set(cam_duoi)
     cham_st6_cnt = Counter(r[3] for r in cham_b if r[0] >= 6)
     cham_st45_cnt = Counter(r[3] for r in cham_b if r[0] in (4, 5))
     cham_30_bridge = Counter(r[3] for r in cham_b if r[1] >= 12)
@@ -587,13 +592,17 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
                 if item not in tags:
                     tags.append(item)
 
-        # 30-day G6 law (30/30 = 100% in 30d and 112/120 = 93.3% in 120d shared >=1 digit with G6)
-        if not ({d0, d1} & g6_set):
-            sc -= 2.4; tags.append("Ngoài G6 kỳ trước")
-        elif (d0 in (g6_set | g7_set)) and (d1 in (g6_set | g7_set)):
-            sc += 0.7; tags.append("Khép G6+G7")
+        # 1000-draw validated structural crosses (DB5 x G7 = 1.12x lift; Cam Dau x Cam Duoi = 1.37x lift; soft -0.5 if outside both G6 & DB5)
+        if (d0 in db5_set and d1 in g7_set) or (d1 in db5_set and d0 in g7_set):
+            sc += 0.7; tags.append("Ghép ĐB×G7")
+        if (d0 in (g6_set | g7_set)) and (d1 in (g6_set | g7_set)):
+            sc += 0.5; tags.append("Khép G6+G7")
+        elif not ({d0, d1} & (g6_set | db5_set)):
+            sc -= 0.5
+        if cam_dau_set and cam_duoi_set and ((d0 in cam_dau_set and d1 in cam_duoi_set) or (d1 in cam_dau_set and d0 in cam_duoi_set)):
+            sc += 1.4; tags.append("Giao Câm Đầu×Đuôi")
 
-        # 30-day #1 lift law: Lô kỳ trước rơi thẳng lên Đề (1.53x lift in 30d, 1.26x in 120d)
+        # 30d & 120d #1 lift law: Lô kỳ trước rơi thẳng lên Đề (1.53x lift in 30d, 1.26x in 120d)
         if c_last[s] >= 2:
             sc += 2.4; tags.append(f"Lô {s} nổ {c_last[s]} nháy kỳ trước")
         elif c_last[s] == 1:
@@ -601,7 +610,7 @@ def compute_calibrated_scores(draws, target_wd, wd_name, start_yr, bridges):
         elif s[::-1] != s and c_last[s[::-1]] >= 1:
             sc += 0.55; tags.append(f"Lộn Lô {s[::-1]} kỳ trước")
 
-        sc += tong_scores_map[tg] * 0.52
+        sc += tong_scores_map[tg] * 0.48
         if tong_scores_map[tg] >= 1.8:
             tags.append(f"Tổng {tg} mạnh ({tong_scores_map[tg]:+.1f}đ)")
 

@@ -338,17 +338,22 @@ def compute_final_8_report(payload: dict, event_data: dict = None) -> dict:
         return True
 
     for item in cal["stl_ranked"]:
+        if len(stl_pairs) >= 2 and item.get("score", 0) < 10.8:
+            break
         if len(stl_pairs) >= 3:
             break
         add_pair(item["pair"], item["reason"], is_event=False)
 
-    # Tối đa 1 cặp STL lót sự kiện nếu có số sự kiện hợp cầu (cả 2 đầu < 12d) chưa nằm trong 3 cặp chính
-    for ev_n in sorted(ev_hop_lo, key=lambda x: -lo_map[x]["score"]):
-        rev = ev_n[::-1]
-        if ev_n != rev and lo_map[rev]["gan"] < 12:
-            p = f"{min(ev_n, rev)}-{max(ev_n, rev)}"
-            if add_pair(p, f"Lót sự kiện hợp cầu ({ev_n}: {lo_map[ev_n]['score']}đ)", is_event=True):
+    # Tối đa 1 cặp STL lót sự kiện chỉ khi tổng số cặp < 3 và điểm Lô sự kiện thực sự mạnh (>= 5.2đ)
+    if len(stl_pairs) < 3:
+        for ev_n in sorted(ev_hop_lo, key=lambda x: -lo_map[x]["score"]):
+            if lo_map[ev_n]["score"] < 5.2:
                 break
+            rev = ev_n[::-1]
+            if ev_n != rev and lo_map[rev]["gan"] < 12:
+                p = f"{min(ev_n, rev)}-{max(ev_n, rev)}"
+                if add_pair(p, f"Lót sự kiện hợp cầu ({ev_n}: {lo_map[ev_n]['score']}đ)", is_event=True):
+                    break
 
     # 3, 4 & 8. Đề (loại bẫy đại gan >= 280d; sự kiện chỉ làm tie-breaker +0.25đ theo đúng Quy tắc 3C)
     warm_de = [r for r in de_all if r["gan"] < 280]
